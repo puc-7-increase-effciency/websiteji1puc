@@ -42,7 +42,7 @@
   else if (choice === 'no') clearAnalyticsCookies();
   function init() {
     const style = document.createElement('style');
-    style.textContent = `#ji1puc-consent-panel{position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:auto;padding:18px;background:#151922;color:#f5f5f5;border:1px solid #59616f;border-radius:12px;box-shadow:0 4px 24px #0008;z-index:2147483646;font:14px/1.65 system-ui,sans-serif;text-align:left;box-sizing:border-box}#ji1puc-consent-panel[hidden],#ji1puc-consent-settings[hidden]{display:none!important}#ji1puc-consent-panel p{margin:0 0 12px}#ji1puc-consent-panel a{color:#facc15;text-decoration:underline}#ji1puc-consent-panel button{font:inherit;cursor:pointer;border:1px solid #facc15;background:#151922;color:#facc15;border-radius:6px;padding:8px 12px}#ji1puc-consent-panel button{margin:4px 8px 0 0}#ji1puc-consent-panel button:focus-visible,#ji1puc-consent-settings:focus-visible{outline:2px solid white;outline-offset:2px}[data-analytics-settings]{display:inline-block}#ji1puc-consent-settings{display:inline-block;vertical-align:baseline;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}#ji1puc-consent-settings:hover{color:#facc15}#ji1puc-consent-settings.ji1puc-footer-auto{margin-inline:9px}#ji1puc-consent-settings.ji1puc-settings-fallback{position:fixed;bottom:8px;left:8px;z-index:2147483645;font:12px system-ui,sans-serif;padding:5px 8px;background:#151922;color:#facc15;border:1px solid #facc15;border-radius:6px}`;
+    style.textContent = `#ji1puc-consent-panel{position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:auto;padding:18px;background:#151922;color:#f5f5f5;border:1px solid #59616f;border-radius:12px;box-shadow:0 4px 24px #0008;z-index:2147483646;font:14px/1.65 system-ui,sans-serif;text-align:left;box-sizing:border-box}#ji1puc-consent-panel[hidden],#ji1puc-consent-settings[hidden]{display:none!important}#ji1puc-consent-panel p{margin:0 0 12px}#ji1puc-consent-panel a{color:#facc15;text-decoration:underline}#ji1puc-consent-panel button,#ji1puc-consent-settings{font:inherit;cursor:pointer;border:1px solid #facc15;background:#151922;color:#facc15;border-radius:6px;padding:8px 12px}#ji1puc-consent-panel button{margin:4px 8px 0 0}#ji1puc-consent-panel button:focus-visible,#ji1puc-consent-settings:focus-visible{outline:2px solid white;outline-offset:2px}#ji1puc-consent-settings{position:fixed;bottom:8px;left:8px;z-index:2147483645;font:12px system-ui,sans-serif;padding:5px 8px}`;
     document.head.appendChild(style);
     const panel = document.createElement('section');
     panel.id = 'ji1puc-consent-panel';
@@ -56,7 +56,6 @@
     const settings = document.createElement('button');
     settings.type = 'button'; settings.id = 'ji1puc-consent-settings';
     settings.textContent = 'Cookie設定 / Settings';
-    settings.setAttribute('aria-controls', panel.id);
     function show(open) { panel.hidden = !open; settings.hidden = open; }
     function select(value) {
       const wasLoaded = loaded;
@@ -75,19 +74,7 @@
     reject.addEventListener('click', () => select('no'));
     settings.addEventListener('click', () => { show(true); accept.focus(); });
     window.addEventListener('storage', e => { if (e.key === key || e.key === null) { window[flag] = true; location.reload(); } });
-    document.body.append(panel);
-    const slot = document.querySelector('[data-analytics-settings]');
-    const footer = document.querySelector('footer, [role="contentinfo"]');
-    if (slot) {
-      slot.appendChild(settings);
-    } else if (footer) {
-      settings.classList.add('ji1puc-footer-auto');
-      footer.appendChild(settings);
-    } else {
-      // Keep preferences accessible on pages without a footer.
-      settings.classList.add('ji1puc-settings-fallback');
-      document.body.appendChild(settings);
-    }
+    document.body.append(panel, settings);
     show(choice === null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
