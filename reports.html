@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参加記 — JI1PUC</title>
+<meta name="claude:search" content="JI1PUCのコンテスト参加記のページ。ピンクの見出しに開いたノートと鉛筆の絵、その下に国内・DXコンテストの参加記を種類で絞り込める一覧で並べ、1件ずつ準備・当日の出来事・反省点を読み物として読める。参加記は reports-data.js に書き足すと表示される。">
+<meta name="description" content="JI1PUCの国内・DXコンテストの参加記。準備や出来事、反省点などの記録。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14161f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JI1PUC">
+<meta property="og:title" content="参加記 — JI1PUC">
+<meta property="og:description" content="JI1PUCの国内・DXコンテストの参加記。準備や出来事、反省点などの記録。">
+<meta property="og:image" content="img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: コンテストのあとに書く、正直な振り返り
+   IDEA: 開いたノートに書き込む ＝ トップの「参加記」スライドの続き
+   PICTURE: 見出しはスライドと同じピンクとノートの絵。下は暗い地に、参加記を1件ずつ横幅いっぱいの行で並べる
+   COLOUR and TYPE: 見出し #ff8fb8 / 文字 #3a0b22、本文の地 #14161f、差し色 #ff8fb8。種類ごとに色分け。Syne ＋ Zen Kaku Gothic New、数字は JetBrains Mono
+   LAYOUT: 見出し → 絞り込み＋一覧 →（1件を開くと）読み物 → 締め → フッター */
+:root{--bg:#14161f;--ac:#ff8fb8;--ink:#fff;--sub:#b9bfd6;--line:rgba(255,255,255,.12);--pk:#ff8fb8;--pi:#3a0b22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 max(4vw,20px)}
+
+.hd{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;gap:12px;padding:0 max(4vw,16px);color:var(--hc,var(--pi));transition:color .4s,background .4s}
+.hd.dark{--hc:#fff;background:linear-gradient(rgba(20,22,31,.92),transparent)}
+.logo{display:inline-block;font:800 30px/1 Syne,sans-serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;transform:scaleY(1.4);transform-origin:left center;transition:transform .25s}
+.logo:hover{transform:scale(1.06,1.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;background:none;color:inherit;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:scale(1.08);background:var(--ink);color:var(--bg)}
+.hd:not(.dark) .btn:hover{background:var(--pi);color:var(--pk)}
+.btn svg{width:16px;height:16px}
+.btn.solid{background:var(--ac);border-color:var(--ac);color:var(--pi)}
+
+/* 見出し: トップの参加記スライドと同じピンクとノート */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:110px max(4vw,20px) 90px;background:var(--pk);color:var(--pi);overflow:hidden}
+.hero .ghost{position:absolute;left:-2vw;top:50%;transform:translateY(-50%);font:800 clamp(140px,24vw,420px)/.8 Syne,sans-serif;color:#fff;opacity:.18;white-space:nowrap;pointer-events:none}
+.hero .txt{position:relative}
+.hero h1 .nb{white-space:nowrap}
+.hero[hidden]{display:none}
+.kick{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;background:#ff4b3e;color:#fff}
+.hero h1{font:900 clamp(38px,5.8vw,110px)/1.08 "Zen Kaku Gothic New",sans-serif;margin:22px 0 22px;text-wrap:balance}
+.en{display:block;font:800 20px/1.2 Syne,sans-serif;opacity:.75;margin-bottom:10px}
+.hero p{margin:0;max-width:32em;font-size:clamp(16px,1.25vw,20px)}
+.hero .art{position:relative;max-width:640px;width:100%;justify-self:center}
+.hero .art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(58,11,34,.25))}
+.pen{transform-box:view-box;transform-origin:300px 200px;animation:write 2.4s ease-in-out infinite}
+@keyframes write{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-10px,6px) rotate(-3deg)}50%{transform:translate(-2px,10px) rotate(1deg)}75%{transform:translate(-12px,4px) rotate(-2deg)}}
+.ln{stroke-dasharray:120;stroke-dashoffset:120;animation:ink 6s ease-out infinite}
+.ln:nth-child(2){animation-delay:.6s}.ln:nth-child(3){animation-delay:1.2s}
+@keyframes ink{0%{stroke-dashoffset:120}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.cue{position:absolute;left:50%;bottom:28px;width:2px;height:56px;background:rgba(58,11,34,.25);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:-50%;width:100%;height:50%;background:var(--pi);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+
+/* 一覧 */
+.sec{padding:clamp(70px,9vw,130px) 0}
+.sec h2{font:900 clamp(34px,5vw,72px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 10px}
+.sec h2 .en{font-size:16px;color:var(--ac);opacity:1}
+.lead{color:var(--sub);margin:0 0 34px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 36px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats[hidden]{display:none}
+.stats small{display:block;font-size:13px;color:var(--sub)}
+.stats b{font:800 clamp(34px,3.6vw,54px)/1.1 "JetBrains Mono",monospace;color:var(--c,var(--ac))}
+.stats span{font-weight:700;margin-left:4px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.filter button{font:700 15px/1 "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.filter button:hover{transform:scale(1.08)}
+.filter button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--pi)}
+.filter button i{font-style:normal;opacity:.6;margin-left:6px;font-family:"JetBrains Mono",monospace;font-size:13px}
+
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list a{--c:var(--ac);display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:8px 32px;padding:26px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .3s,padding .3s}
+.list a:hover{background:#1b1e2a;padding-left:22px}
+.list time{font:800 15px/1 "JetBrains Mono",monospace;color:var(--sub)}
+.list .ty{display:inline-block;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--c);color:#14161f;font-size:13px;margin-bottom:6px}
+.list h3{margin:0;font:900 clamp(22px,2vw,30px)/1.35 "Zen Kaku Gothic New",sans-serif}
+.list p{margin:6px 0 0;color:var(--sub);font-size:16px}
+.list .res{font:800 clamp(16px,1.3vw,20px)/1.3 "JetBrains Mono",monospace;color:var(--c);text-align:right;white-space:nowrap}
+.list .go{display:inline-flex;margin-left:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);align-items:center;justify-content:center;vertical-align:middle;transition:transform .25s,background .25s}
+.list a:hover .go{transform:scale(1.12);background:var(--c);border-color:var(--c);color:#14161f}
+.list .go svg{width:18px;height:18px}
+.empty{padding:60px 20px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:18px}
+
+/* 読み物 */
+.post[hidden],.sec[hidden]{display:none}
+.post{--c:var(--ac);padding:120px 0 clamp(70px,9vw,120px)}
+.post .back{margin-bottom:40px}
+.post header{border-left:6px solid var(--c);padding-left:clamp(18px,2vw,30px);margin-bottom:clamp(36px,4vw,60px)}
+.post .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.post time{font:800 16px/1 "JetBrains Mono",monospace;color:var(--sub)}
+.post .ty{font-weight:700;padding:3px 12px;border-radius:999px;background:var(--c);color:#14161f;font-size:14px}
+.post h1{font:900 clamp(36px,5.4vw,88px)/1.12 "Zen Kaku Gothic New",sans-serif;margin:16px 0 0;text-wrap:balance}
+.post .sum{margin:18px 0 0;color:var(--sub);font-size:clamp(17px,1.3vw,21px);max-width:44em}
+.post .body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.6fr);gap:clamp(32px,5vw,90px);align-items:start}
+.post .facts{position:sticky;top:100px;order:2;background:#1b1e2a;border-radius:18px;padding:24px 26px;border-top:5px solid var(--c)}
+.post .facts h2{font:800 14px/1 Syne,sans-serif;letter-spacing:.12em;color:var(--c);margin:0 0 14px}
+.post .facts dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0;font-size:15px}
+.post .facts dt,.post .facts dd{padding:9px 0;border-bottom:1px solid var(--line)}
+.post .facts dt{color:var(--sub)}
+.post .facts dd{margin:0;font-weight:700}
+.post .facts dd.num{font:800 18px/1.5 "JetBrains Mono",monospace;color:var(--c)}
+.post .main{order:1;max-width:46em}
+.post .main img{display:block;width:100%;border-radius:18px;margin:0 0 clamp(30px,3vw,48px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.post .main section+section{margin-top:clamp(36px,4vw,56px)}
+.post .main h2{display:flex;align-items:center;gap:12px;font:900 clamp(24px,2.2vw,34px)/1.3 "Zen Kaku Gothic New",sans-serif;margin:0 0 14px}
+.post .main h2 .en{display:inline;font-size:14px;letter-spacing:.1em;color:var(--c);opacity:1;margin:0}
+.post .main p{margin:0 0 1.1em;white-space:pre-line;font-size:clamp(17px,1.15vw,19px);line-height:2}
+.post .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(50px,6vw,90px);padding-top:30px;border-top:1px solid var(--line)}
+.post .pager a{max-width:48%}
+.post .pager span{overflow:hidden;text-overflow:ellipsis}
+
+.end{min-height:60svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
+.end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ft{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--sub)}
+
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:100px}
+  .hero .art{max-width:420px;order:-1}
+  .post .body{grid-template-columns:minmax(0,1fr)}
+  .post .facts{position:static;order:0}
+}
+@media(max-width:700px){
+  .list a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+  .list time{grid-column:1/-1}
+  .list .go{display:none}
+  .post .pager a{max-width:100%}
+}
+@media(max-width:560px){.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a class="logo" href="index.html">JI1PUC</a>
+  <a class="btn" href="index.html#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="ghost" aria-hidden="true">REPORTS</div>
+  <div class="txt">
+    <span class="kick">参加記</span>
+    <h1><span class="en">Contest reports</span><span class="nb">自己ベストの、</span><br><span class="nb">その先へ。</span></h1>
+    <p>国内・DXコンテストの参加記を記載しています。準備や出来事、反省点などを記録していきます。</p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <ellipse cx="200" cy="364" rx="150" ry="14" fill="#000" opacity=".15"/>
+      <path d="M200 110c-40-26-100-30-150-16v240c50-14 110-10 150 16z" fill="#fff"/>
+      <path d="M200 110c40-26 100-30 150-16v240c-50-14-110-10-150 16z" fill="#fff4f7"/>
+      <path d="M200 110v240" stroke="#e86b98" stroke-width="4"/>
+      <g stroke="#3a0b22" stroke-width="8" stroke-linecap="round" opacity=".75" fill="none"><path class="ln" d="M80 150q50-8 96 6"/><path class="ln" d="M80 186q50-8 96 6"/><path class="ln" d="M80 222q34-6 60 2"/></g>
+      <circle cx="282" cy="190" r="44" fill="#ff4b3e"/><path d="M262 190l14 14 26-28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="236" y="262" width="92" height="12" rx="6" fill="#3a0b22" opacity=".35"/>
+      <g class="pen"><g transform="rotate(32 300 90)"><rect x="286" y="30" width="26" height="150" rx="6" fill="#ffd23f"/><path d="M286 180h26l-13 26z" fill="#3a0b22"/><rect x="286" y="30" width="26" height="22" rx="6" fill="#ff4b3e"/></g></g>
+    </svg>
+  </div>
+  <span class="cue" aria-hidden="true"></span>
+</section>
+
+<section class="sec" id="list">
+  <div class="wrap">
+    <h2 class="rv"><span class="en">Reports</span>参加記の一覧</h2>
+    <p class="lead rv">読みたいコンテストを選んでください。</p>
+    <div class="stats rv" id="stats" hidden></div>
+    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む"></div>
+    <div id="items" aria-live="polite"></div>
+  </div>
+</section>
+
+<article class="post" id="post" hidden></article>
+</main>
+
+<section class="end">
+  <div>
+    <h2 class="rv">次のコンテストへ。</h2>
+    <div class="row rv">
+      <a class="btn solid" href="radio.html">無線活動について見る</a>
+      <a class="btn" href="index.html">トップへ戻る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft"><div class="wrap">© <span id="yr"></span> JI1PUC</div></footer>
+
+<script src="reports-data.js"></script>
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const data = window.CONTEST_REPORTS || {};
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+  // 種類は reports-data.js の types で決める（書いていなければ下の2つ）
+  const types = (data.types && data.types.length ? data.types : [
+    { id: 'domestic', name: '国内コンテスト', color: '#ff8a4c' },
+    { id: 'dx', name: 'DXコンテスト', color: '#ffd23f' }
+  ]).map(t => ({ ...t, id: String(t.id) }));
+  const entries = (data.entries || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  // どの種類にも当てはまらない type は「その他」にまとめる（書き間違えても消えない）
+  if (entries.some(e => !types.find(t => t.id === e.type))) types.push({ id: '__other', name: 'その他', color: '#b9bfd6' });
+  const typeOf = e => types.find(t => t.id === e.type) || types.find(t => t.id === '__other');
+  // 1件ごとのページ内アドレス（#r-日付-番号）
+  const used = {};
+  entries.forEach(e => { const base = 'r-' + String(e.date || 'x').replace(/[^0-9A-Za-z-]/g, ''); used[base] = (used[base] || 0) + 1; e._id = used[base] > 1 ? `${base}-${used[base]}` : base; });
+
+  // 数字のまとめ（参加記があるときだけ出す）
+  const stats = document.getElementById('stats');
+  if (entries.length) {
+    stats.innerHTML = `<div><small>参加記</small><b>${entries.length}</b><span>本</span></div>`
+      + types.filter(t => t.id !== '__other').map(t => `<div style="--c:${esc(t.color)}"><small>${esc(t.name)}</small><b>${entries.filter(e => typeOf(e) === t).length}</b><span>本</span></div>`).join('');
+    stats.hidden = false;
+  }
+
+  // 絞り込みボタン
+  const filter = document.getElementById('filter');
+  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">すべて<i>${entries.length}</i></button>`
+    + types.map(t => `<button type="button" data-t="${esc(t.id)}" aria-pressed="false">${esc(t.name)}<i>${entries.filter(e => typeOf(e) === t).length}</i></button>`).join('');
+
+  const items = document.getElementById('items');
+  const date = d => esc(String(d ?? '').replaceAll('-', '.'));
+  const showList = id => {
+    if (!entries.length) { items.innerHTML = '<p class="empty">参加記はまだありません。</p>'; return; }
+    const t = types.find(x => x.id === id);
+    const list = t ? entries.filter(e => typeOf(e) === t) : entries;
+    if (!list.length) { items.innerHTML = `<p class="empty">${esc(t.name)}の参加記はまだありません。</p>`; return; }
+    items.innerHTML = `<ol class="list">${list.map(e => { const c = typeOf(e); return `<li><a href="#${e._id}" style="--c:${esc(c.color)}">
+        <time datetime="${esc(e.date)}">${date(e.date)}</time>
+        <div><span class="ty">${esc(c.name)}</span><h3>${esc(e.title)}</h3>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}</div>
+        <div class="res">${esc(e.result)}<span class="go" aria-hidden="true">${arrow}</span></div>
+      </a></li>`; }).join('')}</ol>`;
+  };
+  filter.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of filter.children) x.setAttribute('aria-pressed', x === b);
+    showList(b.dataset.t);
+  });
+  showList('');
+
+  // 1件を読む
+  const listSec = document.getElementById('list'), hero = document.getElementById('hero'), post = document.getElementById('post');
+  const paras = s => String(s).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  const part = (en, ja, s) => s ? `<section><h2>${ja}<span class="en">${en}</span></h2>${paras(s)}</section>` : '';
+  const fact = (k, v, num) => v === undefined || v === '' ? '' : `<dt>${k}</dt><dd${num ? ' class="num"' : ''}>${esc(typeof v === 'number' ? v.toLocaleString() : v)}</dd>`;
+  const showPost = e => {
+    const c = typeOf(e), i = entries.indexOf(e), newer = entries[i - 1], older = entries[i + 1];
+    const facts = fact('部門', e.category) + fact('バンド', e.bands) + fact('交信数', e.qso, 1) + fact('得点', e.score, 1) + fact('結果', e.result, 1);
+    const body = (e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.title)}の写真">` : '')
+      + part('PREP', '準備', e.prep) + part('ON THE DAY', '当日の出来事', e.events) + part('REVIEW', '反省点', e.review);
+    post.style.setProperty('--c', c.color);
+    post.innerHTML = `<div class="wrap">
+      <a class="btn back" href="#list">${back}参加記の一覧へ</a>
+      <header><div class="top"><time datetime="${esc(e.date)}">${date(e.date)}</time><span class="ty">${esc(c.name)}</span></div>
+        <h1>${esc(e.title)}</h1>${e.summary ? `<p class="sum">${esc(e.summary)}</p>` : ''}</header>
+      <div class="body">
+        ${facts ? `<aside class="facts"><h2>RESULT</h2><dl>${facts}</dl></aside>` : ''}
+        <div class="main">${body || '<p class="empty">本文はまだありません。</p>'}</div>
+      </div>
+      <nav class="pager" aria-label="ほかの参加記">
+        ${older ? `<a class="btn" href="#${older._id}">${back}<span>${esc(older.title)}</span></a>` : '<span></span>'}
+        ${newer ? `<a class="btn" href="#${newer._id}"><span>${esc(newer.title)}</span>${arrow}</a>` : ''}
+      </nav></div>`;
+    post.hidden = false; listSec.hidden = true; hero.hidden = true;
+    document.title = `${e.title} — 参加記 — JI1PUC`;
+    scrollTo(0, 0);
+  };
+  const route = () => {
+    const e = entries.find(x => '#' + x._id === location.hash);
+    if (e) { showPost(e); return; }
+    if (!post.hidden) {
+      post.hidden = true; post.innerHTML = ''; listSec.hidden = false; hero.hidden = false;
+      document.title = '参加記 — JI1PUC';
+      for (const el of listSec.querySelectorAll('.rv')) el.classList.add('in');
+      if (location.hash === '#list') listSec.scrollIntoView();
+    }
+  };
+  addEventListener('hashchange', route);
+  route();
+
+  // 見出し（ピンク）の上ではロゴを濃い色、暗い所では白にする
+  const hd = document.getElementById('hd');
+  const tone = () => { const r = hero.hidden ? null : hero.getBoundingClientRect(); hd.classList.toggle('dark', !r || r.bottom < 72); };
+  addEventListener('scroll', tone, { passive: true }); addEventListener('hashchange', tone); tone();
+
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) e.target.classList.add('in');
+  }, { threshold: .15 });
+  for (const el of document.querySelectorAll('.rv')) io.observe(el);
+}
+</script>
+</body>
+</html>
