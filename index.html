@@ -121,6 +121,10 @@ button{font:inherit;color:inherit}
 .slide.on .txt>:nth-child(2){transition-delay:.08s}
 .slide.on .txt>:nth-child(3){transition-delay:.16s}
 .slide.on .txt>:nth-child(4){transition-delay:.24s}
+/* スライドのボタン: 出てくる動き（transform）とは別に、マウスを乗せると少し大きくなる（scale） */
+.slide .txt>.cta{transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.2,1),scale .25s}
+.slide.on .txt>.cta{transition-delay:.24s,.24s,0s}
+.slide .txt>.cta:hover{scale:1.07}
 .slide.on .art{transition-delay:.1s}
 
 /* controls + footer */
