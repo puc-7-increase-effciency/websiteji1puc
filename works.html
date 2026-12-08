@@ -33,9 +33,9 @@ a{color:inherit}
 
 .hd{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;gap:12px;padding:0 max(4vw,16px);background:linear-gradient(var(--bg),transparent);transition:background .9s}
 .logo{display:inline-block;font:800 30px/1 Syne,sans-serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;transform:scaleY(1.4);transform-origin:left center;transition:transform .25s}
-.logo:hover{transform:scale(1.06,1.5)}
+.logo:hover{transform:scale(1.07,1.5)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;transition:transform .25s,background .25s,color .25s}
-.btn:hover{transform:scale(1.08);background:var(--ink);color:var(--bg)}
+.btn:hover{transform:scale(1.07)}
 .btn svg{width:16px;height:16px}
 
 /* 見出し */
@@ -70,10 +70,10 @@ a{color:inherit}
 /* 使うボタン */
 .use{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .btn.go{background:var(--ac);border-color:var(--ac);color:#14161f;font-size:16px;min-height:52px;padding:10px 26px;transition:transform .25s,background .9s,border-color .9s,box-shadow .25s}
-.btn.go:hover{transform:scale(1.08);background:var(--ac);color:#14161f;box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 45%,transparent)}
+.btn.go:hover{transform:scale(1.07)}
 .btn.go svg{width:18px;height:18px}
 .btn.soon{border-color:rgba(255,255,255,.25);color:var(--sub);cursor:default}
-.btn.soon:hover{transform:none;background:none;color:var(--sub)}
+.btn.soon:hover{transform:none}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* せり上がり */
@@ -151,7 +151,7 @@ a{color:inherit}
 
 <header class="hd">
   <a class="logo" href="index.html">JI1PUC</a>
-  <a class="btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+  <a class="btn" href="index.html#works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
 </header>
 
 <section class="hero" data-bg="#14161f" data-ac="#ffd23f">
@@ -217,8 +217,7 @@ a{color:inherit}
   <div>
     <h2 class="rv">次は、何を作ろう。</h2>
     <div class="row rv">
-      <a class="btn solid" href="index.html">トップへ戻る</a>
-      <a class="btn" href="about.html">自己紹介を見る</a>
+      <a class="btn solid" href="index.html#works">トップへ戻る</a>
     </div>
   </div>
 </section>
