@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己紹介 — JI1PUC</title>
+<meta name="claude:search" content="JI1PUCの自己紹介ページ。19歳の大学1年生が、アマチュア無線、ドライブ、ソフトウェア開発、ゲームの4つの趣味を、画面いっぱいの写真と文章で章ごとに紹介する。スクロールすると章ごとに夜の色が切り替わる。">
+<meta name="description" content="JI1PUCの自己紹介。アマチュア無線、ドライブ、ソフトウェア開発、ゲームなど。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14161f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JI1PUC">
+<meta property="og:title" content="自己紹介 — JI1PUC">
+<meta property="og:description" content="JI1PUCの自己紹介。アマチュア無線、ドライブ、ソフトウェア開発、ゲームなど。">
+<meta property="og:image" content="img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 19歳の等身大。夜の色で、趣味ごとに章立てして見せる
+   IDEA: 写真集 — 1つの趣味に1見開き、写真は画面の端まで
+   PICTURE: 各章に大きな写真（未設定のあいだは夜景のイラスト）
+   COLOUR and TYPE: 地 #14161f から章ごとの夜色へ。差し色も章ごと。Syne ＋ Zen Kaku Gothic New
+   LAYOUT: 全画面プロフィール → 4章（写真と文章を左右交互、写真は端まで）→ 締め → フッター */
+:root{--bg:#14161f;--ac:#ffd23f;--ink:#fff;--sub:#bcc2d8;--pad:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .9s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+
+.hd{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;gap:10px;padding:0 var(--pad);background:linear-gradient(var(--bg) 30%,transparent);transition:background .9s}
+.logo{display:inline-block;font:800 30px/1 Syne,sans-serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;transform:scaleY(1.4);transform-origin:left center;transition:transform .25s}
+.logo:hover{transform:scale(1.06,1.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:scale(1.08);background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ac);border-color:var(--ac);color:#14161f}
+.btn svg{width:16px;height:16px}
+
+/* プロフィール */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:110px 0 70px var(--pad);overflow:hidden}
+.hero::before{content:"";position:absolute;top:-10%;bottom:20%;right:0;width:55%;background:radial-gradient(ellipse 45% 70% at 50% 0,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.kick{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--ac);color:#14161f;transition:background .9s}
+.en{display:block;font:800 clamp(16px,1.4vw,22px)/1.2 Syne,sans-serif;opacity:.6;margin-bottom:10px}
+.hero h1{font:900 clamp(44px,6.6vw,110px)/1.05 "Zen Kaku Gothic New",sans-serif;margin:20px 0 28px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin:0 0 28px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.facts div{display:flex;flex-direction:column;align-items:center;padding:14px 8px 16px;line-height:1}
+.facts div+div{border-left:1px solid rgba(255,255,255,.18)}
+.facts small{font-size:14px;color:var(--sub);margin-bottom:10px}
+.hero .facts p{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:0;max-width:none;color:var(--ink);font-size:inherit}
+.facts b{font:800 clamp(40px,4.2vw,64px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;color:var(--ac);font-variant-numeric:tabular-nums}
+.facts span{font-weight:700;font-size:clamp(16px,1.3vw,20px)}
+.hero p{margin:0 0 26px;max-width:34em;color:var(--sub);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);font-weight:700;text-decoration:none;transition:transform .25s,background .25s,color .25s}
+.chips a:hover{transform:scale(1.08);background:var(--ac);color:#14161f}
+
+/* 画像枠 */
+.ph{position:relative;margin:0;overflow:hidden;background:#0d0f16}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ph figcaption{position:absolute;left:20px;bottom:16px;z-index:2;font-size:13px;color:#fff;opacity:.75;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero .ph{height:min(78vh,760px);border-radius:28px 0 0 28px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+
+/* 章 */
+.ch{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:5vw;padding:100px var(--pad) 100px 0;overflow:hidden}
+.ch.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:100px 0 100px var(--pad)}
+.ch.flip .ph{order:2;border-radius:28px 0 0 28px}
+.ch .ph{height:min(82vh,820px);border-radius:0 28px 28px 0;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.ghost{position:absolute;right:var(--pad);bottom:2vh;font:800 clamp(80px,11vw,200px)/.85 Syne,sans-serif;letter-spacing:-.04em;color:#fff;opacity:.05;white-space:nowrap;pointer-events:none;user-select:none}
+.ch.flip .ghost{right:auto;left:var(--pad)}
+.tx{position:relative;z-index:1;max-width:680px}
+.tx .en{color:var(--ac);opacity:1;transition:color .9s}
+.tx h2{font:900 clamp(40px,5vw,84px)/1.08 "Zen Kaku Gothic New",sans-serif;margin:0 0 24px}
+.tx p{margin:0 0 20px;color:var(--sub);font-size:18px}
+.dl{display:grid;gap:0;margin:28px 0 0;border-top:1px solid rgba(255,255,255,.15)}
+.dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.dl dt{font-weight:700;color:var(--ac);transition:color .9s}
+.dl dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0;list-style:none}
+.tags li{font-size:15px;font-weight:700;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25)}
+.big{font:800 clamp(34px,4.4vw,68px)/1.05 Syne,sans-serif;color:var(--ac);margin:26px 0 4px;transition:color .9s}
+.big+small{color:var(--sub);font-size:15px}
+
+.end{min-height:70svh;display:grid;place-items:center;text-align:center;padding:100px var(--pad);position:relative;overflow:hidden}
+.end::before{content:"";position:absolute;inset:0 10% 30%;background:radial-gradient(ellipse 50% 70% at 50% 0,rgba(255,210,63,.13),transparent 70%);pointer-events:none}
+.end p{font:900 clamp(44px,8vw,128px)/1.12 "Zen Kaku Gothic New",sans-serif;margin:0 0 36px;position:relative}
+.act{font-style:normal;display:inline-block;color:#14161f;padding:0 .12em;border-radius:.12em;background:linear-gradient(var(--ac),var(--ac)) left/0 100% no-repeat;transition:background-size .7s cubic-bezier(.7,0,.2,1)}
+.end.on .act{background-size:100% 100%;animation:key 3.2s 1s infinite}
+@keyframes key{0%,86%,100%{transform:none}88%{transform:translate(-3px,1px) skewX(-6deg)}90%{transform:translate(4px,-1px) skewX(5deg)}92%{transform:translate(-2px,0)}94%{transform:none}}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative}
+.ft{border-top:1px solid rgba(255,255,255,.12);padding:28px var(--pad);font-size:14px;color:var(--sub)}
+
+/* せり上がり・写真のズーム */
+.rv{opacity:0;transform:translateY(70px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tx .rv:nth-child(2){transition-delay:.08s}.tx .rv:nth-child(3){transition-delay:.16s}.tx .rv:nth-child(4){transition-delay:.24s}.tx .rv:nth-child(5){transition-delay:.32s}
+.ph.rv>svg,.ph.rv>img{transform:scale(1.15);transition:transform 1.8s cubic-bezier(.2,.9,.2,1)}
+.ph.rv.in>svg,.ph.rv.in>img{transform:none}
+.tw{animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+.rg{animation:rg 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes rg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+
+@media(max-width:900px){
+  .hero,.ch,.ch.flip{grid-template-columns:minmax(0,1fr);padding:100px 0 70px;gap:32px}
+  .hero>div:first-child,.tx{padding:0 var(--pad)}
+  .ch.flip .ph{order:0}
+  .hero .ph,.ch .ph,.ch.flip .ph{height:56vh;border-radius:0}
+  .ghost{display:none}
+}
+@media(max-width:560px){
+  .logo{font-size:24px}
+  .hd .btn span{display:none}
+  .dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.act{background-size:100% 100%}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="index.html">JI1PUC</a>
+  <a class="btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+</header>
+
+<section class="hero" data-bg="#14161f" data-ac="#ffd23f">
+  <div>
+    <span class="kick">自己紹介</span>
+    <h1><span class="en">About me</span>はじめまして、<br>JI1PUCです！</h1>
+    <div class="facts">
+      <div><small>2026年現在</small><p><b>19</b><span>歳</span></p></div>
+      <div><small>大学</small><p><b>1</b><span>年生</span></p></div>
+      <div><small>趣味</small><p><b>4</b><span>つ以上</span></p></div>
+    </div>
+    <p>趣味はアマチュア無線、ドライブ、ソフトウェア開発、ゲームなど、興味を持ったことには積極的に挑戦しています。</p>
+    <nav class="chips" aria-label="趣味">
+      <a href="#radio">アマチュア無線</a><a href="#drive">ドライブ</a><a href="#dev">開発</a><a href="#game">ゲーム</a>
+    </nav>
+  </div>
+  <figure class="ph"><img src="img/profile.svg" alt="アマチュア無線・ドライブ・開発・ゲームを組み合わせたJI1PUCのアイコン"></figure>
+</section>
+
+<section class="ch" id="radio" data-bg="#0f1626" data-ac="#ffd23f">
+  <figure class="ph rv"><img src="img/radio.svg" alt="コンテストファームのタワーと八木アンテナ、森の中の移動運用のイラスト"></figure>
+  <div class="tx">
+    <span class="en rv">Amateur Radio</span>
+    <h2 class="rv">アマチュア無線</h2>
+    <p class="rv">小学2年生のときに第四級・第三級アマチュア無線技士の資格を取得し、アマチュア無線を始めました。アマチュア無線では、主にコンテストを中心に活動しています。移動運用がメインで、山やさまざまな地域へ足を運び、各地のローカルコンテストなどを楽しんでいます。</p>
+    <p class="rv">また、DXコンテストには、ひよどり山コンテストファームからLP（Low Power）部門で参加しています。</p>
+    <dl class="dl rv">
+      <div><dt>活動の中心</dt><dd>コンテスト</dd></div>
+      <div><dt>運用スタイル</dt><dd>移動運用（山や各地へ）</dd></div>
+      <div><dt>DXコンテスト</dt><dd>ひよどり山コンテストファームから LP 部門で参加</dd></div>
+    </dl>
+  </div>
+  <div class="ghost" aria-hidden="true">RADIO</div>
+</section>
+
+<section class="ch flip" id="drive" data-bg="#1a0d14" data-ac="#ff4b3e">
+  <div class="tx">
+    <span class="en rv">Driving</span>
+    <h2 class="rv">ドライブ</h2>
+    <p class="rv">車を運転することが好きで、アマチュア無線の移動運用先へ向かう道中も楽しみの一つです。</p>
+    <p class="rv">また、友人と夜のドライブに出かけたり、知らない場所を訪れたりすることも好きです。</p>
+    <ul class="tags rv"><li>移動運用先への道中</li><li>友人と夜のドライブ</li><li>知らない場所へ</li></ul>
+  </div>
+  <figure class="ph rv"><img src="img/drive.svg" alt="アンビエントライトが灯る運転席と、夕暮れの山並みと車のイラスト"></figure>
+  <div class="ghost" aria-hidden="true">DRIVE</div>
+</section>
+
+<section class="ch" id="dev" data-bg="#0b1512" data-ac="#3cff9a">
+  <figure class="ph rv"><img style="object-position:left top" src="img/dev.svg" alt="コンテスト練習ソフトの画面のイラスト"></figure>
+  <div class="tx">
+    <span class="en rv">Development</span>
+    <h2 class="rv">開発</h2>
+    <p class="rv">「こんなものがあったら便利だな」「自分で使ってみたいな」と思ったものを、実際に形にしています。</p>
+    <p class="rv">自分自身が使うために開発したツールや、思いつきから生まれたソフトウェアなどを、このWebサイトを通じて公開・共有していきます。</p>
+    <div class="rv" style="margin-top:28px"><a class="btn solid" href="works.html">作品を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="ghost" aria-hidden="true">DEV</div>
+</section>
+
+<section class="ch flip" id="game" data-bg="#0d1220" data-ac="#3fd0ff">
+  <div class="tx">
+    <span class="en rv">Gaming</span>
+    <h2 class="rv">ゲーム</h2>
+    <p class="rv">ゲームも好きで、特にApex Legendsをよくプレイしています。</p>
+    <p class="big rv">Apex Legends</p>
+    <small class="rv" style="display:block">よくプレイしているゲーム</small>
+  </div>
+  <figure class="ph rv"><img src="img/game.svg" alt="ゲーム画面とコントローラーのイラスト"></figure>
+  <div class="ghost" aria-hidden="true">GAME</div>
+</section>
+
+<section class="end" id="end" data-bg="#14161f" data-ac="#ffd23f">
+  <div>
+    <p>思いついたら、<br><em class="act">即行動</em></p>
+    <div class="row">
+      <a class="btn solid" href="index.html">トップへ戻る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">© <span id="yr"></span> JI1PUC</footer>
+
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+
+  const rio = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+  }, { threshold: .15 });
+  for (const el of document.querySelectorAll('.rv')) rio.observe(el);
+
+  const end = document.getElementById('end');
+  const eio = new IntersectionObserver(es => { if (es[0].isIntersecting) { end.classList.add('on'); eio.disconnect(); } }, { threshold: .4 });
+  eio.observe(end);
+
+  // スクロールに合わせて、章ごとに背景と差し色を切り替える
+  const scenes = [...document.querySelectorAll('[data-bg]')];
+  const pick = () => {
+    const mid = innerHeight / 2;
+    const s = scenes.find(x => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    if (!s) return;
+    document.body.style.backgroundColor = s.dataset.bg;
+    root.style.setProperty('--bg', s.dataset.bg);
+    root.style.setProperty('--ac', s.dataset.ac);
+  };
+  addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  pick();
+}
+</script>
+</body>
+</html>

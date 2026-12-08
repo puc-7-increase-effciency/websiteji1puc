@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice"><style>.pan{animation:pan 10s ease-in-out infinite alternate}@keyframes pan{to{transform:translateX(-90px)}}
+.tg{animation:tg 10s ease-in-out infinite alternate}@keyframes tg{to{transform:translateX(-110px)}}
+.ch{transform-box:fill-box;transform-origin:center;animation:ch 1.6s ease-in-out infinite}@keyframes ch{50%{transform:scale(1.25)}}
+.hp{transform-box:fill-box;transform-origin:left;animation:hp 5s ease-in-out infinite alternate}@keyframes hp{to{transform:scaleX(.45)}}
+.bt{animation:bt .8s steps(2) infinite}@keyframes bt{50%{fill:#fff}}
+.glow{animation:gl 3s ease-in-out infinite alternate}@keyframes gl{to{opacity:.04}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <defs><radialGradient id="gg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#173055"/><stop offset="1" stop-color="#05070e"/></radialGradient>
+  <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset=".6" stop-color="#3a5a9a"/><stop offset="1" stop-color="#1a2440"/></linearGradient>
+  <clipPath id="scr"><rect x="186" y="156" width="528" height="308" rx="6"/></clipPath></defs>
+  <rect width="900" height="800" fill="url(#gg)"/>
+  <ellipse class="glow" cx="450" cy="330" rx="380" ry="200" fill="#3fd0ff" opacity=".12"/>
+  <rect x="170" y="140" width="560" height="340" rx="14" fill="#0a0d16"/>
+  <g clip-path="url(#scr)">
+    <rect x="186" y="156" width="528" height="308" fill="url(#sc)"/>
+    <g class="pan"><path d="M100 400l120-90 80 50 110-120 120 100 98-60 120 70 100-40v184H100z" fill="#10182c"/><path d="M160 420l90-40 70 30 90-60 100 60 120-40 120 50v100H160z" fill="#0a1020"/></g>
+    <circle class="tg" cx="560" cy="300" r="7" fill="#ff4b3e"/>
+  </g>
+  <g class="ch" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95"><path d="M450 286v20M450 334v20M416 320h20M464 320h20"/></g>
+  <circle cx="450" cy="320" r="3" fill="#fff"/>
+  <rect x="196" y="434" width="120" height="10" rx="5" fill="#fff" opacity=".4"/><rect class="hp" x="196" y="434" width="120" height="10" rx="5" fill="#3fd0ff"/>
+  <g fill="#fff" opacity=".85"><rect x="640" y="430" width="60" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><text x="670" y="444" font-size="12" font-weight="700" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif">28 / 60</text></g>
+  <rect x="420" y="480" width="60" height="70" fill="#0a0d16"/><rect x="340" y="546" width="220" height="16" rx="8" fill="#0a0d16"/>
+  <g transform="translate(300 600)"><path d="M40 20h220c40 0 60 40 60 90 0 40-30 60-60 40l-40-30H80l-40 30c-30 20-60 0-60-40 0-50 20-90 60-90z" fill="#e6ebff"/><g fill="#0d1220"><rect x="56" y="58" width="40" height="12" rx="4"/><rect x="70" y="44" width="12" height="40" rx="4"/></g><g><circle class="bt" cx="224" cy="50" r="9" fill="#3fd0ff"/><circle cx="246" cy="70" r="9" fill="#ff4b3e"/><circle cx="202" cy="70" r="9" fill="#ffd23f"/><circle cx="224" cy="90" r="9" fill="#3cff9a"/></g></g></svg>

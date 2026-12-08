@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JI1PUC — Home</title>
+<meta name="claude:search" content="アマチュア無線局JI1PUCの個人ウェブサイトのトップページ。無線鉄塔やアンテナ、電波の波紋が動く。左右にスワイプやボタンで切り替えると、背景色がなめらかに変わり、浮かぶ図形と大きなイラストが入れ替わる全画面スライダー。はじめに・アマチュア無線・作品・日記・SNS・外部リンクの5つの世界を、色鮮やかなポスターのように見せる。">
+<meta name="description" content="JI1PUCのHome page。ふと思いついて作ったものや、自分自身が使いたいと思って作ったツールの公開・共有と、趣味の情報発信。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14161f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JI1PUC">
+<meta property="og:title" content="JI1PUC — Home">
+<meta property="og:description" content="JI1PUCのHome page。ふと思いついて作ったものや、自分自身が使いたいと思って作ったツールの公開・共有と、趣味の情報発信。">
+<meta property="og:image" content="img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明るく遊び心のある個人サイト。ポスターのように一枚ずつ見せる
+   IDEA: スワイプするたびに「別の世界」へ入れ替わる、果汁のようなカラーフィールド
+   PICTURE: 各ページ中央に大きな立体オブジェクト＋周りに浮かぶ小さな素材
+   COLOUR and TYPE: ページごとに地色・補色・差し色の3色。Syne 800 ＋ Zen Kaku Gothic New
+   LAYOUT: 全画面の横スナップ。左に文章、右にオブジェクト、背後に巨大な文字。600px以下は縦積み */
+:root{--bg:#14161f;--ink:#ffffff;--hh:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:10;height:var(--hh);display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);color:var(--ink);transition:color .5s}
+.logo{display:inline-block;font:800 30px/1 Syne,sans-serif;text-decoration:none;letter-spacing:.06em;margin-right:auto;white-space:nowrap;transform:scaleY(1.4);transform-origin:left center;transition:transform .25s}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button{background:none;border:0;cursor:pointer;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;opacity:.75;transition:opacity .3s,background .3s,transform .25s}
+.nav button:hover{opacity:1;transform:scale(1.1)}
+.nav button[aria-current=true]{opacity:1;background:color-mix(in srgb,currentColor 16%,transparent)}
+.menu{display:none;background:none;border:2px solid currentColor;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;min-height:44px}
+
+/* track */
+.track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;color:var(--i);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);align-items:center;gap:3vw;padding:calc(var(--hh) + 20px) max(4vw,20px) 110px}
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:800 clamp(120px,26vw,420px)/.8 Syne,sans-serif;letter-spacing:-.05em;color:var(--b);opacity:.55;white-space:nowrap;pointer-events:none;user-select:none}
+
+.txt{position:relative;z-index:3;max-width:720px}
+.kick{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--a);color:var(--ac)}
+.slide h2{font:900 clamp(34px,5.6vw,92px)/1.08 "Zen Kaku Gothic New",sans-serif;margin:18px 0 16px;text-wrap:balance;letter-spacing:-.01em}
+.slide h2 .en{display:block;font:800 clamp(16px,1.6vw,20px)/1.2 Syne,sans-serif;letter-spacing:0;opacity:.7;margin-bottom:8px}
+.slide p{font-size:clamp(16px,1.25vw,20px);margin:0 0 28px;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;min-height:52px;border-radius:999px;background:var(--i);color:var(--bgc);font-weight:700;text-decoration:none;transition:transform .25s}
+.cta:hover{transform:scale(1.07)}
+.cta svg{width:18px;height:18px}
+.sns{display:flex;flex-wrap:wrap;gap:12px}
+
+.art{position:relative;z-index:2;height:min(76vh,820px);display:grid;place-items:center}
+.art>svg{width:min(100%,900px);height:100%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+
+/* floaters */
+.fl{position:absolute;inset:0;z-index:1;pointer-events:none;transform:translate(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px));transition:transform .4s ease-out}
+.fl i{position:absolute;display:block;animation:bob var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.fl .c{border-radius:50%;background:var(--a)}
+.fl .r{border-radius:50%;border:5px solid var(--i);opacity:.8}
+.fl .p{border-radius:999px;background:var(--i)}
+.fl .s{background:var(--a);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.fl .q{background:var(--b);border-radius:30% 70% 60% 40%/50% 40% 60% 50%}
+@keyframes bob{from{transform:translateY(-14px) rotate(-8deg)}to{transform:translateY(14px) rotate(10deg)}}
+
+/* radio: はじめに */
+.sig{position:absolute;left:0;top:50%;width:100%;height:34vh;transform:translateY(-50%);pointer-events:none;opacity:.35}
+.sig path{fill:none;stroke:#ffd23f;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:14 10;animation:flow 6s linear infinite}
+.sig .s2{stroke:#fff4e6;stroke-dasharray:none;opacity:.5;animation:none}
+@keyframes flow{to{stroke-dashoffset:-240}}
+.act{font-style:normal;position:relative;display:inline-block;color:#14161f;padding:0 .12em;margin-left:-.06em;background:linear-gradient(#ffd23f,#ffd23f) left/0 100% no-repeat;border-radius:.12em;transition:background-size .6s .55s cubic-bezier(.7,0,.2,1)}
+.slide.on .act{background-size:100% 100%;animation:key 3.2s 1.4s infinite}
+@keyframes key{0%,86%,100%{transform:none}88%{transform:translate(-3px,1px) skewX(-6deg)}90%{transform:translate(4px,-1px) skewX(5deg)}92%{transform:translate(-2px,0)}94%{transform:none}}
+.wv3{position:relative;display:inline-block;width:.6em;height:.9em;vertical-align:middle;margin-left:.08em}
+.wv3 b{position:absolute;left:0;top:50%;width:var(--w);height:var(--w);border:.07em solid #ffd23f;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(45deg);opacity:0;animation:wv 1.6s infinite}
+.wv3 b:nth-child(1){--w:.3em}.wv3 b:nth-child(2){--w:.6em;animation-delay:.2s}.wv3 b:nth-child(3){--w:.9em;animation-delay:.4s}
+@keyframes wv{0%,100%{opacity:0}30%,60%{opacity:1}}
+.rings circle{transform-origin:280px 56px;animation:ring 2.4s ease-out infinite;opacity:0}
+.rings circle:nth-child(2){animation-delay:.8s}.rings circle:nth-child(3){animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.lamp{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.spec{animation:flick .5s steps(2) infinite}
+@keyframes flick{50%{opacity:.75}}
+.morse{position:absolute;left:max(5vw,20px);bottom:96px;display:flex;flex-wrap:wrap;gap:10px 16px;z-index:3;--dt:9px;--da:26px}
+.morse .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.morse .sy{display:flex;gap:5px;align-items:center;height:10px}
+.morse .sy i{width:var(--dt);height:var(--dt);border-radius:5px;background:#fff4e6;opacity:.45}
+.morse .sy i.ds{width:var(--da)}
+.morse .sy i.lit{background:#ffd23f;opacity:1;box-shadow:0 0 12px #ffd23f}
+.morse b{font:700 12px/1 Syne,sans-serif;opacity:.5}
+.morse .lt.lit b{opacity:1;color:#ffd23f}
+
+/* radio: アマチュア無線（夜明け前の空と山頂の鉄塔） */
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#070a22 0%,#121a4a 34%,#3b2e78 62%,#a8457a 80%,#ff8a4c 92%,#ffc83d 100%)}
+.sky .stars{position:absolute;left:0;top:0;width:100%;height:60%;opacity:.85}
+.sky .tw{animation:blink 2.6s ease-in-out infinite}
+.sky .ridge{position:absolute;right:0;bottom:0;width:max(100%,980px);height:auto;max-height:78%;overflow:visible}
+#radio{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
+#radio .txt{max-width:900px}
+.sky .up path{transform-box:view-box;transform-origin:1150px 40px;animation:rise 3s ease-out infinite;opacity:0}
+.sky .up path:nth-child(2){animation-delay:1s}.sky .up path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-34px) scale(2.2);opacity:0}}
+#radio .ghost{opacity:.4}
+
+/* entrance */
+.slide .txt>*,.slide .art{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.slide .art{transform:scale(.7) rotate(-8deg)}
+.slide .fl{opacity:0;transition:opacity 1s .3s,transform .4s ease-out}
+.slide.on .txt>*,.slide.on .art{opacity:1;transform:none}
+.slide.on .fl{opacity:1}
+.slide.on .txt>:nth-child(2){transition-delay:.08s}
+.slide.on .txt>:nth-child(3){transition-delay:.16s}
+.slide.on .txt>:nth-child(4){transition-delay:.24s}
+.slide.on .art{transition-delay:.1s}
+
+/* controls + footer */
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:16px;padding:18px max(5vw,20px);color:var(--ink);transition:color .5s}
+.dots{display:flex;gap:8px;margin-right:auto}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .25s}
+.dots button::after{content:"";width:10px;height:10px;border-radius:999px;background:currentColor;opacity:.4;transition:width .4s,opacity .4s}
+.dots button[aria-current=true]::after{width:32px;opacity:1}
+.arw{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,transform .25s}
+.arw:hover:not(:disabled){background:var(--ink);color:var(--bg);transform:scale(1.12)}
+.arw svg{width:20px;height:20px}
+.arw:disabled{opacity:.3;cursor:default}
+.copy{font-size:13px;opacity:.75;white-space:nowrap}
+
+@media(max-width:860px){
+  .nav{display:none;position:fixed;top:var(--hh);right:12px;flex-direction:column;background:var(--ink);color:var(--bg);padding:8px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+  .nav.open{display:flex}
+  .menu{display:block}
+}
+@media(max-width:700px){
+  .slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding:calc(var(--hh) + 28px) 20px 96px}
+  .art{height:auto;min-height:0;order:2}
+  .art>svg{height:min(42vh,340px)}
+  .slide p{font-size:16px;margin-bottom:20px}
+  .ghost{top:62%}
+  .copy{display:none}
+  .logo{font-size:24px}
+  .morse{bottom:84px;gap:8px 10px;--dt:6px;--da:17px}
+  .morse .sy{gap:3px}
+  }
+@media(max-height:560px) and (min-width:701px){.art{height:62vh}.slide p{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .track{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="#hello">JI1PUC</a>
+  <nav class="nav" id="nav" aria-label="メイン"></nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main class="track" id="track" tabindex="-1">
+
+  <section class="slide" id="hello" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="はじめに">
+    <svg class="sig" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q 37.5 20 75 100 T 150 100 T 225 100 T 300 100 T 375 100 T 450 100 T 525 100 T 600 100 T 675 100 T 750 100 T 825 100 T 900 100 T 975 100 T 1050 100 T 1125 100 T 1200 100"/><path class="s2" d="M0 100 Q 75 160 150 100 T 300 100 T 450 100 T 600 100 T 750 100 T 900 100 T 1050 100 T 1200 100"/></svg>
+    <div class="ghost" aria-hidden="true">CQ CQ</div>
+    <div class="txt">
+      <span class="kick">ようこそ</span>
+      <h2><span class="en">Welcome to my web site</span>思いついたら、<br><em class="act">即行動</em><span class="wv3" aria-hidden="true"><b></b><b></b><b></b></span></h2>
+      <p>このサイトでは、ふと思いついて作ったものや、自分自身が使いたいと思って作ったツールを公開・共有しています。また、趣味に関する情報なども発信していきます。</p>
+      <a class="cta" href="about.html">自己紹介を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 460">
+        <defs>
+          <g id="tw"><path d="M-28 0L-6 -290M28 0L6 -290" stroke-width="5"/><path d="M-28 0L25.3 -36L-22.5 -72L19.8 -108L-17.1 -144L14.3 -180L-11.6 -216L8.9 -252L-6.2 -288" stroke-width="2.5"/></g>
+          <linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset="1" stop-color="#061033"/></linearGradient>
+        </defs>
+        <path d="M-20 332Q130 318 260 332T540 330V350H-20Z" fill="#20243a"/>
+        <g transform="translate(80 332) scale(.45)" stroke="#8d95b8" opacity=".55" fill="none" stroke-linecap="round"><use href="#tw"/><path d="M0 -290V-334" stroke-width="4"/><circle class="lamp" cy="-337" r="5" fill="#ff4b3e" stroke="none"/><path d="M-62.0 -332.6L62.0 -311.4" stroke-width="4.5"/><path d="M-134.0 -283.3L22.4 -379.9M-72.7 -277.1L72.7 -366.9M-6.0 -274.3L117.6 -350.6" stroke-width="3"/></g>
+        <g transform="translate(470 332) scale(.42)" stroke="#8d95b8" opacity=".5" fill="none" stroke-linecap="round"><use href="#tw"/><path d="M0 -290V-372" stroke-width="4"/><circle class="lamp" cy="-375" r="5" fill="#ff4b3e" stroke="none"/><path d="M-64.0 -317.0L64.0 -295.0" stroke-width="4.5"/><path d="M-115.4 -280.2L0.2 -351.6M-73.0 -276.1L34.6 -342.5M-30.5 -272.0L68.9 -333.4M11.9 -267.9L103.3 -324.3" stroke-width="3"/><path d="M-64.0 -367.0L64.0 -345.0" stroke-width="4.5"/><path d="M-115.4 -330.2L0.2 -401.6M-73.0 -326.1L34.6 -392.5M-30.5 -322.0L68.9 -383.4M11.9 -317.9L103.3 -374.3" stroke-width="3"/></g>
+        <g transform="translate(170 330) scale(.66)" stroke="#b9c0dc" opacity=".8" fill="none" stroke-linecap="round"><use href="#tw"/><path d="M0 -290V-330" stroke-width="4"/><circle class="lamp" cy="-333" r="5" fill="#ff4b3e" stroke="none"/><path d="M-96.0 -334.5L96.0 -301.5" stroke-width="4.5"/><path d="M-120.4 -311.8L-52.4 -353.8M-93.3 -309.0L-30.1 -348.1M-67.9 -305.3L-6.2 -343.4M-42.4 -301.6L17.7 -338.7M-16.9 -297.8L41.6 -333.9M8.6 -294.1L65.5 -329.2M34.1 -290.3L89.4 -324.5M59.5 -286.6L113.3 -319.8" stroke-width="3"/><path d="M0 -330V-400" stroke-width="3"/><path d="M0 -334l-22 12M0 -334l22 12M0 -334l-8 16M0 -334l8 16" stroke-width="2"/></g>
+        <g transform="translate(390 330) scale(.6)" stroke="#b9c0dc" opacity=".75" fill="none" stroke-linecap="round"><use href="#tw"/><path d="M0 -290V-362" stroke-width="4"/><circle class="lamp" cy="-365" r="5" fill="#ff4b3e" stroke="none"/><path d="M-52.0 -306.9L52.0 -289.1" stroke-width="4.5"/><path d="M-75.4 -288.4L-18.2 -323.7M-54.6 -286.4L-1.5 -319.2M-34.9 -283.8L16.2 -315.4M-15.2 -281.2L33.9 -311.6M4.5 -278.6L51.6 -307.7M24.2 -276.0L69.4 -303.9" stroke-width="3"/><path d="M-52.0 -332.9L52.0 -315.1" stroke-width="4.5"/><path d="M-75.4 -314.4L-18.2 -349.7M-54.6 -312.4L-1.5 -345.2M-34.9 -309.8L16.2 -341.4M-15.2 -307.2L33.9 -337.6M4.5 -304.6L51.6 -333.7M24.2 -302.0L69.4 -329.9" stroke-width="3"/><path d="M-52.0 -358.9L52.0 -341.1" stroke-width="4.5"/><path d="M-75.4 -340.4L-18.2 -375.7M-54.6 -338.4L-1.5 -371.2M-34.9 -335.8L16.2 -367.4M-15.2 -333.2L33.9 -363.6M4.5 -330.6L51.6 -359.7M24.2 -328.0L69.4 -355.9" stroke-width="3"/></g>
+        <g class="rings" fill="none" stroke="#ffd23f" stroke-width="3"><circle cx="280" cy="56" r="40"/><circle cx="280" cy="56" r="40"/><circle cx="280" cy="56" r="40"/></g>
+        <g transform="translate(280 335) scale(.9)" stroke="#fff4e6" fill="none" stroke-linecap="round"><use href="#tw"/><path d="M0 -290V-350" stroke-width="4"/><circle class="lamp" cy="-353" r="5" fill="#ff4b3e" stroke="none"/><path d="M-72.0 -312.3L72.0 -287.7" stroke-width="4.5"/><path d="M-129.4 -271.2L-0.2 -351.0M-92.5 -268.4L27.7 -342.7M-57.1 -264.8L57.1 -335.2M-21.6 -261.1L86.4 -327.8M13.8 -257.4L115.8 -320.4" stroke-width="3"/><path d="M-72.0 -352.3L72.0 -327.7" stroke-width="4.5"/><path d="M-129.4 -311.2L-0.2 -391.0M-92.5 -308.4L27.7 -382.7M-57.1 -304.8L57.1 -375.2M-21.6 -301.1L86.4 -367.8M13.8 -297.4L115.8 -360.4" stroke-width="3"/></g>
+        <g transform="translate(150 340)">
+          <ellipse cx="180" cy="114" rx="176" ry="8" fill="#000" opacity=".55"/>
+          <rect width="360" height="108" rx="12" fill="#2b2f3b"/>
+          <rect x="6" y="6" width="348" height="96" rx="8" fill="#15171e"/>
+          <path d="M14 3H346" stroke="#4a5063" stroke-width="2" stroke-linecap="round"/>
+          <rect x="16" y="16" width="16" height="10" rx="3" fill="#3a3f4f"/>
+          <g fill="#2f3442"><rect x="16" y="34" width="16" height="9" rx="2"/><rect x="16" y="50" width="16" height="9" rx="2"/><rect x="16" y="66" width="16" height="9" rx="2"/></g>
+          <circle cx="24" cy="88" r="4.5" fill="#000" stroke="#3a3f4f" stroke-width="2"/>
+          <g stroke="#3d4352" stroke-width="2"><circle cx="61" cy="34" r="16" fill="#262a35"/><circle cx="61" cy="34" r="9" fill="#1b1e27"/><circle cx="61" cy="74" r="16" fill="#262a35"/><circle cx="61" cy="74" r="9" fill="#1b1e27"/></g>
+          <rect x="88" y="12" width="152" height="72" rx="4" fill="#06102a" stroke="#2c3550" stroke-width="2"/>
+          <text x="95" y="25" fill="#fff" font-family="Syne,sans-serif" font-weight="700" font-size="10">14.195.00</text>
+          <text x="208" y="25" fill="#ffd23f" font-family="Syne,sans-serif" font-weight="700" font-size="8">USB</text>
+          <polyline class="spec" points="92,50 100,49 106,47 112,50 120,44 124,49 132,48 138,38 141,48 150,49 156,46 160,32 164,30 168,46 176,49 186,47 192,42 196,49 206,48 214,44 220,49 236,49" fill="none" stroke="#ffd23f" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="92" y="53" width="144" height="27" fill="url(#wf)"/>
+          <g stroke="#8fd3ff" stroke-width="2" opacity=".8"><path d="M138 53v14M161 53v27M165 53v22M192 53v10M214 53v18"/></g>
+          <path d="M163 29V80" stroke="#ff4b3e" stroke-width="1"/>
+          <g fill="#2f3442"><rect x="92" y="89" width="16" height="7" rx="2"/><rect x="113" y="89" width="16" height="7" rx="2"/><rect x="134" y="89" width="16" height="7" rx="2"/><rect x="155" y="89" width="16" height="7" rx="2"/><rect x="176" y="89" width="16" height="7" rx="2"/><rect x="197" y="89" width="16" height="7" rx="2"/><rect x="218" y="89" width="16" height="7" rx="2"/></g>
+          <circle cx="290" cy="52" r="34" fill="#22252f" stroke="#3d4352" stroke-width="3"/>
+          <circle cx="290" cy="52" r="27" fill="none" stroke="#30343f" stroke-width="3" stroke-dasharray="2 3"/>
+          <circle cx="304" cy="40" r="6" fill="#15171e"/>
+          <path d="M262 36a32 32 0 0 1 22-16" stroke="#5a6176" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="340" cy="26" r="8" fill="#262a35" stroke="#3d4352" stroke-width="2"/>
+          <circle cx="340" cy="78" r="12" fill="#262a35" stroke="#3d4352" stroke-width="2"/>
+          <circle cx="252" cy="92" r="3" fill="#3cff7a"/>
+          <circle class="lamp" cx="262" cy="92" r="3" fill="#ff4b3e"/>
+        </g>
+      </svg>
+    </div>
+    <div class="morse" id="morse" aria-hidden="true"></div>
+    <div class="fl" style="--d:1.4"><i class="r" style="left:46%;top:16%;width:40px;height:40px;--t:5s"></i><i class="r" style="left:88%;top:70%;width:48px;height:48px;--dl:-2s"></i><i class="c" style="left:8%;top:76%;width:16px;height:16px"></i></div>
+    <div class="fl" style="--d:-.8"><i class="p" style="left:52%;top:80%;width:60px;height:16px;--dl:-1s"></i><i class="c" style="left:84%;top:18%;width:22px;height:22px;--t:7s"></i><i class="p" style="left:30%;top:88%;width:28px;height:12px"></i></div>
+  </section>
+
+  <section class="slide" id="radio" data-bg="#0b1030" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#26306a;--bgc:#0b1030" aria-label="アマチュア無線">
+    <div class="sky" aria-hidden="true">
+      <svg class="stars" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMin slice"><g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="240" cy="150" r="1.2"/><circle cx="380" cy="40" r="2" class="tw"/><circle cx="520" cy="190" r="1.2"/><circle cx="660" cy="90" r="1.5"/><circle cx="760" cy="30" r="1.1"/><circle cx="880" cy="160" r="1.8" class="tw" style="animation-delay:-1s"/><circle cx="990" cy="70" r="1.2"/><circle cx="1080" cy="210" r="1.4"/><circle cx="1180" cy="40" r="2.2" class="tw" style="animation-delay:-2s"/><circle cx="1300" cy="130" r="1.2"/><circle cx="1420" cy="60" r="1.6"/><circle cx="1530" cy="170" r="1.3"/><circle cx="160" cy="250" r="1"/><circle cx="440" cy="300" r="1"/><circle cx="1380" cy="280" r="1"/><circle cx="1560" cy="20" r="1.2"/><circle cx="40" cy="190" r="1.3" class="tw" style="animation-delay:-.5s"/></g></svg>
+      <svg class="ridge" viewBox="0 0 1600 560" preserveAspectRatio="xMaxYMax meet">
+        <path d="M0 400L140 330L260 372L420 270L560 340L700 290L840 352L960 300L1100 360L1260 250L1400 320L1600 280V560H0Z" fill="#3a3a7a" opacity=".55"/>
+        <path d="M0 470L180 390L320 440L480 360L640 430L780 380L920 440L1020 330L1080 300L1120 220L1150 190L1180 222L1230 270L1320 330L1460 370L1600 350V560H0Z" fill="#241f55"/>
+        <path d="M1150 190L1120 220L1135 228L1150 214L1168 232L1180 222Z" fill="#c9c6ff" opacity=".55"/>
+        <path d="M0 520L220 470L420 500L620 455L820 505L1000 470L1200 500L1400 465L1600 490V560H0Z" fill="#120f2e"/>
+        <g transform="translate(1150 192)" stroke="#120f2e" stroke-linecap="round" fill="none">
+          <path d="M-12 0L-3 -120M12 0L3 -120" stroke-width="4"/>
+          <path d="M-12 0L10 -20L-9 -40L8 -60L-7 -80L6 -100L-4 -118" stroke-width="2"/>
+          <path d="M0 -120V-140M-34 -134L34 -126M-46 -118L0 -150M-20 -116L20 -146" stroke-width="3"/>
+          <circle class="lamp" cy="-143" r="4" fill="#ff4b3e" stroke="none"/>
+        </g>
+        <g class="up" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/></g>
+      </svg>
+    </div>
+    <div class="ghost" aria-hidden="true">RADIO</div>
+    <div class="txt">
+      <span class="kick">アマチュア無線</span>
+      <h2><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h2>
+      <p>アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
+      <a class="cta" href="radio.html">無線活動について見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="fl" style="--d:1.2"><i class="c" style="left:8%;top:22%;width:14px;height:14px"></i><i class="s" style="left:62%;top:16%;width:30px;height:30px;--t:5s"></i></div>
+    <div class="fl" style="--d:-1"><i class="c" style="left:90%;top:12%;width:10px;height:10px"></i></div>
+  </section>
+
+  <section class="slide" id="works" data-bg="#2c5cff" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#4b76ff;--bgc:#2c5cff" aria-label="作品">
+    <div class="ghost" aria-hidden="true">WORKS</div>
+    <div class="txt">
+      <span class="kick">作品</span>
+      <h2><span class="en">Selected works</span>つくったものを、<br>並べています。</h2>
+      <p>アプリ、デザイン、ちょっとした実験まで。完成品も、途中のものも、気に入っているものから順に紹介します。</p>
+      <a class="cta" href="works.html">作品を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <ellipse cx="200" cy="366" rx="140" ry="14" fill="#000" opacity=".2"/>
+        <g transform="rotate(-14 200 220)"><rect x="80" y="110" width="200" height="240" rx="24" fill="#ff4b3e"/><rect x="100" y="130" width="160" height="110" rx="12" fill="#ff8a7a"/></g>
+        <g transform="rotate(8 200 220)"><rect x="120" y="90" width="200" height="250" rx="24" fill="#ffd23f"/><circle cx="220" cy="170" r="44" fill="#ff6b2c"/><rect x="146" y="250" width="120" height="14" rx="7" fill="#14161f" opacity=".8"/><rect x="146" y="276" width="80" height="14" rx="7" fill="#14161f" opacity=".4"/></g>
+        <g transform="rotate(-2 200 220)"><rect x="100" y="70" width="190" height="250" rx="24" fill="#fff"/><path d="M124 230l46-56 36 40 26-26 34 42z" fill="#2c5cff"/><circle cx="246" cy="120" r="18" fill="#ffd23f"/><rect x="124" y="262" width="110" height="14" rx="7" fill="#14161f"/><rect x="124" y="288" width="70" height="12" rx="6" fill="#14161f" opacity=".35"/></g>
+        <path d="M112 86a24 24 0 0 1 22-14" stroke="#c9d6ff" stroke-width="6" fill="none" stroke-linecap="round" transform="rotate(-2 200 220)"/>
+      </svg>
+    </div>
+    <div class="fl" style="--d:1.3"><i class="s" style="left:48%;top:18%;width:44px;height:44px"></i><i class="c" style="left:92%;top:66%;width:24px;height:24px;--dl:-2s"></i><i class="r" style="left:6%;top:80%;width:44px;height:44px;--t:7s"></i></div>
+    <div class="fl" style="--d:-.9"><i class="p" style="left:84%;top:16%;width:70px;height:20px"></i><i class="q" style="left:56%;top:82%;width:60px;height:50px;--dl:-1s"></i></div>
+  </section>
+
+  <section class="slide" id="journal" data-bg="#ff8fb8" data-ink="#3a0b22" style="--i:#3a0b22;--a:#ff4b3e;--ac:#fff;--b:#ffb0cd;--bgc:#ff8fb8" aria-label="日記">
+    <div class="ghost" aria-hidden="true">NOTES</div>
+    <div class="txt">
+      <span class="kick">日記</span>
+      <h2><span class="en">Journal</span>日々のことを、<br>書きとめる。</h2>
+      <p>学んだこと、うまくいかなかったこと、うれしかったこと。気取らずに、思ったことをそのまま残していきます。</p>
+      <a class="cta" href="#contact" data-go="4">SNS・外部リンクへ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <ellipse cx="200" cy="364" rx="150" ry="14" fill="#000" opacity=".15"/>
+        <path d="M200 110c-40-26-100-30-150-16v240c50-14 110-10 150 16z" fill="#fff"/>
+        <path d="M200 110c40-26 100-30 150-16v240c-50-14-110-10-150 16z" fill="#fff4f7"/>
+        <path d="M200 110v240" stroke="#e86b98" stroke-width="4"/>
+        <g stroke="#3a0b22" stroke-width="8" stroke-linecap="round" opacity=".75"><path d="M80 150q50-8 96 6"/><path d="M80 186q50-8 96 6"/><path d="M80 222q34-6 60 2"/></g>
+        <circle cx="282" cy="190" r="44" fill="#ff4b3e"/><path d="M262 190l14 14 26-28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="236" y="262" width="92" height="12" rx="6" fill="#3a0b22" opacity=".35"/>
+        <g transform="rotate(32 300 90)"><rect x="286" y="30" width="26" height="150" rx="6" fill="#ffd23f"/><path d="M286 180h26l-13 26z" fill="#3a0b22"/><rect x="286" y="30" width="26" height="22" rx="6" fill="#ff4b3e"/></g>
+      </svg>
+    </div>
+    <div class="fl" style="--d:1.2"><i class="c" style="left:12%;top:20%;width:20px;height:20px"></i><i class="r" style="left:86%;top:78%;width:46px;height:46px;--dl:-3s"></i><i class="s" style="left:58%;top:82%;width:34px;height:34px"></i></div>
+    <div class="fl" style="--d:-1"><i class="q" style="left:84%;top:14%;width:64px;height:54px"></i><i class="p" style="left:40%;top:12%;width:54px;height:18px;--dl:-2s"></i></div>
+  </section>
+
+  <section class="slide" id="contact" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="SNS・外部リンク">
+    <div class="ghost" aria-hidden="true">FOLLOW</div>
+    <div class="txt">
+      <span class="kick">SNS・外部リンク</span>
+      <h2><span class="en">Social &amp; links</span>SNSでも、<br>つながろう。</h2>
+      <p>アマチュア無線の事について各SNSで発信しています。</p>
+      <div class="sns"><a class="cta" href="https://x.com/ji1puc__777" target="_blank" rel="noopener">X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.instagram.com/ji1puc77" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.youtube.com/channel/UC2k_hKi8JmpdAYYjyVyQscg" target="_blank" rel="noopener">Youtube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <ellipse cx="190" cy="364" rx="110" ry="12" fill="#000" opacity=".5"/>
+        <path d="M40 300q90-40 160-90" stroke="#ffd23f" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>
+        <path d="M360 70L70 196l100 34z" fill="#fff"/>
+        <path d="M360 70L170 230l30 96z" fill="#d6dcf5"/>
+        <path d="M360 70L200 326l56-140z" fill="#fff"/>
+        <path d="M170 230l30 96 18-62z" fill="#9aa3c7"/>
+        <circle cx="300" cy="300" r="30" fill="#ffd23f"/><circle cx="290" cy="290" r="9" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="fl" style="--d:1.3"><i class="s" style="left:40%;top:12%;width:32px;height:32px"></i><i class="c" style="left:90%;top:20%;width:16px;height:16px"></i><i class="r" style="left:64%;top:84%;width:44px;height:44px;--dl:-2s"></i></div>
+    <div class="fl" style="--d:-1"><i class="s" style="left:80%;top:62%;width:22px;height:22px;--dl:-1s"></i><i class="c" style="left:46%;top:14%;width:10px;height:10px"></i><i class="p" style="left:36%;top:90%;width:50px;height:16px"></i></div>
+  </section>
+
+</main>
+
+<div class="ctl">
+  <div class="dots" id="dots" aria-label="ページ"></div>
+  <span class="copy">© <span id="yr"></span> JI1PUC</span>
+  <button class="arw" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button class="arw" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+
+<script>
+{
+  const track = document.getElementById('track');
+  const slides = [...track.querySelectorAll('.slide')];
+  const root = document.documentElement;
+  const nav = document.getElementById('nav');
+  const dots = document.getElementById('dots');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const menu = document.getElementById('menu');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const names = slides.map(s => s.getAttribute('aria-label'));
+  nav.innerHTML = names.map((n, i) => `<button data-go="${i}">${n}</button>`).join('');
+  dots.innerHTML = names.map((n, i) => `<button data-go="${i}" aria-label="${n}"></button>`).join('');
+
+  const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+  const mix = (a, b, t) => 'rgb(' + hex(a).map((v, k) => Math.round(v + (hex(b)[k] - v) * t)).join(',') + ')';
+
+  let cur = -1;
+  const go = i => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  const setActive = i => {
+    if (i === cur) return;
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    for (const b of document.querySelectorAll('.nav button, .dots button')) b.setAttribute('aria-current', +b.dataset.go === i);
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    root.style.setProperty('--ink', slides[i].dataset.ink);
+    if (history.replaceState) history.replaceState(null, '', '#' + slides[i].id);
+  };
+
+  const onScroll = () => {
+    const f = track.scrollLeft / track.clientWidth;
+    const a = Math.floor(f), b = Math.min(a + 1, slides.length - 1), t = f - a;
+    root.style.setProperty('--bg', mix(slides[a].dataset.bg, slides[b].dataset.bg, t));
+    setActive(Math.round(f));
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    e.preventDefault();
+    go(+b.dataset.go);
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  menu.addEventListener('click', () => {
+    const o = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', o);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  // マウスホイールの縦スクロールを横移動に変換
+  let lock = 0;
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now < lock || Math.abs(e.deltaY) < 8) return;
+    lock = now + 900;
+    go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // マウスの位置に合わせて素材が少し動く
+  if (matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', e => {
+      root.style.setProperty('--px', ((e.clientX / innerWidth) - .5) * 20);
+      root.style.setProperty('--py', ((e.clientY / innerHeight) - .5) * 20);
+    });
+  }
+
+  // 左下のモールス信号「JI1PUC」を実際の速さの比率で送信
+  const code = [['J', '.---'], ['I', '..'], ['1', '.----'], ['P', '.--.'], ['U', '..-'], ['C', '-.-.']];
+  const mo = document.getElementById('morse');
+  mo.innerHTML = code.map(([k, v]) =>
+    `<span class="lt"><span class="sy">${[...v].map(s => `<i${s === '-' ? ' class="ds"' : ''}></i>`).join('')}</span><b>${k}</b></span>`).join('');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const U = 110, wait = ms => new Promise(r => setTimeout(r, ms));
+    (async () => {
+      for (;;) {
+        for (const lt of mo.querySelectorAll('.lt')) {
+          lt.classList.add('lit');
+          for (const el of lt.querySelectorAll('i')) {
+            el.classList.add('lit');
+            await wait(el.classList.contains('ds') ? 3 * U : U);
+            el.classList.remove('lit');
+            await wait(U);
+          }
+          await wait(2 * U);
+          lt.classList.remove('lit');
+        }
+        await wait(10 * U);
+      }
+    })();
+  }
+
+  addEventListener('resize', () => track.scrollTo({ left: cur * track.clientWidth }));
+
+  const start = Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
+  track.scrollLeft = start * track.clientWidth;
+  onScroll();
+  setActive(start);
+}
+</script>
+</body>
+</html>

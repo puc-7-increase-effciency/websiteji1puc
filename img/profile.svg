@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice"><style>.spin{animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ic{animation:ic 6s ease-in-out infinite}.i2{animation-delay:1.5s}.i3{animation-delay:3s}.i4{animation-delay:4.5s}
+@keyframes ic{0%,20%,100%{transform:scale(1)}8%{transform:scale(1.12)}}
+.wv{animation:wv 1.4s ease-in-out infinite}@keyframes wv{50%{opacity:.2}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <defs><radialGradient id="pb" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a3150"/><stop offset="1" stop-color="#0d0f16"/></radialGradient>
+  <path id="tp" d="M150 400a300 300 0 1 1 600 0a300 300 0 1 1 -600 0"/></defs>
+  <rect width="900" height="800" fill="url(#pb)"/>
+  <circle cx="450" cy="400" r="380" fill="#ffd23f" opacity=".05"/>
+  <g class="spin" style="transform-origin:450px 400px"><text font-size="24" font-weight="800" fill="#e6ebff" opacity=".55" font-family="Segoe UI,system-ui,sans-serif" xml:space="preserve"><textPath href="#tp" textLength="1870" lengthAdjust="spacing">AMATEUR RADIO  ·  DRIVE  ·  DEVELOPMENT  ·  GAMING  ·  AMATEUR RADIO  ·  DRIVE  ·  DEVELOPMENT  ·  GAMING  ·  </textPath></text></g>
+  <circle cx="450" cy="400" r="270" fill="none" stroke="#e6ebff" stroke-opacity=".15" stroke-width="2" stroke-dasharray="4 10"/>
+  <circle cx="450" cy="400" r="240" fill="#14161f" stroke="#2a2e40" stroke-width="3"/>
+  <g class="ic i1" style="transform-origin:355px 305px"><circle cx="355" cy="305" r="84" fill="#1c2030" stroke="#ffd23f" stroke-width="4"/><g transform="translate(355 305)"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-18 44L-4 -16L10 44"/><path d="M-40 -16H32"/><path d="M-34 -34V2M-14 -36V4M6 -38V6M26 -36V4" stroke-width="5"/></g><g class="wv" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M42 -40a34 34 0 0 1 0 44"/><path d="M54 -52a50 50 0 0 1 0 68" opacity=".6"/></g></g></g>
+  <g class="ic i2" style="transform-origin:545px 305px"><circle cx="545" cy="305" r="84" fill="#1c2030" stroke="#ff4b3e" stroke-width="4"/><g transform="translate(545 305)"><g stroke="#ff4b3e" stroke-width="9" fill="none"><circle r="46"/><path d="M-44 6Q0 -10 44 6M0 6V44" stroke-width="8" stroke-linecap="round"/></g><circle cy="6" r="12" fill="#ff4b3e"/></g></g>
+  <g class="ic i3" style="transform-origin:355px 495px"><circle cx="355" cy="495" r="84" fill="#1c2030" stroke="#3cff9a" stroke-width="4"/><g transform="translate(355 495)"><g stroke="#3cff9a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-24 -24l-28 24 28 24M24 -24l28 24-28 24"/><path d="M10 -36l-20 72" stroke="#e6ebff"/></g></g></g>
+  <g class="ic i4" style="transform-origin:545px 495px"><circle cx="545" cy="495" r="84" fill="#1c2030" stroke="#3fd0ff" stroke-width="4"/><g transform="translate(545 495)"><g transform="translate(-48 -36)"><path d="M14 8h68c16 0 24 16 24 36 0 16-12 24-24 16l-16-12H30L14 60C2 68-10 60-10 44-10 24-2 8 14 8z" fill="#3fd0ff"/><g fill="#0d1220"><rect x="10" y="26" width="22" height="7" rx="2"/><rect x="18" y="18" width="7" height="22" rx="2"/><circle cx="70" cy="24" r="5"/><circle cx="80" cy="36" r="5"/></g></g></g></g>
+  <circle cx="450" cy="400" r="62" fill="#ffd23f"/>
+  <text x="450" y="412" font-size="30" font-weight="900" text-anchor="middle" fill="#14161f" letter-spacing="1" font-family="Segoe UI,system-ui,sans-serif">JI1PUC</text>
+  <ellipse cx="450" cy="730" rx="230" ry="18" fill="#000" opacity=".45"/></svg>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アマチュア無線 — JI1PUC</title>
+<meta name="claude:search" content="JI1PUCのアマチュア無線ページ。夜明け前の空と山頂の鉄塔から電波が昇っていく見出しのあと、DX・国内コンテストの参加結果、移動運用、活動記録を種類ごとに絞り込めるカードで並べ、最後に設備を一覧にする。記録は radio-data.js に書き足すと表示される。">
+<meta name="description" content="JI1PUCのアマチュア無線の活動記録。DX・国内コンテストの参加結果、移動運用、設備など。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14161f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JI1PUC">
+<meta property="og:title" content="アマチュア無線 — JI1PUC">
+<meta property="og:description" content="JI1PUCのアマチュア無線の活動記録。DX・国内コンテストの参加結果、移動運用、設備など。">
+<meta property="og:image" content="img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 運用の記録を、まっすぐ積み上げていく
+   IDEA: 夜明け前の山頂。鉄塔から空へ昇る電波 ＝「さらなる高みへ」
+   PICTURE: 見出しは全画面の空と山並み。下は記録カードを横幅いっぱいに並べる
+   COLOUR and TYPE: 地 #14161f、差し色 #ffd23f（無線の章の色）。種類ごとに色分け。Syne ＋ Zen Kaku Gothic New、数字は JetBrains Mono
+   LAYOUT: 見出し → 絞り込み＋記録カード → 設備 → 締め → フッター */
+:root{--bg:#14161f;--ac:#ffd23f;--ink:#fff;--sub:#b9bfd6;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 max(4vw,20px)}
+
+.hd{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;gap:12px;padding:0 max(4vw,16px);background:linear-gradient(rgba(7,10,34,.9),transparent)}
+.logo{display:inline-block;font:800 30px/1 Syne,sans-serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;transform:scaleY(1.4);transform-origin:left center;transition:transform .25s}
+.logo:hover{transform:scale(1.06,1.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;background:none;color:inherit;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:scale(1.08);background:var(--ink);color:var(--bg)}
+.btn svg{width:16px;height:16px}
+.btn.solid{background:var(--ac);border-color:var(--ac);color:#14161f}
+
+/* 見出し: 夜明け前の空と山頂の鉄塔 */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 120px;background:linear-gradient(#070a22 0%,#121a4a 34%,#3b2e78 62%,#a8457a 80%,#ff8a4c 92%,#ffc83d 100%)}
+.hero .stars{position:absolute;left:0;top:0;width:100%;height:60%;opacity:.85}
+.tw{animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15}}
+.hero .ridge{position:absolute;right:0;bottom:-1px;width:max(100%,980px);height:auto;max-height:80%;overflow:visible}
+.lamp{animation:blink 1.4s steps(2) infinite}
+.up path{transform-box:view-box;transform-origin:1150px 40px;animation:rise 3s ease-out infinite;opacity:0}
+.up path:nth-child(2){animation-delay:1s}.up path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-34px) scale(2.2);opacity:0}}
+.hero .wrap{position:relative;width:100%}
+.kick{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--ac);color:#14161f}
+.hero h1{font:900 clamp(44px,8vw,120px)/1.08 "Zen Kaku Gothic New",sans-serif;margin:22px 0 22px;text-wrap:balance}
+.en{display:block;font:800 20px/1.2 Syne,sans-serif;opacity:.7;margin-bottom:10px}
+.hero p{margin:0;max-width:34em;color:#dfe3f5;font-size:clamp(16px,1.25vw,20px)}
+
+/* 記録 */
+.sec{padding:clamp(70px,9vw,130px) 0}
+.sec h2{font:900 clamp(34px,5vw,72px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 10px}
+.sec h2 .en{font-size:16px}
+.lead{color:var(--sub);margin:0 0 34px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 36px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats[hidden]{display:none}
+.stats div small{display:block;font-size:13px;color:var(--sub)}
+.stats b{font:800 clamp(34px,3.6vw,54px)/1.1 "JetBrains Mono",monospace;color:var(--ac)}
+.stats span{font-weight:700;margin-left:4px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.filter button{font:700 15px/1 "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.filter button:hover{transform:scale(1.08)}
+.filter button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#14161f}
+.filter button i{font-style:normal;opacity:.6;margin-left:6px;font-family:"JetBrains Mono",monospace;font-size:13px}
+
+.group+.group{margin-top:56px}
+.group>h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:900 clamp(22px,2vw,30px)/1.3 "Zen Kaku Gothic New",sans-serif}
+.group>h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.group>h3 i{font:800 15px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
+.card{--c:#ffd23f;position:relative;display:flex;flex-direction:column;background:#1b1e2a;border-radius:18px;overflow:hidden;border-top:5px solid var(--c);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .top{display:flex;align-items:center;gap:12px;font-size:14px}
+.card time{font:800 14px/1 "JetBrains Mono",monospace;color:var(--sub)}
+.card .ty{font-weight:700;padding:3px 10px;border-radius:999px;background:var(--c);color:#14161f;font-size:13px}
+.card h3{margin:0;font:900 clamp(22px,1.8vw,28px)/1.3 "Zen Kaku Gothic New",sans-serif}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.card dt{color:var(--sub)}
+.card dd{margin:0;font-weight:700}
+.card dd.num{font-family:"JetBrains Mono",monospace;color:var(--c)}
+.card p{margin:0;color:var(--sub);font-size:16px;white-space:pre-line}
+.empty{padding:60px 20px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:18px}
+
+/* 設備: 自己紹介ページの章と同じく、写真の横に文 */
+.eq{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:5vw;padding:clamp(70px,9vw,130px) max(4vw,20px) clamp(70px,9vw,130px) 0;background:#10121a;overflow:hidden}
+.eq .ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:0 28px 28px 0;background:#0d0f16;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.eq .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 15s infinite}
+.eq .ph img:nth-child(2){animation-delay:5s}.eq .ph img:nth-child(3){animation-delay:10s}
+@keyframes show{0%{opacity:0}7%,33%{opacity:1}40%,100%{opacity:0}}
+.eq .ph figcaption{position:absolute;left:20px;bottom:16px;z-index:2;font-size:13px;color:#fff;opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.eq .tx{max-width:680px}
+.eq h2{font:900 clamp(40px,5vw,84px)/1.08 "Zen Kaku Gothic New",sans-serif;margin:0 0 20px}
+.eq h2 .en{color:var(--ac);opacity:1;font-size:18px}
+.eq h3{font:800 15px/1 Syne,sans-serif;letter-spacing:.12em;color:var(--ac);margin:30px 0 8px}
+.ant{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:16px}
+.ant dt,.ant dd{padding:7px 0;border-bottom:1px solid var(--line)}
+.ant dt{font:800 15px/1.9 "JetBrains Mono",monospace;padding-right:22px;white-space:nowrap}
+.ant dd{margin:0;color:var(--sub)}
+.rig{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.rig li{font:800 16px/1 "JetBrains Mono",monospace;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25)}
+
+.end{min-height:60svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
+.end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ft{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--sub)}
+
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){.eq{grid-template-columns:minmax(0,1fr);padding:80px 0;gap:32px}.eq .ph{border-radius:0}.eq .tx{padding:0 max(4vw,20px)}}
+@media(max-width:560px){.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.up path{opacity:1}.eq .ph img:first-child{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="index.html">JI1PUC</a>
+  <a class="btn" href="index.html#radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+</header>
+
+<section class="hero">
+  <svg class="stars" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="240" cy="150" r="1.2"/><circle cx="380" cy="40" r="2" class="tw"/><circle cx="520" cy="190" r="1.2"/><circle cx="660" cy="90" r="1.5"/><circle cx="760" cy="30" r="1.1"/><circle cx="880" cy="160" r="1.8" class="tw" style="animation-delay:-1s"/><circle cx="990" cy="70" r="1.2"/><circle cx="1080" cy="210" r="1.4"/><circle cx="1180" cy="40" r="2.2" class="tw" style="animation-delay:-2s"/><circle cx="1300" cy="130" r="1.2"/><circle cx="1420" cy="60" r="1.6"/><circle cx="1530" cy="170" r="1.3"/><circle cx="160" cy="250" r="1"/><circle cx="440" cy="300" r="1"/><circle cx="1380" cy="280" r="1"/><circle cx="1560" cy="20" r="1.2"/><circle cx="40" cy="190" r="1.3" class="tw" style="animation-delay:-.5s"/></g></svg>
+  <svg class="ridge" viewBox="0 0 1600 560" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <path d="M0 400L140 330L260 372L420 270L560 340L700 290L840 352L960 300L1100 360L1260 250L1400 320L1600 280V560H0Z" fill="#3a3a7a" opacity=".55"/>
+    <path d="M0 470L180 390L320 440L480 360L640 430L780 380L920 440L1020 330L1080 300L1120 220L1150 190L1180 222L1230 270L1320 330L1460 370L1600 350V560H0Z" fill="#241f55"/>
+    <path d="M1150 190L1120 220L1135 228L1150 214L1168 232L1180 222Z" fill="#c9c6ff" opacity=".55"/>
+    <path d="M0 520L220 470L420 500L620 455L820 505L1000 470L1200 500L1400 465L1600 490V560H0Z" fill="#14161f"/>
+    <g transform="translate(1150 192)" stroke="#120f2e" stroke-linecap="round" fill="none">
+      <path d="M-12 0L-3 -120M12 0L3 -120" stroke-width="4"/>
+      <path d="M-12 0L10 -20L-9 -40L8 -60L-7 -80L6 -100L-4 -118" stroke-width="2"/>
+      <path d="M0 -120V-140M-34 -134L34 -126M-46 -118L0 -150M-20 -116L20 -146" stroke-width="3"/>
+      <circle class="lamp" cy="-143" r="4" fill="#ff4b3e" stroke="none"/>
+    </g>
+    <g class="up" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/></g>
+  </svg>
+  <div class="wrap">
+    <span class="kick">アマチュア無線</span>
+    <h1><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h1>
+    <p>アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
+  </div>
+</section>
+
+<section class="sec" id="log">
+  <div class="wrap">
+    <h2 class="rv"><span class="en">Reports</span>活動の記録</h2>
+    <p class="lead rv">コンテストの参加結果や、移動運用の報告です。</p>
+    <div class="stats rv" id="stats" hidden></div>
+    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む"></div>
+    <div id="cards" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="eq" id="gear">
+  <figure class="ph rv">
+    <img src="img/photos/idou.jpg" alt="林の中に立てた八木アンテナとバーチカルアンテナ">
+    <img src="img/photos/idou2.jpg" alt="河川敷に立てたワイヤーアンテナと八木アンテナ、車">
+    <img src="img/photos/idou3.jpg" alt="山の上の建物の横に立てたV/UHFの八木アンテナ群">
+    <figcaption>移動運用の様子</figcaption>
+  </figure>
+  <div class="tx">
+    <h2 class="rv"><span class="en">Equipment</span>設備</h2>
+    <p class="lead rv">移動運用で使っている無線機とアンテナです。</p>
+    <h3 class="rv">ANT</h3>
+    <dl class="ant rv"><dt>1.9MHz</dt><dd>Full-size dipole</dd><dt>3.5MHz</dt><dd>Full-size dipole</dd><dt>7MHz</dt><dd>Full-size dipole</dd><dt>14MHz</dt><dd>Full-size dipole</dd><dt>21MHz</dt><dd>3 element Yagi</dd><dt>28MHz</dt><dd>3 element Yagi</dd><dt>50MHz</dt><dd>6 element / 4 element Yagi</dd><dt>144MHz</dt><dd>10 element Yagi / GP</dd><dt>430MHz</dt><dd>15 element Yagi / GP</dd><dt>1200MHz</dt><dd>16 element Yagi / GP</dd></dl>
+    <h3 class="rv">RIG</h3>
+    <ul class="rig rv"><li>IC-7300</li><li>IC-9700</li><li>IC-7100</li></ul>
+  </div>
+</section>
+
+<section class="end">
+  <div>
+    <h2 class="rv">次の交信へ。</h2>
+    <div class="row rv">
+      <a class="btn solid" href="index.html">トップへ戻る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft"><div class="wrap">© <span id="yr"></span> JI1PUC</div></footer>
+
+<script src="radio-data.js"></script>
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const data = window.RADIO || {};
+  const reports = (data.reports || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // カテゴリは radio-data.js の categories で決める（書いていなければ下の4つ）
+  const cats = (data.categories && data.categories.length ? data.categories : [
+    { id: 'dx', name: 'DXコンテスト', color: '#ffd23f', contest: true },
+    { id: 'domestic', name: '国内コンテスト', color: '#ff8a4c', contest: true },
+    { id: 'portable', name: '移動運用', color: '#3cff9a' },
+    { id: 'log', name: '活動記録', color: '#8fb3ff' }
+  ]).map(c => ({ ...c, id: String(c.id) }));
+  // どのカテゴリにも当てはまらない type の記録は「その他」にまとめる
+  if (reports.some(r => !cats.find(c => c.id === r.type))) cats.push({ id: '__other', name: 'その他', color: '#b9bfd6' });
+  const catOf = r => cats.find(c => c.id === r.type) || cats.find(c => c.id === '__other');
+  const inCat = (r, c) => catOf(r) === c;
+
+  // 数字のまとめ（記録があるときだけ出す）
+  const stats = document.getElementById('stats');
+  if (reports.length) {
+    const qso = reports.reduce((n, r) => n + (Number(r.qso) || 0), 0);
+    const contests = reports.filter(r => catOf(r).contest).length;
+    const port = reports.filter(r => r.type === 'portable').length;
+    stats.innerHTML = [['コンテスト参加', contests, '回'], ['移動運用', port, '回'], ['記録した交信', qso.toLocaleString(), '局']]
+      .map(([k, v, u]) => `<div><small>${k}</small><b>${v}</b><span>${u}</span></div>`).join('');
+    stats.hidden = false;
+  }
+
+  // 絞り込みボタン（カテゴリごと）
+  const filter = document.getElementById('filter');
+  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">すべて<i>${reports.length}</i></button>`
+    + cats.map(c => `<button type="button" data-t="${esc(c.id)}" aria-pressed="false">${esc(c.name)}<i>${reports.filter(r => inCat(r, c)).length}</i></button>`).join('');
+
+  const cards = document.getElementById('cards');
+  const row = (k, v, num) => v === undefined || v === '' ? '' : `<dt>${k}</dt><dd${num ? ' class="num"' : ''}>${esc(v)}</dd>`;
+  const card = r => { const c = catOf(r); return `<article class="card" style="--c:${esc(c.color)}">
+      ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.title)}の写真" loading="lazy">` : ''}
+      <div class="in">
+        <div class="top"><time datetime="${esc(r.date)}">${esc(String(r.date).replaceAll('-', '.'))}</time><span class="ty">${esc(c.name)}</span></div>
+        <h3>${esc(r.title)}</h3>
+        <dl>${row('部門', r.category)}${row('場所', r.place)}${row('バンド', r.bands)}${row('交信数', r.qso, 1)}${row('得点', r.score, 1)}${row('結果', r.result, 1)}</dl>
+        ${r.text ? `<p>${esc(r.text)}</p>` : ''}
+      </div>
+    </article>`; };
+  const group = (c, list, head) => `<div class="group" style="--c:${esc(c.color)}">
+      ${head ? `<h3>${esc(c.name)}<i>${list.length}</i></h3>` : ''}
+      <div class="cards">${list.map(card).join('')}</div></div>`;
+  const show = id => {
+    if (!reports.length) { cards.innerHTML = '<p class="empty">記録はまだありません。</p>'; return; }
+    if (!id) {
+      // すべて: カテゴリごとに見出しを立てて分けて並べる
+      cards.innerHTML = cats.map(c => [c, reports.filter(r => inCat(r, c))]).filter(([, l]) => l.length)
+        .map(([c, l]) => group(c, l, true)).join('');
+      return;
+    }
+    const c = cats.find(x => x.id === id), list = reports.filter(r => inCat(r, c));
+    cards.innerHTML = list.length ? group(c, list, false) : `<p class="empty">${esc(c.name)}の記録はまだありません。</p>`;
+  };
+  filter.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of filter.children) x.setAttribute('aria-pressed', x === b);
+    show(b.dataset.t);
+  });
+  show('');
+
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) e.target.classList.add('in');
+  }, { threshold: .15 });
+  for (const el of document.querySelectorAll('.rv')) io.observe(el);
+}
+</script>
+</body>
+</html>
