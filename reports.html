@@ -123,6 +123,9 @@ a{color:inherit}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
 .end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .ft{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--sub)}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.pp{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:.25em;transition:transform .25s,scale .25s}
+.pp:hover{transform:scale(1.07)}
 
 .rv{opacity:0;transform:translateY(60px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -195,7 +198,7 @@ a{color:inherit}
   </div>
 </section>
 
-<footer class="ft"><div class="wrap">© <span id="yr"></span> JI1PUC</div></footer>
+<footer class="ft"><div class="wrap"><span>© <span id="yr"></span> JI1PUC</span><a class="pp" href="privacy.html">プライバシーポリシー</a></div></footer>
 
 <script src="reports-data.js"></script>
 <script>

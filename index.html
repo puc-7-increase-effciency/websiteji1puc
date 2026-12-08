@@ -139,6 +139,11 @@ button{font:inherit;color:inherit}
 .arw svg{width:20px;height:20px}
 .arw:disabled{opacity:.3;cursor:default}
 .copy{font-size:13px;opacity:.75;white-space:nowrap}
+.pp{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:.25em;transition:transform .25s,scale .25s}
+.pp:hover{transform:scale(1.07)}
+.ctl .pp{font-size:13px;opacity:.75}
+.pp.sp{display:none;margin-top:22px;font-size:14px;opacity:.8}
+.slide .txt>.pp:hover{transform:none;scale:1.07}
 
 @media(max-width:860px){
   .nav{display:none;position:fixed;top:var(--hh);right:12px;flex-direction:column;background:var(--ink);color:var(--bg);padding:8px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
@@ -151,7 +156,8 @@ button{font:inherit;color:inherit}
   .art>svg{height:min(42vh,340px)}
   .slide p{font-size:16px;margin-bottom:20px}
   .ghost{top:62%}
-  .copy{display:none}
+  .copy,.ctl .pp{display:none}
+  .pp.sp{display:inline-block}
   .logo{font-size:24px}
   .morse{bottom:84px;gap:8px 10px;--dt:6px;--da:17px}
   .morse .sy{gap:3px}
@@ -308,6 +314,7 @@ button{font:inherit;color:inherit}
       <h2><span class="en">Social &amp; links</span>SNSでも、<br>つながろう。</h2>
       <p>アマチュア無線の事について各SNSで発信しています。</p>
       <div class="sns"><a class="cta" href="https://x.com/ji1puc__777" target="_blank" rel="noopener">X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.instagram.com/ji1puc77" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.youtube.com/channel/UC2k_hKi8JmpdAYYjyVyQscg" target="_blank" rel="noopener">Youtube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      <a class="pp sp" href="privacy.html">プライバシーポリシー</a>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -328,6 +335,7 @@ button{font:inherit;color:inherit}
 
 <div class="ctl">
   <div class="dots" id="dots" aria-label="ページ"></div>
+  <a class="pp" href="privacy.html">プライバシーポリシー</a>
   <span class="copy">© <span id="yr"></span> JI1PUC</span>
   <button class="arw" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <button class="arw" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
