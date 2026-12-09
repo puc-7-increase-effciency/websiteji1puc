@@ -216,13 +216,17 @@ a{color:inherit}
   document.getElementById('yr').textContent = new Date().getFullYear();
   const root = document.documentElement;
 
+  // 画面に入るたびに再生し、完全に外れたら元に戻す（何度でもアニメーションする）
   const rio = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
-  }, { threshold: .15 });
+    for (const e of es) {
+      if (e.intersectionRatio >= .15) e.target.classList.add('in');
+      else if (!e.isIntersecting) e.target.classList.remove('in');
+    }
+  }, { threshold: [0, .15] });
   for (const el of document.querySelectorAll('.rv')) rio.observe(el);
 
   const end = document.getElementById('end');
-  const eio = new IntersectionObserver(es => { if (es[0].isIntersecting) { end.classList.add('on'); eio.disconnect(); } }, { threshold: .4 });
+  const eio = new IntersectionObserver(es => { const e = es[0]; if (e.intersectionRatio >= .4) end.classList.add('on'); else if (!e.isIntersecting) end.classList.remove('on'); }, { threshold: [0, .4] });
   eio.observe(end);
 
   // スクロールに合わせて、章ごとに背景と差し色を切り替える

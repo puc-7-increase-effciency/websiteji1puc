@@ -234,9 +234,13 @@ a{color:inherit}
 {
   document.getElementById('yr').textContent = new Date().getFullYear();
   const root = document.documentElement;
+  // 画面に入るたびに再生し、完全に外れたら元に戻す（何度でもアニメーションする）
   const io = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) e.target.classList.add('in');
-  }, { threshold: .2 });
+    for (const e of es) {
+      if (e.intersectionRatio >= .2) e.target.classList.add('in');
+      else if (!e.isIntersecting) e.target.classList.remove('in');
+    }
+  }, { threshold: [0, .2] });
   for (const el of document.querySelectorAll('.rv')) io.observe(el);
 
   // Firefox: 床への映り込み

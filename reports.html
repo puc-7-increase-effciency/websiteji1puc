@@ -304,9 +304,13 @@ a{color:inherit}
   const tone = () => { const r = hero.hidden ? null : hero.getBoundingClientRect(); hd.classList.toggle('dark', !r || r.bottom < 72); };
   addEventListener('scroll', tone, { passive: true }); addEventListener('hashchange', tone); tone();
 
+  // 画面に入るたびに再生し、完全に外れたら元に戻す（何度でもアニメーションする）
   const io = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) e.target.classList.add('in');
-  }, { threshold: .15 });
+    for (const e of es) {
+      if (e.intersectionRatio >= .15) e.target.classList.add('in');
+      else if (!e.isIntersecting) e.target.classList.remove('in');
+    }
+  }, { threshold: [0, .15] });
   for (const el of document.querySelectorAll('.rv')) io.observe(el);
 }
 </script>
