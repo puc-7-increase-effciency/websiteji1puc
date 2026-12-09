@@ -77,10 +77,12 @@
     window.addEventListener('storage', e => { if (e.key === key || e.key === null) { window[flag] = true; location.reload(); } });
     document.body.append(panel);
     // Only the privacy policy exposes the preference-change button.
-    if (location.pathname === '/privacy.html') {
-      const slot = document.querySelector('[data-analytics-settings]');
+    // Footers and other pages never get it. "/privacy" covers hosts that drop ".html".
+    if (/^\/privacy(?:\.html)?\/?$/.test(location.pathname)) {
+      const main = document.querySelector('main');
+      const slot = main && main.querySelector('[data-analytics-settings]');
       if (slot) slot.appendChild(settings);
-      else document.querySelector('main, body').appendChild(settings);
+      else if (main) main.appendChild(settings);
     }
     show(choice === null);
   }
