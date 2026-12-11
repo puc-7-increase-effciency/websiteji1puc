@@ -129,6 +129,23 @@ a{color:inherit}
 .cc .acts{display:flex;flex-wrap:wrap;gap:6px}
 .cc .acts span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffd23f}
 
+/* N1MM ログ変換（罫線の用紙に変換結果が刷り上がる） */
+.ad{background:#fbfcfc;color:#14161a}
+.ad .tb{background:#0b5d63;color:#fff}
+.ad .bd{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:12px;padding:14px;height:clamp(220px,28vw,500px)}
+.ad .drop{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed #0b5d63;border-radius:8px;padding:8px 12px;background:#e3f1f2;font-size:clamp(11px,.9vw,14px);font-weight:700}
+.ad .drop b{font-family:ui-monospace,Consolas,monospace;color:#0b5d63}
+.ad .st{display:flex;gap:clamp(10px,1.4vw,22px)}
+.ad .st span{font-size:11px;color:#5b6268;font-weight:400}
+.ad .st b{display:block;font:800 clamp(14px,1.5vw,22px)/1.1 "JetBrains Mono",monospace;color:#14161a}
+.ad .tabs{display:flex;gap:4px;border-bottom:2px solid #dfe3e6;font-size:clamp(11px,.9vw,14px);font-weight:700}
+.ad .tabs span{padding:4px 10px;margin-bottom:-2px;color:#5b6268;border-bottom:3px solid transparent}
+.ad .tabs span:first-child{color:#0b5d63;border-color:#0b5d63}
+.ad .sheet{border:1px solid #dfe3e6;border-radius:8px;overflow:hidden;padding:4px 12px;font:clamp(10px,.85vw,14px)/2 ui-monospace,Consolas,monospace}
+.ad .sheet div{border-bottom:1px solid #dfe3e6;white-space:nowrap;overflow:hidden;animation:prt 7s backwards infinite}
+.ad .sheet div:nth-child(2){animation-delay:.35s}.ad .sheet div:nth-child(3){animation-delay:.7s}.ad .sheet div:nth-child(4){animation-delay:1.05s}.ad .sheet div:nth-child(5){animation-delay:1.4s}.ad .sheet div:nth-child(6){animation-delay:1.75s}.ad .sheet div:nth-child(7){animation-delay:2.1s}.ad .sheet div:nth-child(8){animation-delay:2.45s}.ad .sheet div:nth-child(9){animation-delay:2.8s}.ad .sheet div:nth-child(10){animation-delay:3.15s}
+@keyframes prt{0%{opacity:0;transform:translateY(-6px)}6%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -150,6 +167,7 @@ a{color:inherit}
   .cc .bd{grid-template-columns:minmax(0,1fr)}
   .bq .rig small{display:none}
   .cc .side{display:none}
+  .ad .st span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}}
 </style>
@@ -217,6 +235,28 @@ a{color:inherit}
       <p class="rv" data-en="Just paste your text to see its character count right away, plus how many Japanese manuscript pages (genkō yōshi) it would fill. You can also analyze the text, check it for typos, and save it temporarily. (The tool itself is in Japanese.)">文章を貼りつけるだけで、文字数や原稿用紙に換算した枚数がすぐにわかります。文章の分析や誤字脱字のチェック、一時保存もできます。</p>
       <ul class="tags rv" data-en="&lt;li&gt;Character count&lt;/li&gt;&lt;li&gt;Manuscript pages&lt;/li&gt;&lt;li&gt;Typo check&lt;/li&gt;&lt;li&gt;Temporary save&lt;/li&gt;"><li>文字数カウント</li><li>原稿用紙換算</li><li>誤字脱字の確認</li><li>一時保存</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/character-counter/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" data-bg="#0a1a1c" data-ac="#5fc3c9" aria-label="N1MM ログ変換" data-en-aria-label="N1MM Log Converter">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot ad" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>N1MM ログ変換</span></div>
+        <div class="bd">
+          <div class="drop"><b>contest.adi</b><div class="st"><div><span>QSO</span><b>128</b></div><div><span>マルチ</span><b>42</b></div><div><span>重複</span><b>2</b></div></div></div>
+          <div class="tabs"><span>HAMLOG CSV</span><span>JARL電子ログ</span></div>
+          <div class="sheet"><div>JJ2JQF,26/11/03,09:12J,59913M,59910M,7,CW,,,J</div><div>JK1ODF,26/11/03,09:14J,59911H,59910M,14,CW,,,N</div><div>JQ7EBU,26/11/03,09:15J,59904M,59910M,7,CW,,,J</div><div>JJ0WIE,26/11/03,09:17J,59909M,59910M,14,CW,,,J</div><div>JK1SCJ,26/11/03,09:20J,59913H,59910M,7,CW,,,N</div><div>JQ1TIV,26/11/03,09:22J,59914M,59910M,14,CW,,,J</div><div>7N4AJE,26/11/03,09:25J,59912H,59910M,7,CW,,,J</div><div>JQ1BVI,26/11/03,09:27J,59913M,59910M,14,CW,,,J</div><div>JR9FFO,26/11/03,09:30J,59911M,59910M,7,CW,,,N</div><div>JP1QGO,26/11/03,09:33J,59910H,59910M,14,CW,,,J</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="N1MM Log Converter">N1MM <span style="white-space:nowrap">ログ変換</span></h2>
+      <p class="rv" data-en="Converts an ADIF file exported from N1MM Logger+ into a CSV you can import into HAMLOG, and into an electronic log for submitting to JARL contests — no need to go through CTESTWIN. Your file is processed only in your browser and is never sent anywhere. (The tool itself is in Japanese.)">N1MM Logger+ で書き出した ADIF ファイルを、HAMLOG に取り込める CSV と、JARL のコンテストに提出する電子ログに変換します。CTESTWIN を通す必要はありません。ファイルはブラウザの中だけで処理され、外部には送信されません。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;ADIF import&lt;/li&gt;&lt;li&gt;HAMLOG CSV&lt;/li&gt;&lt;li&gt;JARL electronic log&lt;/li&gt;&lt;li&gt;Duplicate check&lt;/li&gt;&lt;li&gt;Multiplier tally&lt;/li&gt;"><li>ADIF 読み込み</li><li>HAMLOG CSV</li><li>JARL 電子ログ</li><li>重複チェック</li><li>マルチ集計</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/adif-converter/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
