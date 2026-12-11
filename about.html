@@ -3,8 +3,9 @@
 <head>
 <script src="/analytics-consent.js?v=2" defer></script>
 <meta charset="utf-8">
+<script src="/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>自己紹介 — JI1PUC</title>
+<title data-en="About — JI1PUC">自己紹介 — JI1PUC</title>
 <meta name="claude:search" content="JI1PUCの自己紹介ページ。19歳の大学1年生が、アマチュア無線、ドライブ、ソフトウェア開発、ゲームの4つの趣味を、画面いっぱいの写真と文章で章ごとに紹介する。スクロールすると章ごとに夜の色が切り替わる。">
 <meta name="description" content="JI1PUCの自己紹介。アマチュア無線、ドライブ、ソフトウェア開発、ゲームなど。">
 <link rel="canonical" href="https://ji1puc.com/about.html">
@@ -128,37 +129,38 @@ a{color:inherit}
 
 <header class="hd">
   <a class="logo" href="index.html">JI1PUC</a>
-  <a class="btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+  <button class="lang-sw" data-lang-switch></button>
+  <a class="btn" href="index.html" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M19 12H5M11 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
 </header>
 
 <section class="hero" data-bg="#14161f" data-ac="#ffd23f">
   <div>
-    <span class="kick">自己紹介</span>
-    <h1><span class="en">About me</span>はじめまして、<br>JI1PUCです！</h1>
+    <span class="kick" data-en="About">自己紹介</span>
+    <h1 data-en="&lt;span class=&quot;en&quot;&gt;About me&lt;/span&gt;Nice to meet you,&lt;br&gt;I&amp;#39;m JI1PUC!"><span class="en">About me</span>はじめまして、<br>JI1PUCです！</h1>
     <div class="facts">
-      <div><small>2026年現在</small><p><b>19</b><span>歳</span></p></div>
-      <div><small>大学</small><p><b>1</b><span>年生</span></p></div>
-      <div><small>趣味</small><p><b>4</b><span>つ以上</span></p></div>
+      <div><small data-en="Age (2026)">2026年現在</small><p><b>19</b><span data-en="">歳</span></p></div>
+      <div><small data-en="University">大学</small><p><b>1</b><span data-en="st year">年生</span></p></div>
+      <div><small data-en="Hobbies">趣味</small><p><b>4</b><span data-en="+">つ以上</span></p></div>
     </div>
-    <p>趣味はアマチュア無線、ドライブ、ソフトウェア開発、ゲームなど、興味を持ったことには積極的に挑戦しています。</p>
-    <nav class="chips" aria-label="趣味">
-      <a href="#radio">アマチュア無線</a><a href="#drive">ドライブ</a><a href="#dev">開発</a><a href="#game">ゲーム</a>
+    <p data-en="My hobbies include amateur radio, driving, software development, and gaming. I like to dive into anything that catches my interest.">趣味はアマチュア無線、ドライブ、ソフトウェア開発、ゲームなど、興味を持ったことには積極的に挑戦しています。</p>
+    <nav class="chips" aria-label="趣味" data-en-aria-label="Hobbies">
+      <a href="#radio" data-en="Amateur Radio">アマチュア無線</a><a href="#drive" data-en="Driving">ドライブ</a><a href="#dev" data-en="Development">開発</a><a href="#game" data-en="Gaming">ゲーム</a>
     </nav>
   </div>
-  <figure class="ph"><img src="img/profile.svg" alt="アマチュア無線・ドライブ・開発・ゲームを組み合わせたJI1PUCのアイコン"></figure>
+  <figure class="ph"><img src="img/profile.svg" data-en-alt="JI1PUC icon combining amateur radio, driving, development, and gaming" alt="アマチュア無線・ドライブ・開発・ゲームを組み合わせたJI1PUCのアイコン"></figure>
 </section>
 
 <section class="ch" id="radio" data-bg="#0f1626" data-ac="#ffd23f">
-  <figure class="ph rv"><img src="img/radio.svg" alt="コンテストファームのタワーと八木アンテナ、森の中の移動運用のイラスト"></figure>
+  <figure class="ph rv"><img src="img/radio.svg" data-en-alt="Illustration of a contest station tower with Yagi antennas, and a portable station in the forest" alt="コンテストファームのタワーと八木アンテナ、森の中の移動運用のイラスト"></figure>
   <div class="tx">
-    <span class="en rv">Amateur Radio</span>
-    <h2 class="rv">アマチュア無線</h2>
-    <p class="rv">小学2年生のときに第四級・第三級アマチュア無線技士の資格を取得し、アマチュア無線を始めました。アマチュア無線では、主にコンテストを中心に活動しています。移動運用がメインで、山やさまざまな地域へ足を運び、各地のローカルコンテストなどを楽しんでいます。</p>
-    <p class="rv">また、DXコンテストには、ひよどり山コンテストファームからLP（Low Power）部門で参加しています。</p>
+    <span class="en rv" data-en="アマチュア無線">Amateur Radio</span>
+    <h2 class="rv" data-en="Amateur Radio">アマチュア無線</h2>
+    <p class="rv" data-en="I earned my 4th- and 3rd-class amateur radio operator licenses in the second grade of elementary school, and that is when I started. I mainly take part in contests, usually as a portable station: I head out to mountains and different regions and enjoy local contests across Japan.">小学2年生のときに第四級・第三級アマチュア無線技士の資格を取得し、アマチュア無線を始めました。アマチュア無線では、主にコンテストを中心に活動しています。移動運用がメインで、山やさまざまな地域へ足を運び、各地のローカルコンテストなどを楽しんでいます。</p>
+    <p class="rv" data-en="For DX contests, I operate in the LP (Low Power) category from the Hiyodori-yama Contest Farm.">また、DXコンテストには、ひよどり山コンテストファームからLP（Low Power）部門で参加しています。</p>
     <dl class="dl rv">
-      <div><dt>活動の中心</dt><dd>コンテスト</dd></div>
-      <div><dt>運用スタイル</dt><dd>移動運用（山や各地へ）</dd></div>
-      <div><dt>DXコンテスト</dt><dd>ひよどり山コンテストファームから LP 部門で参加</dd></div>
+      <div data-en="&lt;dt&gt;Main focus&lt;/dt&gt;&lt;dd&gt;Contests&lt;/dd&gt;"><dt>活動の中心</dt><dd>コンテスト</dd></div>
+      <div data-en="&lt;dt&gt;Operating style&lt;/dt&gt;&lt;dd&gt;Portable (mountains and around Japan)&lt;/dd&gt;"><dt>運用スタイル</dt><dd>移動運用（山や各地へ）</dd></div>
+      <div data-en="&lt;dt&gt;DX contests&lt;/dt&gt;&lt;dd&gt;LP category from the Hiyodori-yama Contest Farm&lt;/dd&gt;"><dt>DXコンテスト</dt><dd>ひよどり山コンテストファームから LP 部門で参加</dd></div>
     </dl>
   </div>
   <div class="ghost" aria-hidden="true">RADIO</div>
@@ -166,53 +168,54 @@ a{color:inherit}
 
 <section class="ch flip" id="drive" data-bg="#1a0d14" data-ac="#ff4b3e">
   <div class="tx">
-    <span class="en rv">Driving</span>
-    <h2 class="rv">ドライブ</h2>
-    <p class="rv">車を運転することが好きで、アマチュア無線の移動運用先へ向かう道中も楽しみの一つです。</p>
-    <p class="rv">また、友人と夜のドライブに出かけたり、知らない場所を訪れたりすることも好きです。</p>
-    <ul class="tags rv"><li>移動運用先への道中</li><li>友人と夜のドライブ</li><li>知らない場所へ</li></ul>
+    <span class="en rv" data-en="ドライブ">Driving</span>
+    <h2 class="rv" data-en="Driving">ドライブ</h2>
+    <p class="rv" data-en="I love driving, and the trip to a portable operating site is part of the fun.">車を運転することが好きで、アマチュア無線の移動運用先へ向かう道中も楽しみの一つです。</p>
+    <p class="rv" data-en="I also enjoy night drives with friends and visiting places I have never been.">また、友人と夜のドライブに出かけたり、知らない場所を訪れたりすることも好きです。</p>
+    <ul class="tags rv" data-en="&lt;li&gt;On the way to portable sites&lt;/li&gt;&lt;li&gt;Night drives with friends&lt;/li&gt;&lt;li&gt;Somewhere new&lt;/li&gt;"><li>移動運用先への道中</li><li>友人と夜のドライブ</li><li>知らない場所へ</li></ul>
   </div>
-  <figure class="ph rv"><img src="img/drive.svg" alt="アンビエントライトが灯る運転席と、夕暮れの山並みと車のイラスト"></figure>
+  <figure class="ph rv"><img src="img/drive.svg" data-en-alt="Illustration of a driver’s seat with ambient lighting, and a car with mountains at dusk" alt="アンビエントライトが灯る運転席と、夕暮れの山並みと車のイラスト"></figure>
   <div class="ghost" aria-hidden="true">DRIVE</div>
 </section>
 
 <section class="ch" id="dev" data-bg="#0b1512" data-ac="#3cff9a">
-  <figure class="ph rv"><img style="object-position:left top" src="img/dev.svg" alt="コンテスト練習ソフトの画面のイラスト"></figure>
+  <figure class="ph rv"><img style="object-position:left top" src="img/dev.svg" data-en-alt="Illustration of the contest practice software screen" alt="コンテスト練習ソフトの画面のイラスト"></figure>
   <div class="tx">
-    <span class="en rv">Development</span>
-    <h2 class="rv">開発</h2>
-    <p class="rv">「こんなものがあったら便利だな」「自分で使ってみたいな」と思ったものを、実際に形にしています。</p>
-    <p class="rv">自分自身が使うために開発したツールや、思いつきから生まれたソフトウェアなどを、このWebサイトを通じて公開・共有していきます。</p>
-    <div class="rv" style="margin-top:28px"><a class="btn solid" href="works.html">作品を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <span class="en rv" data-en="開発">Development</span>
+    <h2 class="rv" data-en="Development">開発</h2>
+    <p class="rv" data-en="When I think “this would be handy” or “I’d like to use this myself,” I actually build it.">「こんなものがあったら便利だな」「自分で使ってみたいな」と思ったものを、実際に形にしています。</p>
+    <p class="rv" data-en="I share the tools I made for my own use, and software that grew out of a passing idea, here on this website.">自分自身が使うために開発したツールや、思いつきから生まれたソフトウェアなどを、このWebサイトを通じて公開・共有していきます。</p>
+    <div class="rv" style="margin-top:28px"><a class="btn solid" href="works.html" data-en="See my works &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;">作品を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
   <div class="ghost" aria-hidden="true">DEV</div>
 </section>
 
 <section class="ch flip" id="game" data-bg="#0d1220" data-ac="#3fd0ff">
   <div class="tx">
-    <span class="en rv">Gaming</span>
-    <h2 class="rv">ゲーム</h2>
-    <p class="rv">ゲームも好きで、特にApex Legendsをよくプレイしています。</p>
+    <span class="en rv" data-en="ゲーム">Gaming</span>
+    <h2 class="rv" data-en="Gaming">ゲーム</h2>
+    <p class="rv" data-en="I love games too, especially Apex Legends, which I play a lot.">ゲームも好きで、特にApex Legendsをよくプレイしています。</p>
     <p class="big rv">Apex Legends</p>
-    <small class="rv" style="display:block">よくプレイしているゲーム</small>
+    <small class="rv" style="display:block" data-en="The game I play most">よくプレイしているゲーム</small>
   </div>
-  <figure class="ph rv"><img src="img/game.svg" alt="ゲーム画面とコントローラーのイラスト"></figure>
+  <figure class="ph rv"><img src="img/game.svg" data-en-alt="Illustration of a game screen and a controller" alt="ゲーム画面とコントローラーのイラスト"></figure>
   <div class="ghost" aria-hidden="true">GAME</div>
 </section>
 
 <section class="end" id="end" data-bg="#14161f" data-ac="#ffd23f">
   <div>
-    <p>思いついたら、<br><em class="act">即行動</em></p>
+    <p data-en="Got an idea?&lt;br&gt;&lt;em class=&quot;act&quot;&gt;Act on it.&lt;/em&gt;">思いついたら、<br><em class="act">即行動</em></p>
     <div class="row">
-      <a class="btn solid" href="index.html">トップへ戻る</a>
+      <a class="btn solid" href="index.html" data-en="Back to home">トップへ戻る</a>
     </div>
   </div>
 </section>
 
-<footer class="ft"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html">お問い合わせ</a><a class="pp" href="privacy.html">プライバシーポリシー</a></span></footer>
+<footer class="ft"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html" data-en="Contact">お問い合わせ</a><a class="pp" href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a></span></footer>
 
 <script>
 {
+  if (window.I18N) I18N.apply();
   document.getElementById('yr').textContent = new Date().getFullYear();
   const root = document.documentElement;
 

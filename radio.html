@@ -3,8 +3,9 @@
 <head>
 <script src="/analytics-consent.js?v=2" defer></script>
 <meta charset="utf-8">
+<script src="/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>アマチュア無線 — JI1PUC</title>
+<title data-en="Amateur Radio — JI1PUC">アマチュア無線 — JI1PUC</title>
 <meta name="claude:search" content="JI1PUCのアマチュア無線ページ。夜明け前の空と山頂の鉄塔から電波が昇っていく見出しのあと、DX・国内コンテストの参加結果、移動運用、活動記録を種類ごとに絞り込めるカードで並べ、最後に設備を一覧にする。記録は radio-data.js に書き足すと表示される。">
 <meta name="description" content="JI1PUCのアマチュア無線の活動記録。DX・国内コンテストの参加結果、移動運用、設備など。">
 <link rel="canonical" href="https://ji1puc.com/radio.html">
@@ -132,7 +133,8 @@ a{color:inherit}
 
 <header class="hd">
   <a class="logo" href="index.html">JI1PUC</a>
-  <a class="btn" href="index.html#radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+  <button class="lang-sw" data-lang-switch></button>
+  <a class="btn" href="index.html#radio" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M19 12H5M11 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
 </header>
 
 <section class="hero">
@@ -151,32 +153,32 @@ a{color:inherit}
     <g class="up" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/><path d="M1110 20a56 56 0 0 1 80 0"/></g>
   </svg>
   <div class="wrap">
-    <span class="kick">アマチュア無線</span>
-    <h1><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h1>
-    <p>アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
+    <span class="kick" data-en="Amateur Radio">アマチュア無線</span>
+    <h1 data-en="&lt;span class=&quot;en&quot;&gt;Amateur radio&lt;/span&gt;More contacts,&lt;br&gt;new heights."><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h1>
+    <p data-en="Activity logs, results from DX and domestic contests, portable operations, my station equipment, and more about amateur radio.">アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
   </div>
 </section>
 
 <section class="sec" id="log">
   <div class="wrap">
-    <h2 class="rv"><span class="en">Reports</span>活動の記録</h2>
-    <p class="lead rv">コンテストの参加結果や、移動運用の報告です。</p>
+    <h2 class="rv" data-en="&lt;span class=&quot;en&quot;&gt;Reports&lt;/span&gt;Activity Log"><span class="en">Reports</span>活動の記録</h2>
+    <p class="lead rv" data-en="Contest results and portable operation reports.">コンテストの参加結果や、移動運用の報告です。</p>
     <div class="stats rv" id="stats" hidden></div>
-    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む"></div>
+    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む" data-en-aria-label="Filter by type"></div>
     <div id="cards" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="eq" id="gear">
   <figure class="ph rv">
-    <img src="img/photos/idou.jpg" alt="林の中に立てた八木アンテナとバーチカルアンテナ">
-    <img src="img/photos/idou2.jpg" alt="河川敷に立てたワイヤーアンテナと八木アンテナ、車">
-    <img src="img/photos/idou3.jpg" alt="山の上の建物の横に立てたV/UHFの八木アンテナ群">
-    <figcaption>移動運用の様子</figcaption>
+    <img src="img/photos/idou.jpg" data-en-alt="Yagi and vertical antennas set up in the woods" alt="林の中に立てた八木アンテナとバーチカルアンテナ">
+    <img src="img/photos/idou2.jpg" data-en-alt="Wire and Yagi antennas set up on a riverbank, with a car" alt="河川敷に立てたワイヤーアンテナと八木アンテナ、車">
+    <img src="img/photos/idou3.jpg" data-en-alt="V/UHF Yagi antennas set up beside a building on a mountaintop" alt="山の上の建物の横に立てたV/UHFの八木アンテナ群">
+    <figcaption data-en="Portable operation">移動運用の様子</figcaption>
   </figure>
   <div class="tx">
-    <h2 class="rv"><span class="en">Equipment</span>設備</h2>
-    <p class="lead rv">移動運用で使っている無線機とアンテナです。</p>
+    <h2 class="rv" data-en="&lt;span class=&quot;en&quot;&gt;設備&lt;/span&gt;Equipment"><span class="en">Equipment</span>設備</h2>
+    <p class="lead rv" data-en="The radios and antennas I use for portable operation.">移動運用で使っている無線機とアンテナです。</p>
     <h3 class="rv">ANT</h3>
     <dl class="ant rv"><dt>1.9MHz</dt><dd>Full-size dipole</dd><dt>3.5MHz</dt><dd>Full-size dipole</dd><dt>7MHz</dt><dd>Full-size dipole</dd><dt>14MHz</dt><dd>Full-size dipole</dd><dt>21MHz</dt><dd>3 element Yagi</dd><dt>28MHz</dt><dd>3 element Yagi</dd><dt>50MHz</dt><dd>6 element / 4 element Yagi</dd><dt>144MHz</dt><dd>10 element Yagi / GP</dd><dt>430MHz</dt><dd>15 element Yagi / GP</dd><dt>1200MHz</dt><dd>16 element Yagi / GP</dd></dl>
     <h3 class="rv">RIG</h3>
@@ -186,31 +188,34 @@ a{color:inherit}
 
 <section class="end">
   <div>
-    <h2 class="rv">次の交信へ。</h2>
+    <h2 class="rv" data-en="On to the next QSO.">次の交信へ。</h2>
     <div class="row rv">
-      <a class="btn solid" href="index.html">トップへ戻る</a>
+      <a class="btn solid" href="index.html" data-en="Back to home">トップへ戻る</a>
     </div>
   </div>
 </section>
 
-<footer class="ft"><div class="wrap"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html">お問い合わせ</a><a class="pp" href="privacy.html">プライバシーポリシー</a></span></div></footer>
+<footer class="ft"><div class="wrap"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html" data-en="Contact">お問い合わせ</a><a class="pp" href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a></span></div></footer>
 
 <script src="radio-data.js"></script>
 <script>
 {
+  const I = window.I18N || { t: ja => ja, pick: (o, k) => o[k], apply() {} };
+  I.apply();
+  const T = I.t;
   document.getElementById('yr').textContent = new Date().getFullYear();
   const data = window.RADIO || {};
   const reports = (data.reports || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // カテゴリは radio-data.js の categories で決める（書いていなければ下の4つ）
   const cats = (data.categories && data.categories.length ? data.categories : [
-    { id: 'dx', name: 'DXコンテスト', color: '#ffd23f', contest: true },
-    { id: 'domestic', name: '国内コンテスト', color: '#ff8a4c', contest: true },
-    { id: 'portable', name: '移動運用', color: '#3cff9a' },
-    { id: 'log', name: '活動記録', color: '#8fb3ff' }
-  ]).map(c => ({ ...c, id: String(c.id) }));
+    { id: 'dx', name: 'DXコンテスト', name_en: 'DX contests', color: '#ffd23f', contest: true },
+    { id: 'domestic', name: '国内コンテスト', name_en: 'Domestic contests', color: '#ff8a4c', contest: true },
+    { id: 'portable', name: '移動運用', name_en: 'Portable operations', color: '#3cff9a' },
+    { id: 'log', name: '活動記録', name_en: 'Activity log', color: '#8fb3ff' }
+  ]).map(c => ({ ...c, id: String(c.id), name: I.pick(c, 'name') }));
   // どのカテゴリにも当てはまらない type の記録は「その他」にまとめる
-  if (reports.some(r => !cats.find(c => c.id === r.type))) cats.push({ id: '__other', name: 'その他', color: '#b9bfd6' });
+  if (reports.some(r => !cats.find(c => c.id === r.type))) cats.push({ id: '__other', name: T('その他', 'Other'), color: '#b9bfd6' });
   const catOf = r => cats.find(c => c.id === r.type) || cats.find(c => c.id === '__other');
   const inCat = (r, c) => catOf(r) === c;
 
@@ -220,32 +225,32 @@ a{color:inherit}
     const qso = reports.reduce((n, r) => n + (Number(r.qso) || 0), 0);
     const contests = reports.filter(r => catOf(r).contest).length;
     const port = reports.filter(r => r.type === 'portable').length;
-    stats.innerHTML = [['コンテスト参加', contests, '回'], ['移動運用', port, '回'], ['記録した交信', qso.toLocaleString(), '局']]
+    stats.innerHTML = [[T('コンテスト参加', 'Contests'), contests, T('回', '')], [T('移動運用', 'Portable ops'), port, T('回', '')], [T('記録した交信', 'QSOs logged'), qso.toLocaleString(), T('局', '')]]
       .map(([k, v, u]) => `<div><small>${k}</small><b>${v}</b><span>${u}</span></div>`).join('');
     stats.hidden = false;
   }
 
   // 絞り込みボタン（カテゴリごと）
   const filter = document.getElementById('filter');
-  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">すべて<i>${reports.length}</i></button>`
+  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">${T('すべて', 'All')}<i>${reports.length}</i></button>`
     + cats.map(c => `<button type="button" data-t="${esc(c.id)}" aria-pressed="false">${esc(c.name)}<i>${reports.filter(r => inCat(r, c)).length}</i></button>`).join('');
 
   const cards = document.getElementById('cards');
   const row = (k, v, num) => v === undefined || v === '' ? '' : `<dt>${k}</dt><dd${num ? ' class="num"' : ''}>${esc(v)}</dd>`;
   const card = r => { const c = catOf(r); return `<article class="card" style="--c:${esc(c.color)}">
-      ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.title)}の写真" loading="lazy">` : ''}
+      ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(T(I.pick(r, 'title') + 'の写真', 'Photo: ' + I.pick(r, 'title')))}" loading="lazy">` : ''}
       <div class="in">
         <div class="top"><time datetime="${esc(r.date)}">${esc(String(r.date).replaceAll('-', '.'))}</time><span class="ty">${esc(c.name)}</span></div>
-        <h3>${esc(r.title)}</h3>
-        <dl>${row('部門', r.category)}${row('場所', r.place)}${row('バンド', r.bands)}${row('交信数', r.qso, 1)}${row('得点', r.score, 1)}${row('結果', r.result, 1)}</dl>
-        ${r.text ? `<p>${esc(r.text)}</p>` : ''}
+        <h3>${esc(I.pick(r, 'title'))}</h3>
+        <dl>${row(T('部門', 'Category'), I.pick(r, 'category'))}${row(T('場所', 'Location'), I.pick(r, 'place'))}${row(T('バンド', 'Bands'), r.bands)}${row(T('交信数', 'QSOs'), r.qso, 1)}${row(T('得点', 'Score'), r.score, 1)}${row(T('結果', 'Result'), I.pick(r, 'result'), 1)}</dl>
+        ${I.pick(r, 'text') ? `<p>${esc(I.pick(r, 'text'))}</p>` : ''}
       </div>
     </article>`; };
   const group = (c, list, head) => `<div class="group" style="--c:${esc(c.color)}">
       ${head ? `<h3>${esc(c.name)}<i>${list.length}</i></h3>` : ''}
       <div class="cards">${list.map(card).join('')}</div></div>`;
   const show = id => {
-    if (!reports.length) { cards.innerHTML = '<p class="empty">記録はまだありません。</p>'; return; }
+    if (!reports.length) { cards.innerHTML = `<p class="empty">${T('記録はまだありません。', 'No records yet.')}</p>`; return; }
     if (!id) {
       // すべて: カテゴリごとに見出しを立てて分けて並べる
       cards.innerHTML = cats.map(c => [c, reports.filter(r => inCat(r, c))]).filter(([, l]) => l.length)
@@ -253,7 +258,7 @@ a{color:inherit}
       return;
     }
     const c = cats.find(x => x.id === id), list = reports.filter(r => inCat(r, c));
-    cards.innerHTML = list.length ? group(c, list, false) : `<p class="empty">${esc(c.name)}の記録はまだありません。</p>`;
+    cards.innerHTML = list.length ? group(c, list, false) : `<p class="empty">${esc(T(c.name + 'の記録はまだありません。', 'No ' + c.name.toLowerCase() + ' records yet.'))}</p>`;
   };
   filter.addEventListener('click', e => {
     const b = e.target.closest('button');

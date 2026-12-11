@@ -4,6 +4,7 @@
 //   参加記の分け方です。ページ上のボタンで種類ごとに絞り込めます。並び順はこのリストの順です。
 //     id    … 参加記の type に書く名前（英数字）
 //     name  … ページに出す名前
+//     name_en … 英語で表示するときの名前
 //     color … 色
 //
 // ■ 参加記（entries）
@@ -21,6 +22,11 @@
 //     prep     … 準備
 //     events   … 当日の出来事
 //     review   … 反省点
+//
+//   英語（ページを English で見ている人向け）:
+//     title_en, category_en, result_en, summary_en, prep_en, events_en, review_en を書くと、
+//     英語のときはそちらを出します。書かなければ日本語のまま出ます。
+//
 //   文章は ` ` （バッククォート）で囲むと、改行をそのまま書けます。
 //   空の行を1行あけると、段落が分かれます。
 //
@@ -38,8 +44,8 @@
 
 window.CONTEST_REPORTS = {
   types: [
-    { id: 'domestic', name: '国内コンテスト', color: '#ff8a4c' },
-    { id: 'dx',       name: 'DXコンテスト',   color: '#ffd23f' }
+    { id: 'domestic', name: '国内コンテスト', name_en: 'Domestic contests', color: '#ff8a4c' },
+    { id: 'dx',       name: 'DXコンテスト',   name_en: 'DX contests',       color: '#ffd23f' }
   ],
 
   entries: [

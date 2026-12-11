@@ -3,8 +3,9 @@
 <head>
 <script src="/analytics-consent.js?v=2" defer></script>
 <meta charset="utf-8">
+<script src="/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JI1PUC｜アマチュア無線・コンテスト・自作ソフト</title>
+<title data-en="JI1PUC | Amateur Radio, Contests &amp;amp; Homemade Software">JI1PUC｜アマチュア無線・コンテスト・自作ソフト</title>
 <meta name="claude:search" content="アマチュア無線局JI1PUCの個人ウェブサイトのトップページ。無線鉄塔やアンテナ、電波の波紋が動く。左右にスワイプやボタンで切り替えると、背景色がなめらかに変わり、浮かぶ図形と大きなイラストが入れ替わる全画面スライダー。はじめに・アマチュア無線・作品・参加記・SNS・外部リンクの5つの世界を、色鮮やかなポスターのように見せる。">
 <meta name="description" content="JI1PUCの個人サイト。コンテストの参加記、移動運用、無線設備の紹介、Webツールを公開しています。">
 <link rel="canonical" href="https://ji1puc.com/">
@@ -183,20 +184,21 @@ button{font:inherit;color:inherit}
 
 <header class="hd">
   <a class="logo" href="#hello">JI1PUC</a>
-  <nav class="nav" id="nav" aria-label="メイン"></nav>
+  <nav class="nav" id="nav" aria-label="メイン" data-en-aria-label="Main"></nav>
+  <button class="lang-sw" data-lang-switch></button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main class="track" id="track" tabindex="-1">
 
-  <section class="slide" id="hello" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="はじめに">
+  <section class="slide" id="hello" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="はじめに" data-en-aria-label="Home">
     <svg class="sig" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q 37.5 20 75 100 T 150 100 T 225 100 T 300 100 T 375 100 T 450 100 T 525 100 T 600 100 T 675 100 T 750 100 T 825 100 T 900 100 T 975 100 T 1050 100 T 1125 100 T 1200 100"/><path class="s2" d="M0 100 Q 75 160 150 100 T 300 100 T 450 100 T 600 100 T 750 100 T 900 100 T 1050 100 T 1200 100"/></svg>
     <div class="ghost" aria-hidden="true">CQ CQ</div>
     <div class="txt">
-      <span class="kick">ようこそ</span>
-      <h2><span class="en">Welcome to my web site</span>思いついたら、<br><em class="act">即行動</em><span class="wv3" aria-hidden="true"><b></b><b></b><b></b></span></h2>
-      <p>このサイトでは、ふと思いついて作ったものや、自分自身が使いたいと思って作ったツールを公開・共有しています。また、趣味に関する情報なども発信していきます。</p>
-      <a class="cta" href="about.html">自己紹介を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="kick" data-en="Hello">ようこそ</span>
+      <h2 data-en="&lt;span class=&quot;en&quot;&gt;Welcome to my website&lt;/span&gt;Got an idea?&lt;br&gt;&lt;em class=&quot;act&quot;&gt;Act on it.&lt;/em&gt;&lt;span class=&quot;wv3&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/span&gt;"><span class="en">Welcome to my web site</span>思いついたら、<br><em class="act">即行動</em><span class="wv3" aria-hidden="true"><b></b><b></b><b></b></span></h2>
+      <p data-en="On this site, I share things I made on a whim and tools I built because I wanted to use them myself. I also post about my hobbies.">このサイトでは、ふと思いついて作ったものや、自分自身が使いたいと思って作ったツールを公開・共有しています。また、趣味に関する情報なども発信していきます。</p>
+      <a class="cta" href="about.html"><span data-en="About me">自己紹介を見る</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 520 460">
@@ -244,7 +246,7 @@ button{font:inherit;color:inherit}
     <div class="fl" style="--d:-.8"><i class="p" style="left:52%;top:80%;width:60px;height:16px;--dl:-1s"></i><i class="c" style="left:84%;top:18%;width:22px;height:22px;--t:7s"></i><i class="p" style="left:30%;top:88%;width:28px;height:12px"></i></div>
   </section>
 
-  <section class="slide" id="radio" data-bg="#0b1030" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#26306a;--bgc:#0b1030" aria-label="アマチュア無線">
+  <section class="slide" id="radio" data-bg="#0b1030" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#26306a;--bgc:#0b1030" aria-label="アマチュア無線" data-en-aria-label="Amateur Radio">
     <div class="sky" aria-hidden="true">
       <svg class="stars" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMin slice"><g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="240" cy="150" r="1.2"/><circle cx="380" cy="40" r="2" class="tw"/><circle cx="520" cy="190" r="1.2"/><circle cx="660" cy="90" r="1.5"/><circle cx="760" cy="30" r="1.1"/><circle cx="880" cy="160" r="1.8" class="tw" style="animation-delay:-1s"/><circle cx="990" cy="70" r="1.2"/><circle cx="1080" cy="210" r="1.4"/><circle cx="1180" cy="40" r="2.2" class="tw" style="animation-delay:-2s"/><circle cx="1300" cy="130" r="1.2"/><circle cx="1420" cy="60" r="1.6"/><circle cx="1530" cy="170" r="1.3"/><circle cx="160" cy="250" r="1"/><circle cx="440" cy="300" r="1"/><circle cx="1380" cy="280" r="1"/><circle cx="1560" cy="20" r="1.2"/><circle cx="40" cy="190" r="1.3" class="tw" style="animation-delay:-.5s"/></g></svg>
       <svg class="ridge" viewBox="0 0 1600 560" preserveAspectRatio="xMaxYMax meet">
@@ -263,22 +265,22 @@ button{font:inherit;color:inherit}
     </div>
     <div class="ghost" aria-hidden="true">RADIO</div>
     <div class="txt">
-      <span class="kick">アマチュア無線</span>
-      <h2><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h2>
-      <p>アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
-      <a class="cta" href="radio.html">無線活動について見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="kick" data-en="Amateur Radio">アマチュア無線</span>
+      <h2 data-en="&lt;span class=&quot;en&quot;&gt;Amateur radio&lt;/span&gt;More contacts,&lt;br&gt;new heights."><span class="en">Amateur radio</span>さらなる交信、<br>さらなる高みへ。</h2>
+      <p data-en="Activity logs, results from DX and domestic contests, portable operations, my station equipment, and more about amateur radio.">アマチュア無線の活動記録、DX・国内コンテストの参加結果、移動運用、設備など、アマチュア無線に関する情報を発信しています。</p>
+      <a class="cta" href="radio.html"><span data-en="See my radio activity">無線活動について見る</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="fl" style="--d:1.2"><i class="c" style="left:8%;top:22%;width:14px;height:14px"></i><i class="s" style="left:62%;top:16%;width:30px;height:30px;--t:5s"></i></div>
     <div class="fl" style="--d:-1"><i class="c" style="left:90%;top:12%;width:10px;height:10px"></i></div>
   </section>
 
-  <section class="slide" id="works" data-bg="#2c5cff" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#4b76ff;--bgc:#2c5cff" aria-label="作品">
+  <section class="slide" id="works" data-bg="#2c5cff" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#4b76ff;--bgc:#2c5cff" aria-label="作品" data-en-aria-label="Works">
     <div class="ghost" aria-hidden="true">WORKS</div>
     <div class="txt">
-      <span class="kick">作品</span>
-      <h2><span class="en">Selected works</span>欲しいものは、<br>自分で作る。</h2>
-      <p>自分自身が使いたいと思って作った作品たち。</p>
-      <a class="cta" href="works.html">作品を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="kick" data-en="Works">作品</span>
+      <h2 data-en="&lt;span class=&quot;en&quot;&gt;Selected works&lt;/span&gt;If I want it,&lt;br&gt;I build it."><span class="en">Selected works</span>欲しいものは、<br>自分で作る。</h2>
+      <p data-en="Things I built because I wanted to use them myself.">自分自身が使いたいと思って作った作品たち。</p>
+      <a class="cta" href="works.html"><span data-en="See my works">作品を見る</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -293,13 +295,13 @@ button{font:inherit;color:inherit}
     <div class="fl" style="--d:-.9"><i class="p" style="left:84%;top:16%;width:70px;height:20px"></i><i class="q" style="left:56%;top:82%;width:60px;height:50px;--dl:-1s"></i></div>
   </section>
 
-  <section class="slide" id="journal" data-bg="#ff8fb8" data-ink="#3a0b22" style="--i:#3a0b22;--a:#ff4b3e;--ac:#fff;--b:#ffb0cd;--bgc:#ff8fb8" aria-label="参加記">
+  <section class="slide" id="journal" data-bg="#ff8fb8" data-ink="#3a0b22" style="--i:#3a0b22;--a:#ff4b3e;--ac:#fff;--b:#ffb0cd;--bgc:#ff8fb8" aria-label="参加記" data-en-aria-label="Reports">
     <div class="ghost" aria-hidden="true">REPORTS</div>
     <div class="txt">
-      <span class="kick">参加記</span>
-      <h2><span class="en">Contest reports</span>自己ベストの、<br>その先へ。</h2>
-      <p>国内・DXコンテストの参加記を記載しています。準備や出来事、反省点などを記録していきます。</p>
-      <a class="cta" href="reports.html">参加記を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="kick" data-en="Reports">参加記</span>
+      <h2 data-en="&lt;span class=&quot;en&quot;&gt;Contest reports&lt;/span&gt;Beyond my&lt;br&gt;personal best."><span class="en">Contest reports</span>自己ベストの、<br>その先へ。</h2>
+      <p data-en="Reports from the domestic and DX contests I enter: how I prepared, what happened, and what I learned.">国内・DXコンテストの参加記を記載しています。準備や出来事、反省点などを記録していきます。</p>
+      <a class="cta" href="reports.html"><span data-en="Read the reports">参加記を見る</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -317,14 +319,14 @@ button{font:inherit;color:inherit}
     <div class="fl" style="--d:-1"><i class="q" style="left:84%;top:14%;width:64px;height:54px"></i><i class="p" style="left:40%;top:12%;width:54px;height:18px;--dl:-2s"></i></div>
   </section>
 
-  <section class="slide" id="contact" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="SNS・外部リンク">
+  <section class="slide" id="contact" data-bg="#14161f" data-ink="#ffffff" style="--i:#fff;--a:#ffd23f;--ac:#14161f;--b:#22263a;--bgc:#14161f" aria-label="SNS・外部リンク" data-en-aria-label="Social &amp; Links">
     <div class="ghost" aria-hidden="true">FOLLOW</div>
     <div class="txt">
-      <span class="kick">SNS・外部リンク</span>
-      <h2><span class="en">Social &amp; links</span>SNSでも、<br>つながろう。</h2>
-      <p>アマチュア無線の事について各SNSで発信しています。</p>
+      <span class="kick" data-en="Social &amp;amp; Links">SNS・外部リンク</span>
+      <h2 data-en="&lt;span class=&quot;en&quot;&gt;Social &amp;amp; links&lt;/span&gt;Let&amp;#39;s connect&lt;br&gt;on social media."><span class="en">Social &amp; links</span>SNSでも、<br>つながろう。</h2>
+      <p data-en="I post about amateur radio on social media.">アマチュア無線の事について各SNSで発信しています。</p>
       <div class="sns"><a class="cta" href="https://x.com/ji1puc__777" target="_blank" rel="noopener">X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.instagram.com/ji1puc77" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="cta" href="https://www.youtube.com/channel/UC2k_hKi8JmpdAYYjyVyQscg" target="_blank" rel="noopener">Youtube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-      <span class="sp fls"><a class="pp" href="contact.html">お問い合わせ</a><a class="pp" href="privacy.html">プライバシーポリシー</a></span>
+      <span class="sp fls"><a class="pp" href="contact.html" data-en="Contact">お問い合わせ</a><a class="pp" href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a></span>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -344,16 +346,17 @@ button{font:inherit;color:inherit}
 </main>
 
 <div class="ctl">
-  <div class="dots" id="dots" aria-label="ページ"></div>
-  <a class="pp" href="contact.html">お問い合わせ</a>
-  <a class="pp" href="privacy.html">プライバシーポリシー</a>
+  <div class="dots" id="dots" aria-label="ページ" data-en-aria-label="Pages"></div>
+  <a class="pp" href="contact.html" data-en="Contact">お問い合わせ</a>
+  <a class="pp" href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
   <span class="copy">© <span id="yr"></span> JI1PUC</span>
-  <button class="arw" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-  <button class="arw" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="arw" id="prev" aria-label="前へ" data-en-aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button class="arw" id="next" aria-label="次へ" data-en-aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 
 <script>
 {
+  if (window.I18N) I18N.apply();
   const track = document.getElementById('track');
   const slides = [...track.querySelectorAll('.slide')];
   const root = document.documentElement;

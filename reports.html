@@ -3,8 +3,9 @@
 <head>
 <script src="/analytics-consent.js?v=2" defer></script>
 <meta charset="utf-8">
+<script src="/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>参加記 — JI1PUC</title>
+<title data-en="Contest Reports — JI1PUC">参加記 — JI1PUC</title>
 <meta name="claude:search" content="JI1PUCのコンテスト参加記のページ。ピンクの見出しに開いたノートと鉛筆の絵、その下に国内・DXコンテストの参加記を種類で絞り込める一覧で並べ、1件ずつ準備・当日の出来事・反省点を読み物として読める。参加記は reports-data.js に書き足すと表示される。">
 <meta name="description" content="JI1PUCの国内・DXコンテストの参加記。準備や出来事、反省点などの記録。">
 <link rel="canonical" href="https://ji1puc.com/reports.html">
@@ -153,16 +154,17 @@ a{color:inherit}
 
 <header class="hd" id="hd">
   <a class="logo" href="index.html">JI1PUC</a>
-  <a class="btn" href="index.html#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
+  <button class="lang-sw" data-lang-switch></button>
+  <a class="btn" href="index.html#journal" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M19 12H5M11 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>トップへ</a>
 </header>
 
 <main>
 <section class="hero" id="hero">
   <div class="ghost" aria-hidden="true">REPORTS</div>
   <div class="txt">
-    <span class="kick">参加記</span>
-    <h1><span class="en">Contest reports</span><span class="nb">自己ベストの、</span><br><span class="nb">その先へ。</span></h1>
-    <p>国内・DXコンテストの参加記を記載しています。準備や出来事、反省点などを記録していきます。</p>
+    <span class="kick" data-en="Reports">参加記</span>
+    <h1 data-en="&lt;span class=&quot;en&quot;&gt;Contest reports&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;Beyond my&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nb&quot;&gt;personal best.&lt;/span&gt;"><span class="en">Contest reports</span><span class="nb">自己ベストの、</span><br><span class="nb">その先へ。</span></h1>
+    <p data-en="Reports from the domestic and DX contests I enter: how I prepared, what happened, and what I learned.">国内・DXコンテストの参加記を記載しています。準備や出来事、反省点などを記録していきます。</p>
   </div>
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 400 400">
@@ -181,10 +183,10 @@ a{color:inherit}
 
 <section class="sec" id="list">
   <div class="wrap">
-    <h2 class="rv"><span class="en">Reports</span>参加記の一覧</h2>
-    <p class="lead rv">読みたいコンテストを選んでください。</p>
+    <h2 class="rv" data-en="&lt;span class=&quot;en&quot;&gt;Reports&lt;/span&gt;All Reports"><span class="en">Reports</span>参加記の一覧</h2>
+    <p class="lead rv" data-en="Choose a contest to read about.">読みたいコンテストを選んでください。</p>
     <div class="stats rv" id="stats" hidden></div>
-    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む"></div>
+    <div class="filter rv" id="filter" role="group" aria-label="種類で絞り込む" data-en-aria-label="Filter by type"></div>
     <div id="items" aria-live="polite"></div>
   </div>
 </section>
@@ -194,18 +196,21 @@ a{color:inherit}
 
 <section class="end">
   <div>
-    <h2 class="rv">次のコンテストへ。</h2>
+    <h2 class="rv" data-en="On to the next contest.">次のコンテストへ。</h2>
     <div class="row rv">
-      <a class="btn solid" href="index.html#journal">トップへ戻る</a>
+      <a class="btn solid" href="index.html#journal" data-en="Back to home">トップへ戻る</a>
     </div>
   </div>
 </section>
 
-<footer class="ft"><div class="wrap"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html">お問い合わせ</a><a class="pp" href="privacy.html">プライバシーポリシー</a></span></div></footer>
+<footer class="ft"><div class="wrap"><span>© <span id="yr"></span> JI1PUC</span><span class="fls"><a class="pp" href="contact.html" data-en="Contact">お問い合わせ</a><a class="pp" href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a></span></div></footer>
 
 <script src="reports-data.js"></script>
 <script>
 {
+  const I = window.I18N || { t: ja => ja, pick: (o, k) => o[k], apply() {} };
+  I.apply();
+  const T = I.t;
   document.getElementById('yr').textContent = new Date().getFullYear();
   const data = window.CONTEST_REPORTS || {};
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -214,12 +219,12 @@ a{color:inherit}
 
   // 種類は reports-data.js の types で決める（書いていなければ下の2つ）
   const types = (data.types && data.types.length ? data.types : [
-    { id: 'domestic', name: '国内コンテスト', color: '#ff8a4c' },
-    { id: 'dx', name: 'DXコンテスト', color: '#ffd23f' }
-  ]).map(t => ({ ...t, id: String(t.id) }));
+    { id: 'domestic', name: '国内コンテスト', name_en: 'Domestic contests', color: '#ff8a4c' },
+    { id: 'dx', name: 'DXコンテスト', name_en: 'DX contests', color: '#ffd23f' }
+  ]).map(t => ({ ...t, id: String(t.id), name: I.pick(t, 'name') }));
   const entries = (data.entries || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
   // どの種類にも当てはまらない type は「その他」にまとめる（書き間違えても消えない）
-  if (entries.some(e => !types.find(t => t.id === e.type))) types.push({ id: '__other', name: 'その他', color: '#b9bfd6' });
+  if (entries.some(e => !types.find(t => t.id === e.type))) types.push({ id: '__other', name: T('その他', 'Other'), color: '#b9bfd6' });
   const typeOf = e => types.find(t => t.id === e.type) || types.find(t => t.id === '__other');
   // 1件ごとのページ内アドレス（#r-日付-番号）
   const used = {};
@@ -228,27 +233,27 @@ a{color:inherit}
   // 数字のまとめ（参加記があるときだけ出す）
   const stats = document.getElementById('stats');
   if (entries.length) {
-    stats.innerHTML = `<div><small>参加記</small><b>${entries.length}</b><span>本</span></div>`
-      + types.filter(t => t.id !== '__other').map(t => `<div style="--c:${esc(t.color)}"><small>${esc(t.name)}</small><b>${entries.filter(e => typeOf(e) === t).length}</b><span>本</span></div>`).join('');
+    stats.innerHTML = `<div><small>${T('参加記', 'Reports')}</small><b>${entries.length}</b><span>${T('本', '')}</span></div>`
+      + types.filter(t => t.id !== '__other').map(t => `<div style="--c:${esc(t.color)}"><small>${esc(t.name)}</small><b>${entries.filter(e => typeOf(e) === t).length}</b><span>${T('本', '')}</span></div>`).join('');
     stats.hidden = false;
   }
 
   // 絞り込みボタン
   const filter = document.getElementById('filter');
-  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">すべて<i>${entries.length}</i></button>`
+  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">${T('すべて', 'All')}<i>${entries.length}</i></button>`
     + types.map(t => `<button type="button" data-t="${esc(t.id)}" aria-pressed="false">${esc(t.name)}<i>${entries.filter(e => typeOf(e) === t).length}</i></button>`).join('');
 
   const items = document.getElementById('items');
   const date = d => esc(String(d ?? '').replaceAll('-', '.'));
   const showList = id => {
-    if (!entries.length) { items.innerHTML = '<p class="empty">参加記はまだありません。</p>'; return; }
+    if (!entries.length) { items.innerHTML = `<p class="empty">${T('参加記はまだありません。', 'No reports yet.')}</p>`; return; }
     const t = types.find(x => x.id === id);
     const list = t ? entries.filter(e => typeOf(e) === t) : entries;
-    if (!list.length) { items.innerHTML = `<p class="empty">${esc(t.name)}の参加記はまだありません。</p>`; return; }
+    if (!list.length) { items.innerHTML = `<p class="empty">${esc(T(t.name + 'の参加記はまだありません。', 'No ' + t.name.toLowerCase() + ' reports yet.'))}</p>`; return; }
     items.innerHTML = `<ol class="list">${list.map(e => { const c = typeOf(e); return `<li><a href="#${e._id}" style="--c:${esc(c.color)}">
         <time datetime="${esc(e.date)}">${date(e.date)}</time>
-        <div><span class="ty">${esc(c.name)}</span><h3>${esc(e.title)}</h3>${e.summary ? `<p>${esc(e.summary)}</p>` : ''}</div>
-        <div class="res">${esc(e.result)}<span class="go" aria-hidden="true">${arrow}</span></div>
+        <div><span class="ty">${esc(c.name)}</span><h3>${esc(I.pick(e, 'title'))}</h3>${I.pick(e, 'summary') ? `<p>${esc(I.pick(e, 'summary'))}</p>` : ''}</div>
+        <div class="res">${esc(I.pick(e, 'result'))}<span class="go" aria-hidden="true">${arrow}</span></div>
       </a></li>`; }).join('')}</ol>`;
   };
   filter.addEventListener('click', e => {
@@ -262,28 +267,29 @@ a{color:inherit}
   // 1件を読む
   const listSec = document.getElementById('list'), hero = document.getElementById('hero'), post = document.getElementById('post');
   const paras = s => String(s).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
-  const part = (en, ja, s) => s ? `<section><h2>${ja}<span class="en">${en}</span></h2>${paras(s)}</section>` : '';
+  // 見出し: 日本語のときは「準備 PREP」、英語のときは「Preparation 準備」
+  const part = (label, ja, en, s) => s ? `<section><h2>${T(ja, en)}<span class="en">${T(label, ja)}</span></h2>${paras(s)}</section>` : '';
   const fact = (k, v, num) => v === undefined || v === '' ? '' : `<dt>${k}</dt><dd${num ? ' class="num"' : ''}>${esc(typeof v === 'number' ? v.toLocaleString() : v)}</dd>`;
   const showPost = e => {
     const c = typeOf(e), i = entries.indexOf(e), newer = entries[i - 1], older = entries[i + 1];
-    const facts = fact('部門', e.category) + fact('バンド', e.bands) + fact('交信数', e.qso, 1) + fact('得点', e.score, 1) + fact('結果', e.result, 1);
-    const body = (e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.title)}の写真">` : '')
-      + part('PREP', '準備', e.prep) + part('ON THE DAY', '当日の出来事', e.events) + part('REVIEW', '反省点', e.review);
+    const facts = fact(T('部門', 'Category'), I.pick(e, 'category')) + fact(T('バンド', 'Bands'), e.bands) + fact(T('交信数', 'QSOs'), e.qso, 1) + fact(T('得点', 'Score'), e.score, 1) + fact(T('結果', 'Result'), I.pick(e, 'result'), 1);
+    const body = (e.photo ? `<img src="${esc(e.photo)}" alt="${esc(T(I.pick(e, 'title') + 'の写真', 'Photo: ' + I.pick(e, 'title')))}">` : '')
+      + part('PREP', '準備', 'Preparation', I.pick(e, 'prep')) + part('ON THE DAY', '当日の出来事', 'On the day', I.pick(e, 'events')) + part('REVIEW', '反省点', 'Review', I.pick(e, 'review'));
     post.style.setProperty('--c', c.color);
     post.innerHTML = `<div class="wrap">
-      <a class="btn back" href="#list">${back}参加記の一覧へ</a>
+      <a class="btn back" href="#list">${back}${T('参加記の一覧へ', 'All reports')}</a>
       <header><div class="top"><time datetime="${esc(e.date)}">${date(e.date)}</time><span class="ty">${esc(c.name)}</span></div>
-        <h1>${esc(e.title)}</h1>${e.summary ? `<p class="sum">${esc(e.summary)}</p>` : ''}</header>
+        <h1>${esc(I.pick(e, 'title'))}</h1>${I.pick(e, 'summary') ? `<p class="sum">${esc(I.pick(e, 'summary'))}</p>` : ''}</header>
       <div class="body">
         ${facts ? `<aside class="facts"><h2>RESULT</h2><dl>${facts}</dl></aside>` : ''}
-        <div class="main">${body || '<p class="empty">本文はまだありません。</p>'}</div>
+        <div class="main">${body || `<p class="empty">${T('本文はまだありません。', 'No write-up yet.')}</p>`}</div>
       </div>
-      <nav class="pager" aria-label="ほかの参加記">
-        ${older ? `<a class="btn" href="#${older._id}">${back}<span>${esc(older.title)}</span></a>` : '<span></span>'}
-        ${newer ? `<a class="btn" href="#${newer._id}"><span>${esc(newer.title)}</span>${arrow}</a>` : ''}
+      <nav class="pager" aria-label="${T('ほかの参加記', 'Other reports')}">
+        ${older ? `<a class="btn" href="#${older._id}">${back}<span>${esc(I.pick(older, 'title'))}</span></a>` : '<span></span>'}
+        ${newer ? `<a class="btn" href="#${newer._id}"><span>${esc(I.pick(newer, 'title'))}</span>${arrow}</a>` : ''}
       </nav></div>`;
     post.hidden = false; listSec.hidden = true; hero.hidden = true;
-    document.title = `${e.title} — 参加記 — JI1PUC`;
+    document.title = `${I.pick(e, 'title')} — ${T('参加記', 'Contest Reports')} — JI1PUC`;
     scrollTo(0, 0);
   };
   const route = () => {
@@ -291,7 +297,7 @@ a{color:inherit}
     if (e) { showPost(e); return; }
     if (!post.hidden) {
       post.hidden = true; post.innerHTML = ''; listSec.hidden = false; hero.hidden = false;
-      document.title = '参加記 — JI1PUC';
+      document.title = T('参加記 — JI1PUC', 'Contest Reports — JI1PUC');
       for (const el of listSec.querySelectorAll('.rv')) el.classList.add('in');
       if (location.hash === '#list') listSec.scrollIntoView();
     }
