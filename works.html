@@ -146,6 +146,32 @@ a{color:inherit}
 .ad .sheet div:nth-child(2){animation-delay:.35s}.ad .sheet div:nth-child(3){animation-delay:.7s}.ad .sheet div:nth-child(4){animation-delay:1.05s}.ad .sheet div:nth-child(5){animation-delay:1.4s}.ad .sheet div:nth-child(6){animation-delay:1.75s}.ad .sheet div:nth-child(7){animation-delay:2.1s}.ad .sheet div:nth-child(8){animation-delay:2.45s}.ad .sheet div:nth-child(9){animation-delay:2.8s}.ad .sheet div:nth-child(10){animation-delay:3.15s}
 @keyframes prt{0%{opacity:0;transform:translateY(-6px)}6%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
 
+/* POTA早回りロガー（コールサインを打ち、10QSOへ進んでいく） */
+.pl{background:#121212;color:#e6e6e6}
+.pl .tb{background:#2e7d32;color:#fff}
+.pl .bd{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:10px;padding:14px;height:clamp(220px,28vw,500px);font-size:clamp(11px,.9vw,14px)}
+.pl .top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.pl .top small{display:block;font-size:11px;color:#9e9e9e}
+.pl .top b{font:900 clamp(16px,1.6vw,24px)/1.1 "Zen Kaku Gothic New",sans-serif}
+.pl .sw{text-align:right}
+.pl .sw b{font-family:"JetBrains Mono",monospace;font-weight:800;color:#ffa726}
+.pl .prog{position:relative;height:clamp(14px,1.2vw,20px);border-radius:999px;background:#262626;overflow:hidden}
+.pl .prog span{position:absolute;inset:0 auto 0 0;width:70%;background:#43a047;border-radius:inherit;animation:qso 8s steps(10,jump-none) infinite}
+.pl .prog em{position:absolute;right:10px;top:0;font-style:normal;font-weight:700;font-size:11px;line-height:clamp(14px,1.2vw,20px)}
+@keyframes qso{0%{width:10%}100%{width:100%}}
+.pl .ent{display:grid;grid-template-columns:minmax(0,1fr) 7ch auto;gap:8px}
+.pl .ent>div{border-radius:6px;height:clamp(26px,2.4vw,40px);line-height:clamp(26px,2.4vw,40px);padding:0 10px}
+.pl .in{background:#fff;color:#121212;font:800 clamp(14px,1.4vw,22px)/clamp(26px,2.4vw,40px) "JetBrains Mono",monospace;overflow:hidden}
+.pl .in span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;width:0;border-right:2px solid #121212;animation:type1 6s steps(6) infinite}
+.pl .rst{background:#1e1e1e;border:1px solid #424242;font-family:"JetBrains Mono",monospace;font-weight:800;text-align:center}
+.pl .go{background:#43a047;color:#fff;font-weight:700}
+.pl .log{border:1px solid #424242;border-radius:8px;overflow:hidden;background:#1e1e1e}
+.pl .log div{display:grid;grid-template-columns:5ch minmax(0,1fr) 4ch 6ch 4em;gap:12px;padding:3px 12px;border-bottom:1px solid #262626;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+.pl .log div:first-child{background:#262626;font-weight:700;color:#9e9e9e}
+.pl .acts{display:flex;flex-wrap:wrap;gap:6px}
+.pl .acts span{font-weight:700;padding:3px 12px;border-radius:999px;border:1.5px solid #424242}
+.pl .acts span:nth-child(2){background:#ffa726;border-color:#ffa726;color:#121212}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -168,8 +194,12 @@ a{color:inherit}
   .bq .rig small{display:none}
   .cc .side{display:none}
   .ad .st span{display:none}
+  .pl .top small,.pl .acts{display:none}
+  .pl .bd{grid-template-rows:auto auto auto minmax(0,1fr)}
+  .pl .log div{grid-template-columns:5ch minmax(0,1fr) 4ch 6ch}
+  .pl .log div span:nth-child(5){display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}}
 </style>
 </head>
 <body>
@@ -257,6 +287,30 @@ a{color:inherit}
       <p class="rv" data-en="Converts an ADIF file exported from N1MM Logger+ into a CSV you can import into HAMLOG, and into an electronic log for submitting to JARL contests — no need to go through CTESTWIN. Your file is processed only in your browser and is never sent anywhere. (The tool itself is in Japanese.)">N1MM Logger+ で書き出した ADIF ファイルを、HAMLOG に取り込める CSV と、JARL のコンテストに提出する電子ログに変換します。CTESTWIN を通す必要はありません。ファイルはブラウザの中だけで処理され、外部には送信されません。</p>
       <ul class="tags rv" data-en="&lt;li&gt;ADIF import&lt;/li&gt;&lt;li&gt;HAMLOG CSV&lt;/li&gt;&lt;li&gt;JARL electronic log&lt;/li&gt;&lt;li&gt;Duplicate check&lt;/li&gt;&lt;li&gt;Multiplier tally&lt;/li&gt;"><li>ADIF 読み込み</li><li>HAMLOG CSV</li><li>JARL 電子ログ</li><li>重複チェック</li><li>マルチ集計</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/adif-converter/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work flip" data-bg="#0d150d" data-ac="#66bb6a" aria-label="POTA早回りロガー" data-en-aria-label="POTA Rover Logger">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot pl" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>POTA早回りロガー</span></div>
+        <div class="bd">
+          <div class="top"><div><small>今日</small><b>3公園目</b></div><div class="sw"><small>運用時間</small><b>00:08:42</b></div></div>
+          <div class="prog"><span></span><em>10 QSO</em></div>
+          <div class="ent"><div class="in"><span>JQ1TIV</span></div><div class="rst">599</div><div class="go">記録</div></div>
+          <div class="log"><div><span>時刻</span><span>コール</span><span>RST</span><span>周波数</span><span>モード</span></div><div><span>09:41</span><span>JJ2JQF</span><span>599</span><span>7.010</span><span>CW</span></div><div><span>09:42</span><span>JK1ODF</span><span>599</span><span>7.010</span><span>CW</span></div><div><span>09:44</span><span>JQ7EBU</span><span>599</span><span>7.010</span><span>CW</span></div><div><span>09:45</span><span>JJ0WIE</span><span>599</span><span>7.010</span><span>CW</span></div><div><span>09:47</span><span>JK1SCJ</span><span>599</span><span>7.010</span><span>CW</span></div><div><span>09:48</span><span>JQ3BVC</span><span>599</span><span>7.010</span><span>CW</span></div></div>
+          <div class="acts"><span>現在地</span><span>スポット</span><span>運用終了</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="POTA Rover Logger">POTA<span style="white-space:nowrap">早回りロガー</span></h2>
+      <p class="rv" data-en="A browser-based logging tool for POTA (Parks on the Air), made for activating one park after another. Just type the callsign and RST to log a contact. From your current location it can fill in your address, JCC/JCG number and grid locator, and list the parks nearby. It can also spot you on POTA and export ADIF for uploading. (The tool itself is in Japanese.)">POTA（Parks on the Air）で公園を次々に回りながら運用するための、ブラウザで動くロギングツールです。コールサインとRSTを打つだけで記録できます。現在地から住所・JCC/JCG番号・グリッドロケーターを自動で入れ、近くの公園も一覧にします。POTAへのスポットや、アップロード用のADIF出力もできます。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;Contest-style entry&lt;/li&gt;&lt;li&gt;Auto-fill from location&lt;/li&gt;&lt;li&gt;Nearby parks&lt;/li&gt;&lt;li&gt;POTA spotting&lt;/li&gt;&lt;li&gt;ADIF export&lt;/li&gt;"><li>コンテスト形式の入力</li><li>現在地から自動入力</li><li>近くの公園</li><li>POTAへスポット</li><li>ADIF 出力</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/pota-rover-logger/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
