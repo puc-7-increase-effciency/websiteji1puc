@@ -94,6 +94,8 @@ a{color:inherit}
 .card p{margin:0;color:var(--sub);font-size:16px;white-space:pre-line}
 /* 成績: 年ごとに、コンテスト名・部門・順位を1行ずつ */
 .yr+.yr{margin-top:40px}
+.yr{scroll-margin-top:90px}
+.yr:focus{outline:none}
 .yr h4{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font:800 clamp(26px,2.4vw,36px)/1.2 "JetBrains Mono",monospace;color:var(--c)}
 .yr h4 i{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--sub)}
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:0 40px;margin:0;padding:0;list-style:none}
@@ -102,8 +104,15 @@ a{color:inherit}
 .res li>small{grid-column:1;display:block;color:var(--sub);font-size:14px;line-height:1.5}
 .res .rk{grid-column:2;grid-row:1/span 2;justify-self:end;text-align:right;font-weight:900;font-size:15px;line-height:1.4;max-width:15em}
 .res .rk small{display:block;white-space:nowrap;font-size:13px;font-weight:700;color:var(--sub)}
+.res .rk.top small{color:#14161f;opacity:.8}
 .res .rk.top{padding:4px 12px;border-radius:999px;background:var(--c);color:#14161f}
 @media(max-width:560px){.res li{grid-template-columns:minmax(0,1fr)}.res .rk{grid-column:1;grid-row:auto;justify-self:start;text-align:left;max-width:none}.res .rk small{white-space:normal}}
+/* 「すべて」では成績は年だけ。押すと「成績」を開いてその年へ */
+.yrs{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.yrs button{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:12px 22px;border-radius:16px;border:1.5px solid var(--line);background:#1b1e2a;color:var(--ink);cursor:pointer;font:800 clamp(24px,2.2vw,32px)/1 "JetBrains Mono",monospace;transition:transform .25s,border-color .25s}
+.yrs button:hover{transform:scale(1.07);border-color:var(--c)}
+.yrs button i{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--sub)}
+.yrs-note{margin:14px 0 0;color:var(--sub);font-size:14px}
 .empty{padding:60px 20px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:18px}
 
 /* 設備: 自己紹介ページの章と同じく、写真の横に文 */
@@ -275,11 +284,16 @@ a{color:inherit}
   const rankHtml = k => { const m = String(k).match(/^(.*?)\s*([（(].*)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(k); };
   const isTop = r => /^[^（(]*?(?<!準)(第1位|優勝)/.test(String(r.rank));
   const resC = { id: '__results', name: T('成績', 'Results'), color: '#ff7eb6' };
+  const years = [...new Set(results.map(r => r.year))].sort((a, b) => b - a);
+  const yearsHtml = () => `<div class="group" style="--c:${resC.color}">
+      <h3>${esc(resC.name)}<i>${results.length}</i></h3>
+      <ul class="yrs">${years.map(y => { const n = results.filter(r => r.year === y).length; return `<li><button type="button" data-year="${esc(y)}" aria-label="${esc(T(y + '年の成績（' + n + '件）を見る', 'See results in ' + y + ' (' + n + ')'))}">${esc(y)}<i>${esc(T(n + '件', String(n)))}</i></button></li>`; }).join('')}</ul>
+      <p class="yrs-note">${T('年を押すと、コンテスト名・部門・順位が見られます。', 'Choose a year to see the contests, categories and placings.')}</p>
+    </div>`;
   const resultsHtml = head => {
-    const years = [...new Set(results.map(r => r.year))].sort((a, b) => b - a);
     return `<div class="group" style="--c:${resC.color}">
       ${head ? `<h3>${esc(resC.name)}<i>${results.length}</i></h3>` : ''}
-      ${years.map(y => { const l = results.filter(r => r.year === y); return `<section class="yr" aria-label="${esc(T(y + '年の成績', 'Results in ' + y))}">
+      ${years.map(y => { const l = results.filter(r => r.year === y); return `<section class="yr" id="y${esc(y)}" tabindex="-1" aria-label="${esc(T(y + '年の成績', 'Results in ' + y))}">
         <h4>${esc(y)}<i>${esc(T(l.length + '件', l.length + (l.length === 1 ? ' result' : ' results')))}</i></h4>
         <ul class="res">${l.map(r => `<li><b>${esc(I.pick(r, 'contest'))}</b><small>${esc(I.pick(r, 'category'))}</small><span class="rk${isTop(r) ? ' top' : ''}">${rankHtml(I.lang === 'en' ? rankEn(r) : r.rank)}</span></li>`).join('')}</ul>
       </section>`; }).join('')}
@@ -291,17 +305,27 @@ a{color:inherit}
     if (!id) {
       // すべて: カテゴリごとに見出しを立てて分けて並べる
       cards.innerHTML = cats.map(c => [c, reports.filter(r => inCat(r, c))]).filter(([, l]) => l.length)
-        .map(([c, l]) => group(c, l, true)).join('') + (results.length ? resultsHtml(true) : '');
+        .map(([c, l]) => group(c, l, true)).join('') + (results.length ? yearsHtml() : '');
       return;
     }
     const c = cats.find(x => x.id === id), list = reports.filter(r => inCat(r, c));
     cards.innerHTML = list.length ? group(c, list, false) : `<p class="empty">${esc(T(c.name + 'の記録はまだありません。', 'No ' + c.name.toLowerCase() + ' records yet.'))}</p>`;
   };
+  const select = t => {
+    for (const x of filter.children) x.setAttribute('aria-pressed', x.dataset.t === t);
+    show(t);
+  };
   filter.addEventListener('click', e => {
     const b = e.target.closest('button');
+    if (b) select(b.dataset.t);
+  });
+  // 「すべて」の年を押したら「成績」を開き、その年へ移る
+  cards.addEventListener('click', e => {
+    const b = e.target.closest('[data-year]');
     if (!b) return;
-    for (const x of filter.children) x.setAttribute('aria-pressed', x === b);
-    show(b.dataset.t);
+    select('__results');
+    const sec = document.getElementById('y' + b.dataset.year);
+    if (sec) { sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); sec.focus({ preventScroll: true }); }
   });
   show('');
 
