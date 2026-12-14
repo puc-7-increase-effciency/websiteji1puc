@@ -190,6 +190,8 @@ window.RADIO = {
     { year: 2025, contest: '2025年度 XPO記念コンテスト', contest_en: 'XPO Memorial Contest (FY2025)', category: 'シングルオペ 7MHzバンド 電信電話の部', rank: '全国第2位' },
 
     // 2026年
+    { year: 2026, contest: '2026 CQ WW WPX Contest SSB', category: 'Youth Overlay All Bands Low Power', rank: '1エリア第1位（日本第1位・アジア第1位・世界第2位）', rank_en: '#1 Japan Call Area 1 (#1 Japan, #1 Asia, #2 World)' },
+    { year: 2026, contest: '2026 CQ WW WPX Contest SSB', category: 'Single Operator Low Power All Bands', rank: '1エリア第1位（日本第1位・アジア第5位）', rank_en: '#1 Japan Call Area 1 (#1 Japan, #5 Asia)' },
     { year: 2026, contest: '第43回関東UHFコンテスト', contest_en: '43rd Kanto UHF Contest', category: '電信電話の部 マルチバンド', rank: '第1位' },
     { year: 2026, contest: '第2回電通大VUSコンテスト', contest_en: '2nd UEC VUS Contest', category: '第二ラウンド部門 シングルオペ V/UHF種目', rank: '1エリア第3位' }
   ]
