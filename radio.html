@@ -94,6 +94,7 @@ a{color:inherit}
 .sc table{border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sc th,.sc td{padding:0 0 0 18px;text-align:right;font-weight:400}
 .sc th:first-child,.sc td:first-child{padding-left:0}
+.sc.left1 td:first-child{text-align:left}
 .sc thead th{color:#9fb6cc}
 
 .card .sc p{margin:0;color:inherit;font-size:14px;white-space:pre}
@@ -271,7 +272,7 @@ a{color:inherit}
   const cards = document.getElementById('cards');
   const row = (k, v, num) => v === undefined || v === '' ? '' : `<dt>${k}</dt><dd${num ? ' class="num"' : ''}>${esc(v)}</dd>`;
   // スコア表: radio-data.js の table（ロガーのスコア画面をそのまま文字にしたもの）
-  const scoreTable = t => `<div class="sc">
+  const scoreTable = t => `<div class="sc${t.leftBand ? ' left1' : ''}">
       ${t.title ? `<div class="bar">${esc(t.title)}</div>` : ''}
       <div class="body">
         ${(t.before || []).map(l => `<p>${esc(l)}</p>`).join('')}
@@ -281,10 +282,17 @@ a{color:inherit}
         ${(t.after || []).map(l => `<p>${esc(l)}</p>`).join('')}
       </div>
     </div>`;
+  // 日付（date_end があれば「2026.11.14–11.15」のように期間で出す。年が同じなら終わりの年は省く）
+  const dateText = r => {
+    const a = String(r.date).replaceAll('-', '.');
+    if (!r.date_end) return a;
+    const b = String(r.date_end).replaceAll('-', '.');
+    return a + '–' + (a.slice(0, 5) === b.slice(0, 5) ? b.slice(5) : b);
+  };
   const card = r => { const c = catOf(r); return `<article class="card" style="--c:${esc(c.color)}">
       ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(T(I.pick(r, 'title') + 'の写真', 'Photo: ' + I.pick(r, 'title')))}" loading="lazy">` : ''}
       <div class="in">
-        <div class="top"><time datetime="${esc(r.date)}">${esc(String(r.date).replaceAll('-', '.'))}</time><span class="ty">${esc(c.name)}</span></div>
+        <div class="top">${r.date ? `<time datetime="${esc(r.date)}">${esc(dateText(r))}</time>` : ''}<span class="ty">${esc(c.name)}</span></div>
         <h3>${esc(I.pick(r, 'title'))}</h3>
         ${r.table ? scoreTable(r.table) : ''}
         <dl>${row(T('部門', 'Category'), I.pick(r, 'category'))}${row(T('場所', 'Location'), I.pick(r, 'place'))}${row(T('バンド', 'Bands'), r.bands)}${r.table ? '' : row(T('交信数', 'QSOs'), typeof r.qso === 'number' ? r.qso.toLocaleString() : r.qso, 1)}${row(T('得点', 'Score'), r.score, 1)}${row(T('結果', 'Result'), I.pick(r, 'result'), 1)}</dl>

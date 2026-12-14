@@ -13,10 +13,10 @@
 // ■ 記録（reports）
 //   1件ずつ { } で書き足します。type にカテゴリの id を書くと、そのカテゴリに入ります。
 //   同じカテゴリの中は日付の新しい順に自動で並びます。項目は必要なものだけでOKです。
-//     date（日付）, type（カテゴリ）, title（題名）, category（部門）, qso（交信数）,
+//     date（日付）, date_end（2日以上にわたるときの最終日。書くと「2026.11.14–11.15」と出ます）, type（カテゴリ）, title（題名）, category（部門）, qso（交信数）,
 //     score（得点）, result（結果）, place（場所）, bands（バンド）, text（ひとこと）, photo（写真）
 //     table（スコア表。ロガーのスコア画面を文字にしたもの。題名の下に出します）
-//       title（上の帯）, before（表の前の行）, head（見出し）, rows（各行）, total（合計の行）, after（表の後の行）
+//       title（上の帯）, leftBand（true でバンドの列を左寄せ）, before（表の前の行）, head（見出し）, rows（各行）, total（合計の行）, after（表の後の行）
 //       table があるときは、交信数は表の中に出るので下の欄には出しません（上の「記録した交信」には数えます）
 //
 // ■ 英語（ページを English で見ている人向け）
@@ -65,6 +65,33 @@ window.RADIO = {
         ],
         total: ['Total', '1364', '3264', '127', '223', '2.4'],
         after: ['Score: 1,142,400', "1 Mult = 3.9 Q's"]
+      } },
+
+    { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', qso: 155,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['50MHz', '155', '410', '19']
+        ],
+        total: ['Total', '155', '410', '19'],
+        after: ['Score : 410x19=7,790点']
+      } },
+
+    { date: '2026-11-14', date_end: '2026-11-15', type: 'domestic', title: 'JA9コンテストHF2026 CW', qso: 742,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['1.9MHz',  '97',  '96', '43'],
+          ['3.5MHz', '183', '183', '58'],
+          ['7MHz',   '317', '314', '69'],
+          ['14MHz',   '81',  '80', '41'],
+          ['21MHz',   '41',  '41', '27'],
+          ['28MHz',   '23',  '23', '16']
+        ],
+        total: ['Total', '742', '737', '254'],
+        after: ['Score : 737x254=187,198点']
       } }
   ],
 
