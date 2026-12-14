@@ -109,8 +109,8 @@ a{color:inherit}
 .yr:focus{outline:none}
 .yr h4{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font:800 clamp(26px,2.4vw,36px)/1.2 "JetBrains Mono",monospace;color:var(--c)}
 .yr h4 i{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--sub)}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:0 40px;margin:0;padding:0;list-style:none}
-.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.res{columns:2 520px;column-gap:40px;margin:0;padding:0;list-style:none}
+.res li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .res b{font-weight:900;font-size:17px;line-height:1.5}
 .res li>small{grid-column:1;display:block;color:var(--sub);font-size:14px;line-height:1.5}
 .res .rk{grid-column:2;grid-row:1/span 2;justify-self:end;text-align:right;font-weight:900;font-size:15px;line-height:1.4;max-width:15em}
@@ -124,6 +124,15 @@ a{color:inherit}
 .yrs button:hover{transform:scale(1.07);border-color:var(--c)}
 .yrs button i{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--sub)}
 .yrs-note{margin:14px 0 0;color:var(--sub);font-size:14px}
+/* 「すべて」: カテゴリごとに1列の横並び。新しい順に左から。はみ出た分は横にスライドして見る */
+.group>h3 .nav{display:flex;gap:8px;margin-left:auto}
+.group>h3 .nav[hidden]{display:none}
+.group>h3 .nav button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:transform .25s,border-color .25s,opacity .25s}
+.group>h3 .nav button:hover:not(:disabled){transform:scale(1.07);border-color:var(--c)}
+.group>h3 .nav button:disabled{opacity:.3;cursor:default}
+.group>h3 .nav svg{width:18px;height:18px}
+.cards.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(400px,84vw);grid-template-columns:none;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding:10px max(4vw,20px) 16px 0;margin:-10px calc(-1 * max(4vw,20px)) 0 0}
+.cards.row>.card{scroll-snap-align:start}
 .empty{padding:60px 20px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:18px}
 
 /* 設備: 自己紹介ページの章と同じく、写真の横に文 */
@@ -157,8 +166,8 @@ a{color:inherit}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:900px){.eq{grid-template-columns:minmax(0,1fr);padding:80px 0;gap:32px}.eq .ph{border-radius:0}.eq .tx{padding:0 max(4vw,20px)}}
-@media(max-width:560px){.logo{font-size:24px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.up path{opacity:1}.eq .ph img:first-child{opacity:1}}
+@media(max-width:560px){.logo{font-size:24px}.sc,.card .sc p{font-size:12px}.sc th,.sc td{padding-left:12px}.cards.row{grid-auto-columns:min(400px,86vw)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.up path{opacity:1}.eq .ph img:first-child{opacity:1}.cards.row{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -299,9 +308,21 @@ a{color:inherit}
         ${I.pick(r, 'text') ? `<p>${esc(I.pick(r, 'text'))}</p>` : ''}
       </div>
     </article>`; };
-  const group = (c, list, head) => `<div class="group" style="--c:${esc(c.color)}">
-      ${head ? `<h3>${esc(c.name)}<i>${list.length}</i></h3>` : ''}
-      <div class="cards">${list.map(card).join('')}</div></div>`;
+  const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const group = (c, list, head, row) => `<div class="group" style="--c:${esc(c.color)}">
+      ${head ? `<h3>${esc(c.name)}<i>${list.length}</i>${row ? `<span class="nav" hidden><button type="button" data-dir="-1" aria-label="${esc(T('新しい記録へ戻る', 'Newer records'))}">${arrow('M15 6l-6 6 6 6')}</button><button type="button" data-dir="1" aria-label="${esc(T('古い記録を見る', 'Older records'))}">${arrow('M9 6l6 6-6 6')}</button></span>` : ''}</h3>` : ''}
+      <div class="cards${row ? ' row' : ''}"${row ? ` tabindex="0" role="region" aria-label="${esc(T(c.name + '（横にスライドすると古い記録）', c.name + ' (scroll sideways for older records)'))}"` : ''}>${list.map(card).join('')}</div></div>`;
+  // 横並びの列: 端まで来たら矢印を押せなくする。はみ出していなければ矢印は出さない
+  const syncNav = () => {
+    for (const g of cards.querySelectorAll('.group')) {
+      const row = g.querySelector('.cards.row'), nav = g.querySelector('.nav');
+      if (!row || !nav) continue;
+      const max = row.scrollWidth - row.clientWidth;
+      nav.hidden = max < 2;
+      nav.children[0].disabled = row.scrollLeft < 2;
+      nav.children[1].disabled = row.scrollLeft > max - 2;
+    }
+  };
   // 成績: 年ごと（新しい年が上）。順位が1位・優勝のものは色を付けて目立たせる
   const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const rankEn = r => {
@@ -312,6 +333,15 @@ a{color:inherit}
   };
   // 括弧の中（日本・アジア・世界の順位など）は2行目に小さく出す
   const rankHtml = k => { const m = String(k).match(/^(.*?)\s*([（(].*)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(k); };
+  // 順位の高さ（小さいほど上）。優勝＝1、準優勝＝2、第N位＝N、奨励賞はその後
+  const rankNo = r => {
+    const k = String(r.rank).split(/[（(]/)[0];
+    if (/(?<!準)優勝/.test(k)) return 1;
+    if (/準優勝/.test(k)) return 2;
+    const m = k.match(/第(\d+)位/);
+    if (m) return +m[1];
+    return /奨励賞/.test(k) ? 100 : 999;
+  };
   const isTop = r => /^[^（(]*?(?<!準)(第1位|優勝)/.test(String(r.rank));
   const resC = { id: '__results', name: T('成績', 'Results'), color: '#ff7eb6' };
   const years = [...new Set(results.map(r => r.year))].sort((a, b) => b - a);
@@ -323,7 +353,7 @@ a{color:inherit}
   const resultsHtml = head => {
     return `<div class="group" style="--c:${resC.color}">
       ${head ? `<h3>${esc(resC.name)}<i>${results.length}</i></h3>` : ''}
-      ${years.map(y => { const l = results.filter(r => r.year === y); return `<section class="yr" id="y${esc(y)}" tabindex="-1" aria-label="${esc(T(y + '年の成績', 'Results in ' + y))}">
+      ${years.map(y => { const l = results.filter(r => r.year === y).sort((a, b) => rankNo(a) - rankNo(b)); return `<section class="yr" id="y${esc(y)}" tabindex="-1" aria-label="${esc(T(y + '年の成績', 'Results in ' + y))}">
         <h4>${esc(y)}<i>${esc(T(l.length + '件', l.length + (l.length === 1 ? ' result' : ' results')))}</i></h4>
         <ul class="res">${l.map(r => `<li><b>${esc(I.pick(r, 'contest'))}</b><small>${esc(I.pick(r, 'category'))}</small><span class="rk${isTop(r) ? ' top' : ''}">${rankHtml(I.lang === 'en' ? rankEn(r) : r.rank)}</span></li>`).join('')}</ul>
       </section>`; }).join('')}
@@ -333,9 +363,11 @@ a{color:inherit}
     if (id === '__results') { cards.innerHTML = resultsHtml(false); return; }
     if (!reports.length && !results.length) { cards.innerHTML = `<p class="empty">${T('記録はまだありません。', 'No records yet.')}</p>`; return; }
     if (!id) {
-      // すべて: カテゴリごとに見出しを立てて分けて並べる
+      // すべて: カテゴリごとに見出しを立て、1列の横並び（新しい順に左から）
       cards.innerHTML = cats.map(c => [c, reports.filter(r => inCat(r, c))]).filter(([, l]) => l.length)
-        .map(([c, l]) => group(c, l, true)).join('') + (results.length ? yearsHtml() : '');
+        .map(([c, l]) => group(c, l, true, true)).join('') + (results.length ? yearsHtml() : '');
+      for (const row of cards.querySelectorAll('.cards.row')) row.addEventListener('scroll', syncNav, { passive: true });
+      requestAnimationFrame(syncNav);
       return;
     }
     const c = cats.find(x => x.id === id), list = reports.filter(r => inCat(r, c));
@@ -350,7 +382,14 @@ a{color:inherit}
     if (b) select(b.dataset.t);
   });
   // 「すべて」の年を押したら「成績」を開き、その年へ移る
+  addEventListener('resize', syncNav);
   cards.addEventListener('click', e => {
+    const nb = e.target.closest('[data-dir]');
+    if (nb) {
+      const row = nb.closest('.group').querySelector('.cards.row'), card = row.querySelector('.card');
+      row.scrollBy({ left: Number(nb.dataset.dir) * (card ? card.offsetWidth + 20 : row.clientWidth * .8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
     const b = e.target.closest('[data-year]');
     if (!b) return;
     select('__results');
