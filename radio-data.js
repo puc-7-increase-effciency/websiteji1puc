@@ -50,7 +50,7 @@ window.RADIO = {
   ],
 
   reports: [
-    { date: '2026-11-28', type: 'dx', title: 'CQ WW DX CW CONTEST', qso: 1364,
+    { date: '2026-11-28', type: 'dx', title: 'CQ WW DX CW CONTEST', category: 'SOAB LP', qso: 1364,
       table: {
         title: 'JI1PUC Score - 1,142,400 Points',
         before: ['Contest: CQWWCW'],
@@ -67,7 +67,7 @@ window.RADIO = {
         after: ['Score: 1,142,400', "1 Mult = 3.9 Q's"]
       } },
 
-    { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', qso: 155,
+    { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
       table: {
         title: 'Points', leftBand: true,
         head: ['Band', 'QSOs', 'Pts', 'Multi'],
@@ -78,7 +78,7 @@ window.RADIO = {
         after: ['Score : 410x19=7,790点']
       } },
 
-    { date: '2026-11-14', date_end: '2026-11-15', type: 'domestic', title: 'JA9コンテストHF2026 CW', qso: 742,
+    { date: '2026-11-14', date_end: '2026-11-15', type: 'domestic', title: 'JA9コンテストHF2026 CW', category: 'シングルオペレーター・マルチバンド 富山県', qso: 742,
       table: {
         title: 'Points', leftBand: true,
         head: ['Band', 'QSOs', 'Pts', 'Multi'],
@@ -92,6 +92,44 @@ window.RADIO = {
         ],
         total: ['Total', '742', '737', '254'],
         after: ['Score : 737x254=187,198点']
+      } },
+
+    { date: '2026-10-18', type: 'domestic', title: '第41回オール千葉コンテスト', category: '千葉県内個人電信電話マルチバンド', qso: 535,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['3.5MHz',   '74', '142', '39'],
+          ['7MHz',    '246', '385', '67'],
+          ['14MHz',    '29',  '60', '18'],
+          ['21MHz',    '13',  '32', '11'],
+          ['50MHz',    '32',  '60', '16'],
+          ['144MHz',   '64', '114', '26'],
+          ['430MHz',   '72', '132', '30'],
+          ['1200MHz',   '5',   '9',  '2']
+        ],
+        total: ['Total', '535', '934', '209'],
+        after: ['Score : 934x209=195,206点']
+      } },
+
+    { date: '2026-10-10', date_end: '2026-10-11', type: 'domestic', title: '第47回全市全郡コンテスト', category: '電信電話シングルオペオールバンド(XAM)', qso: 1474,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['1.9MHz',  '123', '123', '107'],
+          ['3.5MHz',  '107', '107',  '92'],
+          ['7MHz',    '480', '477', '335'],
+          ['14MHz',   '101', '101',  '82'],
+          ['21MHz',    '76',  '76',  '69'],
+          ['28MHz',    '36',  '36',  '31'],
+          ['50MHz',    '99',  '99',  '73'],
+          ['144MHz',   '96',  '96',  '73'],
+          ['430MHz',  '325', '317', '152'],
+          ['1200MHz',  '31',  '31',  '27']
+        ],
+        total: ['Total', '1474', '1463', '1041'],
+        after: ['Score : 1463x1041=1,522,983点']
       } }
   ],
 
