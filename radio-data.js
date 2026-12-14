@@ -67,6 +67,22 @@ window.RADIO = {
         after: ['Score: 1,142,400', "1 Mult = 3.9 Q's"]
       } },
 
+    { date: '2026-09-05', date_end: '2026-09-07', type: 'dx', title: '第67回 ALL ASIAN DX CONTEST SSB', category: 'SOAB LP', qso: 997,
+      table: {
+        title: 'JI1PUC Score - 405,131 Points',
+        before: ['Contest: ALLASIASSB'],
+        head: ['Band', 'QSOs', 'Pts', 'Cty', 'Pt/Q'],
+        rows: [
+          ['3.5',   '2',   '12',  '2', '6.0'],
+          ['7',    '47',   '91', '15', '1.9'],
+          ['14',  '293',  '803', '54', '2.7'],
+          ['21',  '645', '1753', '73', '2.7'],
+          ['28',   '10',   '60',  '5', '6.0']
+        ],
+        total: ['Total', '997', '2719', '149', '2.7'],
+        after: ['Score: 405,131', "1 Mult = 6.7 Q's"]
+      } },
+
     { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
       table: {
         title: 'Points', leftBand: true,
