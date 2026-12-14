@@ -15,6 +15,7 @@
 //   同じカテゴリの中は日付の新しい順に自動で並びます。項目は必要なものだけでOKです。
 //     date（日付）, type（カテゴリ）, title（題名）, category（部門）, qso（交信数）,
 //     score（得点）, result（結果）, place（場所）, bands（バンド）, text（ひとこと）, photo（写真）
+//     shot（スコア画面などのスクショ。切らずにそのまま題名の下に出します）
 //
 // ■ 英語（ページを English で見ている人向け）
 //   title_en, category_en, result_en, place_en, text_en を書くと、英語のときはそちらを出します。
@@ -47,6 +48,9 @@ window.RADIO = {
   ],
 
   reports: [
+    { date: '2026-11-28', type: 'dx', title: 'CQ WW DX CW CONTEST',
+      bands: '1.8 / 3.5 / 7 / 14 / 21 / 28MHz', qso: 1364, score: '1,142,400',
+      shot: 'img/photos/cqww-cw-score.png' }
   ],
 
   results: [
