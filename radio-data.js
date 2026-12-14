@@ -15,7 +15,9 @@
 //   同じカテゴリの中は日付の新しい順に自動で並びます。項目は必要なものだけでOKです。
 //     date（日付）, type（カテゴリ）, title（題名）, category（部門）, qso（交信数）,
 //     score（得点）, result（結果）, place（場所）, bands（バンド）, text（ひとこと）, photo（写真）
-//     shot（スコア画面などのスクショ。切らずにそのまま題名の下に出します）
+//     table（スコア表。ロガーのスコア画面を文字にしたもの。題名の下に出します）
+//       title（上の帯）, before（表の前の行）, head（見出し）, rows（各行）, total（合計の行）, after（表の後の行）
+//       table があるときは、交信数は表の中に出るので下の欄には出しません（上の「記録した交信」には数えます）
 //
 // ■ 英語（ページを English で見ている人向け）
 //   title_en, category_en, result_en, place_en, text_en を書くと、英語のときはそちらを出します。
@@ -48,9 +50,22 @@ window.RADIO = {
   ],
 
   reports: [
-    { date: '2026-11-28', type: 'dx', title: 'CQ WW DX CW CONTEST',
-      bands: '1.8 / 3.5 / 7 / 14 / 21 / 28MHz', qso: 1364, score: '1,142,400',
-      shot: 'img/photos/cqww-cw-score.png' }
+    { date: '2026-11-28', type: 'dx', title: 'CQ WW DX CW CONTEST', qso: 1364,
+      table: {
+        title: 'JI1PUC Score - 1,142,400 Points',
+        before: ['Contest: CQWWCW'],
+        head: ['Band', 'QSOs', 'Pts', 'ZN', 'Cty', 'Pt/Q'],
+        rows: [
+          ['1.8',    '3',    '1',   '2',  '2', '0.3'],
+          ['3.5',  '106',  '207',  '19', '25', '2.0'],
+          ['7',    '352',  '881',  '30', '56', '2.5'],
+          ['14',   '346',  '837',  '30', '62', '2.4'],
+          ['21',   '492', '1187',  '28', '57', '2.4'],
+          ['28',    '65',  '151',  '18', '21', '2.3']
+        ],
+        total: ['Total', '1364', '3264', '127', '223', '2.4'],
+        after: ['Score: 1,142,400', "1 Mult = 3.9 Q's"]
+      } }
   ],
 
   results: [
