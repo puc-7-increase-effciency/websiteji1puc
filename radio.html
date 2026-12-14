@@ -92,6 +92,18 @@ a{color:inherit}
 .card dd{margin:0;font-weight:700}
 .card dd.num{font-family:"JetBrains Mono",monospace;color:var(--c)}
 .card p{margin:0;color:var(--sub);font-size:16px;white-space:pre-line}
+/* 成績: 年ごとに、コンテスト名・部門・順位を1行ずつ */
+.yr+.yr{margin-top:40px}
+.yr h4{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font:800 clamp(26px,2.4vw,36px)/1.2 "JetBrains Mono",monospace;color:var(--c)}
+.yr h4 i{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--sub)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.res b{font-weight:900;font-size:17px;line-height:1.5}
+.res li>small{grid-column:1;display:block;color:var(--sub);font-size:14px;line-height:1.5}
+.res .rk{grid-column:2;grid-row:1/span 2;justify-self:end;text-align:right;font-weight:900;font-size:15px;line-height:1.4;max-width:15em}
+.res .rk small{display:block;white-space:nowrap;font-size:13px;font-weight:700;color:var(--sub)}
+.res .rk.top{padding:4px 12px;border-radius:999px;background:var(--c);color:#14161f}
+@media(max-width:560px){.res li{grid-template-columns:minmax(0,1fr)}.res .rk{grid-column:1;grid-row:auto;justify-self:start;text-align:left;max-width:none}.res .rk small{white-space:normal}}
 .empty{padding:60px 20px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:18px}
 
 /* 設備: 自己紹介ページの章と同じく、写真の横に文 */
@@ -206,6 +218,7 @@ a{color:inherit}
   document.getElementById('yr').textContent = new Date().getFullYear();
   const data = window.RADIO || {};
   const reports = (data.reports || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const results = (data.results || []).slice();
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // カテゴリは radio-data.js の categories で決める（書いていなければ下の4つ）
   const cats = (data.categories && data.categories.length ? data.categories : [
@@ -232,7 +245,8 @@ a{color:inherit}
 
   // 絞り込みボタン（カテゴリごと）
   const filter = document.getElementById('filter');
-  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">${T('すべて', 'All')}<i>${reports.length}</i></button>`
+  filter.innerHTML = `<button type="button" data-t="" aria-pressed="true">${T('すべて', 'All')}<i>${reports.length + results.length}</i></button>`
+    + (results.length ? `<button type="button" data-t="__results" aria-pressed="false">${T('成績', 'Results')}<i>${results.length}</i></button>` : '')
     + cats.map(c => `<button type="button" data-t="${esc(c.id)}" aria-pressed="false">${esc(c.name)}<i>${reports.filter(r => inCat(r, c)).length}</i></button>`).join('');
 
   const cards = document.getElementById('cards');
@@ -249,12 +263,35 @@ a{color:inherit}
   const group = (c, list, head) => `<div class="group" style="--c:${esc(c.color)}">
       ${head ? `<h3>${esc(c.name)}<i>${list.length}</i></h3>` : ''}
       <div class="cards">${list.map(card).join('')}</div></div>`;
+  // 成績: 年ごと（新しい年が上）。順位が1位・優勝のものは色を付けて目立たせる
+  const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  const rankEn = r => {
+    if (r.rank_en) return r.rank_en;
+    const k = String(r.rank), m = k.match(/^(全国|日本|1エリア)?第(\d+)位$/);
+    if (m) return ord(+m[2]) + ({ 全国: ' in Japan', 日本: ' in Japan', '1エリア': ' in Call Area 1' }[m[1]] || '');
+    return { 優勝: 'Winner', 準優勝: 'Runner-up', 奨励賞: 'Honorable mention' }[k] || k;
+  };
+  // 括弧の中（日本・アジア・世界の順位など）は2行目に小さく出す
+  const rankHtml = k => { const m = String(k).match(/^(.*?)\s*([（(].*)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(k); };
+  const isTop = r => /^[^（(]*?(?<!準)(第1位|優勝)/.test(String(r.rank));
+  const resC = { id: '__results', name: T('成績', 'Results'), color: '#ff7eb6' };
+  const resultsHtml = head => {
+    const years = [...new Set(results.map(r => r.year))].sort((a, b) => b - a);
+    return `<div class="group" style="--c:${resC.color}">
+      ${head ? `<h3>${esc(resC.name)}<i>${results.length}</i></h3>` : ''}
+      ${years.map(y => { const l = results.filter(r => r.year === y); return `<section class="yr" aria-label="${esc(T(y + '年の成績', 'Results in ' + y))}">
+        <h4>${esc(y)}<i>${esc(T(l.length + '件', l.length + (l.length === 1 ? ' result' : ' results')))}</i></h4>
+        <ul class="res">${l.map(r => `<li><b>${esc(I.pick(r, 'contest'))}</b><small>${esc(I.pick(r, 'category'))}</small><span class="rk${isTop(r) ? ' top' : ''}">${rankHtml(I.lang === 'en' ? rankEn(r) : r.rank)}</span></li>`).join('')}</ul>
+      </section>`; }).join('')}
+    </div>`;
+  };
   const show = id => {
-    if (!reports.length) { cards.innerHTML = `<p class="empty">${T('記録はまだありません。', 'No records yet.')}</p>`; return; }
+    if (id === '__results') { cards.innerHTML = resultsHtml(false); return; }
+    if (!reports.length && !results.length) { cards.innerHTML = `<p class="empty">${T('記録はまだありません。', 'No records yet.')}</p>`; return; }
     if (!id) {
       // すべて: カテゴリごとに見出しを立てて分けて並べる
       cards.innerHTML = cats.map(c => [c, reports.filter(r => inCat(r, c))]).filter(([, l]) => l.length)
-        .map(([c, l]) => group(c, l, true)).join('');
+        .map(([c, l]) => group(c, l, true)).join('') + (results.length ? resultsHtml(true) : '');
       return;
     }
     const c = cats.find(x => x.id === id), list = reports.filter(r => inCat(r, c));

@@ -20,6 +20,13 @@
 //   title_en, category_en, result_en, place_en, text_en を書くと、英語のときはそちらを出します。
 //   書かなければ日本語のまま出ます（書かなくても表示が消えることはありません）。
 //
+// ■ 成績（results）
+//   賞状の内容です。ページの「成績」に、年ごと（新しい年が上）に並びます。
+//   同じ年の中は、書いた順に並びます。
+//     year（コンテストが行われた年）, contest（コンテスト名）, category（部門）, rank（順位）
+//   英語のときは contest_en / category_en / rank_en を出します。
+//   rank_en を書かなければ「第1位」「全国第3位」「1エリア第2位」「優勝」「準優勝」「奨励賞」は自動で英語にします。
+//
 // 書き方の例（先頭の // を外すと表示されます）:
 //
 // { date: '2026-11-28', type: 'dx', title: 'CQ WW DX Contest CW',
@@ -40,5 +47,66 @@ window.RADIO = {
   ],
 
   reports: [
+  ],
+
+  results: [
+    // 2023年
+    { year: 2023, contest: '第34回全国高等学校アマチュア無線コンテスト', contest_en: '34th All Japan High School Amateur Radio Contest', category: '高校シングルオペレータ 7MHz部門', rank: '準優勝' },
+    { year: 2023, contest: '第44回KCJコンテスト', contest_en: '44th KCJ Contest', category: 'シングルオペ 7MHz部門', rank: '全国第5位' },
+    { year: 2023, contest: '第44回全市全郡コンテスト', contest_en: '44th ACAG Contest', category: '電信電話部門 シングルオペ 7MHzバンド種目', rank: '全国第3位' },
+    { year: 2023, contest: '第44回全市全郡コンテスト', contest_en: '44th ACAG Contest', category: '電信電話部門 シングルオペ 7MHzバンド種目M', rank: '全国第2位' },
+    { year: 2023, contest: '第43回東京UHFコンテスト', contest_en: '43rd Tokyo UHF Contest', category: '都内の部 430MHzバンド', rank: '第1位' },
+    { year: 2023, contest: 'JARL東京都支部 支部創設50周年記念マラソンコンテスト', contest_en: 'JARL Tokyo Branch 50th Anniversary Marathon Contest', category: '都内電信電話の部 430MHzバンド', rank: '第3位' },
+    { year: 2023, contest: '2023年度 XPO記念コンテスト', contest_en: 'XPO Memorial Contest (FY2023)', category: 'シングルオペ 7MHzバンド 電信電話の部', rank: '全国第3位' },
+
+    // 2024年
+    { year: 2024, contest: '第54回大都市コンテスト', contest_en: '54th Daitoshi Contest', category: '個人局 7MHz帯部門', rank: '第3位' },
+    { year: 2024, contest: '2024 CQ WW WPX Contest CW', category: 'Youth Overlay All Bands Low Power', rank: '1エリア第1位（日本第1位・アジア第2位・世界第17位）', rank_en: '#1 Japan Call Area 1 (#1 Japan, #2 Asia, #17 World)' },
+    { year: 2024, contest: '第36回ALL JA1コンテスト', contest_en: '36th ALL JA1 Contest', category: '1エリア内 個人 電信電話 1.9-7MHz部門', rank: '優勝' },
+    { year: 2024, contest: '第46回東京コンテスト', contest_en: '46th Tokyo Contest', category: '都内電信電話の部 144MHzバンド', rank: '第1位' },
+    { year: 2024, contest: '第41回関東UHFコンテスト', contest_en: '41st Kanto UHF Contest', category: '電信電話の部 430MHz', rank: '第1位' },
+    { year: 2024, contest: '第35回全国高等学校アマチュア無線コンテスト', contest_en: '35th All Japan High School Amateur Radio Contest', category: '高校シングルオペレータ 7MHz部門', rank: '第3位' },
+    { year: 2024, contest: '第14回（2024）KANHAMコンテスト', contest_en: 'The 14th (2024) KANHAM Contest', category: 'Single Operator (CW&PHONE) Domestic Station All Bands Young', rank: '優勝' },
+    { year: 2024, contest: '第53回オール神奈川コンテスト', contest_en: '53rd All Kanagawa Contest', category: '県外電信電話部門 シングルオペ・ジュニア・オールバンド種目', rank: '第1位' },
+    { year: 2024, contest: '第42回非常通信訓練コンテスト', contest_en: '42nd Emergency Communication Drill Contest', category: '県外部門 7MHz種目', rank: '第2位' },
+    { year: 2024, contest: '第64回東海QSOコンテスト', contest_en: '64th Tokai QSO Contest', category: '管外局部門 シングルOP 電信電話 7MHzバンド種目', rank: '第1位' },
+    { year: 2024, contest: '第66回ALL JAコンテスト', contest_en: '66th ALL JA Contest', category: '電信電話部門 シングルオペ 7MHzバンド種目', rank: '全国第4位' },
+    { year: 2024, contest: '第66回ALL JAコンテスト', contest_en: '66th ALL JA Contest', category: '電信電話部門 シングルオペ 7MHzバンド種目M', rank: '全国第2位' },
+    { year: 2024, contest: '第29回東京CWコンテスト', contest_en: '29th Tokyo CW Contest', category: '都内の部 7MHzバンド', rank: '第1位' },
+    { year: 2024, contest: '第7回鶴見川コンテスト', contest_en: '7th Tsurumi River Contest', category: '鶴見川流域外の部（OS）', rank: '第3位' },
+    { year: 2024, contest: '第41回多摩川コンテスト', contest_en: '41st Tama River Contest', category: '流域内電信電話部門', rank: '第1位' },
+    { year: 2024, contest: '第14回QRP Sprintコンテスト', contest_en: '14th QRP Sprint Contest', category: '電信電話 7MHz QRP部門', rank: '第1位' },
+    { year: 2024, contest: '2024 ARRL 10 Meter Contest', category: 'Single Operator Unlimited, Mixed Mode, Low Power (Youth)', rank: '日本第2位（アジア第3位）', rank_en: '2nd Place Japan (3rd Place Asia)' },
+    { year: 2024, contest: '2024年度 XPO記念コンテスト', contest_en: 'XPO Memorial Contest (FY2024)', category: 'シングルオペ 7MHzバンド 電信電話の部', rank: '全国第3位' },
+
+    // 2025年
+    { year: 2025, contest: '2025 ALL JAφ 3.5MHz コンテスト', contest_en: '2025 ALL JA0 3.5MHz Contest', category: '電信電話部門', rank: '1エリア第2位' },
+    { year: 2025, contest: '2025 ALL JAφ 7MHz コンテスト', contest_en: '2025 ALL JA0 7MHz Contest', category: '電信電話部門', rank: '1エリア第1位' },
+    { year: 2025, contest: '2025 ALL JAφ 1.8MHz コンテスト', contest_en: '2025 ALL JA0 1.8MHz Contest', category: '電信電話部門', rank: '管外局第2位', rank_en: '2nd (stations outside the district)' },
+    { year: 2025, contest: '第55回大都市コンテスト', contest_en: '55th Daitoshi Contest', category: '個人局 7MHz帯部門', rank: '第3位' },
+    { year: 2025, contest: '2025 CQ WW WPX Contest SSB', category: 'Youth Overlay All Bands Low Power', rank: '1エリア第2位（日本第2位・アジア第2位・世界第2位）', rank_en: '#2 Japan Call Area 1 (#2 Japan, #2 Asia, #2 World)' },
+    { year: 2025, contest: '2025 CQ WW WPX Contest SSB', category: 'Single Operator Low Power All Bands', rank: '1エリア第2位（日本第3位・アジア第5位）', rank_en: '#2 Japan Call Area 1 (#3 Japan, #5 Asia)' },
+    { year: 2025, contest: '第15回QRP Sprintコンテスト', contest_en: '15th QRP Sprint Contest', category: '電信 7MHz QRP部門', rank: '第1位' },
+    { year: 2025, contest: '第47回東京コンテスト', contest_en: '47th Tokyo Contest', category: '都内電信電話の部 オールバンド', rank: '第1位' },
+    { year: 2025, contest: '第42回関東UHFコンテスト', contest_en: '42nd Kanto UHF Contest', category: 'ヤングの部 マルチバンド', rank: '第1位' },
+    { year: 2025, contest: '第36回全国高等学校アマチュア無線コンテスト', contest_en: '36th All Japan High School Amateur Radio Contest', category: '高校個人 21MHz種目', rank: '準優勝' },
+    { year: 2025, contest: '第36回全国高等学校アマチュア無線コンテスト', contest_en: '36th All Japan High School Amateur Radio Contest', category: '高校個人 50MHz種目', rank: '準優勝' },
+    { year: 2025, contest: '第36回全国高等学校アマチュア無線コンテスト', contest_en: '36th All Japan High School Amateur Radio Contest', category: '高校個人 7MHz種目', rank: '奨励賞' },
+    { year: 2025, contest: '第36回全国高等学校アマチュア無線コンテスト', contest_en: '36th All Japan High School Amateur Radio Contest', category: '高校個人 144MHz種目', rank: '奨励賞' },
+    { year: 2025, contest: '第36回全国高等学校アマチュア無線コンテスト', contest_en: '36th All Japan High School Amateur Radio Contest', category: '高校個人 430MHz種目', rank: '奨励賞' },
+    { year: 2025, contest: '第67回ALL JAコンテスト', contest_en: '67th ALL JA Contest', category: '電信電話部門 シングルオペ 7MHzバンド H', rank: '全国第5位（関東第1位）', rank_en: '5th in Japan (1st in Kanto)' },
+    { year: 2025, contest: '第67回ALL JAコンテスト', contest_en: '67th ALL JA Contest', category: '電信電話部門 シングルオペ 7MHzバンド M', rank: '全国第3位（関東第1位）', rank_en: '3rd in Japan (1st in Kanto)' },
+    { year: 2025, contest: '第66回ALL ASIAN DXコンテスト（電話）', contest_en: '66th ALL ASIAN DX Contest (Phone)', category: 'Single Operator Junior', rank: '日本第1位', rank_en: '#1 Japan' },
+    { year: 2025, contest: '第65回東海QSOコンテスト', contest_en: '65th Tokai QSO Contest', category: '管外局部門 シングルOP 電信電話 7MHzバンド種目', rank: '第1位' },
+    { year: 2025, contest: '第30回東京CWコンテスト', contest_en: '30th Tokyo CW Contest', category: '都内の部 7MHzバンド', rank: '第2位' },
+    { year: 2025, contest: '第43回オール埼玉コンテスト', contest_en: '43rd All Saitama Contest', category: '県外シングルオペ V/UHFバンド', rank: '第1位' },
+    { year: 2025, contest: '第8回鶴見川コンテスト', contest_en: '8th Tsurumi River Contest', category: '鶴見川流域外の部（OS）', rank: '第2位' },
+    { year: 2025, contest: '第45回東京UHFコンテスト', contest_en: '45th Tokyo UHF Contest', category: '都内の部 オールバンドヤング', rank: '第1位' },
+    { year: 2025, contest: '第42回多摩川コンテスト', contest_en: '42nd Tama River Contest', category: '流域内電信電話部門', rank: '第1位' },
+    { year: 2025, contest: '2025年度 XPO記念コンテスト', contest_en: 'XPO Memorial Contest (FY2025)', category: 'シングルオペ 7MHzバンド 電信電話の部', rank: '全国第2位' },
+
+    // 2026年
+    { year: 2026, contest: '第43回関東UHFコンテスト', contest_en: '43rd Kanto UHF Contest', category: '電信電話の部 マルチバンド', rank: '第1位' },
+    { year: 2026, contest: '第2回電通大VUSコンテスト', contest_en: '2nd UEC VUS Contest', category: '第二ラウンド部門 シングルオペ V/UHF種目', rank: '1エリア第3位' }
   ]
 };
