@@ -99,7 +99,7 @@ window.RADIO = {
         after: ['Score: 1,850,940', "1 Mult = 1.7 Q's"]
       } },
 
-    { date: '2025-12-13', date_end: '2025-12-15', type: 'dx', title: 'ARRL 10m CONTEST', category: 'MIX LP', qso: 645,
+    { date: '2025-12-13', date_end: '2025-12-15', type: 'dx', title: 'ARRL 10m CONTEST 2025', category: 'MIX LP', qso: 645,
       table: {
         title: 'JI1PUC Score - 269,280 Points',
         before: ['Contest: ARRL10M'],
@@ -124,6 +124,34 @@ window.RADIO = {
         ],
         total: ['Total', '331', '870', '106'],
         after: ['Score : 870x106=92,220点']
+      } },
+
+    { date: '2025-03-29', date_end: '2025-03-31', type: 'dx', title: 'CQ WW WPX SSB 2025', category: 'SOAB LP', qso: 1123,
+      table: {
+        title: 'JI1PUC Score - 1,790,960 Points',
+        before: ['Contest: CQWPXSSB'],
+        head: ['Band', 'QSOs', 'Pts', 'WPX', 'Pt/Q'],
+        rows: [
+          ['7',   '135',  '480',  '49', '3.6'],
+          ['14',   '91',  '233',  '27', '2.6'],
+          ['21',  '440', '1098', '259', '2.5'],
+          ['28',  '457', '1125', '275', '2.5']
+        ],
+        total: ['Total', '1123', '2936', '610', '2.6'],
+        after: ['Score: 1,790,960', "1 Mult = 1.8 Q's"]
+      } },
+
+    { date: '2024-12-14', date_end: '2024-12-16', type: 'dx', title: 'ARRL 10m CONTEST 2024', category: 'MIX LP', qso: 770,
+      table: {
+        title: 'Score - 436,920 Points',
+        before: ['Contest: ARRL10M'],
+        head: ['Band', 'Mode', 'QSOs', 'Pts', 'S-P', 'Cty', 'Pt/Q'], left: [1],
+        rows: [
+          ['28', 'CW',  '554', '2216', '46', '59', '4.0'],
+          ['28', 'USB', '216',  '432', '24', '36', '2.0']
+        ],
+        total: ['Total', 'Both', '770', '2648', '70', '95', '3.4'],
+        after: ['Score: 436,920', "1 Mult = 4.7 Q's"]
       } },
 
     { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
