@@ -189,7 +189,7 @@ window.RADIO = {
         after: ['Score : 474x255=120,870点']
       } },
 
-    { date: '2025-12-21', type: 'domestic', title: '第41回 1エリアAMコンテスト', category: '1P 1エリア内移動局', result: '第2位', qso: 181,
+    { date: '2025-12-21', type: 'domestic', title: '第41回 1エリアAMコンテスト', category: '1P 1エリア内移動局', qso: 181,
       table: {
         title: 'Points', leftBand: true,
         head: ['Band', 'QSOs', 'Pts', 'Multi'],
@@ -198,6 +198,62 @@ window.RADIO = {
         ],
         total: ['Total', '181', '360', '111'],
         after: ['Score : 360x111=39,960点']
+      } },
+
+    { date: '2025-12-20', type: 'domestic', title: '2025 ALL JA0 1.8MHz コンテスト', category: '電信電話', qso: 67,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['1.9MHz', '67', '112', '23']
+        ],
+        total: ['Total', '67', '112', '23'],
+        after: ['Score : 112x23=2,576点']
+      } },
+
+    { date: '2025-11-23', type: 'domestic', title: '第45回東京UHFコンテスト', category: '都内の部 オールバンドヤング', qso: 463,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['430MHz',  '307', '433', '52'],
+          ['1200MHz', '156', '230', '45']
+        ],
+        total: ['Total', '463', '663', '97'],
+        after: ['Score : 663x97=64,311点']
+      } },
+
+    { date: '2025-11-16', type: 'domestic', title: '第42回多摩川コンテスト', category: '流域内電信電話部門', qso: 149,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['50MHz', '149', '391', '22']
+        ],
+        total: ['Total', '149', '391', '22'],
+        after: ['Score : 391x22=8,602点']
+      } },
+
+    { date: '2025-11-02', type: 'domestic', title: '第8回鶴見川コンテスト', category: '鶴見川流域外', qso: 199,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['430MHz', '199', '271', '14']
+        ],
+        total: ['Total', '199', '271', '14'],
+        after: ['Score : 271x14=3,794点']
+      } },
+
+    { date: '2026-09-21', type: 'domestic', title: '第56回XPO記念コンテスト', category: '電信電話シングルオペ7MHzバンド', qso: 346,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['7MHz', '346', '346', '50']
+        ],
+        total: ['Total', '346', '346', '50'],
+        after: ['Score : 346x50=17,300点']
       } }
   ],
 
