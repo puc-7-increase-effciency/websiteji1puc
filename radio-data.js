@@ -187,6 +187,17 @@ window.RADIO = {
         ],
         total: ['Total', '479', '474', '255'],
         after: ['Score : 474x255=120,870点']
+      } },
+
+    { date: '2025-12-21', type: 'domestic', title: '第41回 1エリアAMコンテスト', category: '1P 1エリア内移動局', result: '第2位', qso: 181,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['50MHz', '181', '360', '111']
+        ],
+        total: ['Total', '181', '360', '111'],
+        after: ['Score : 360x111=39,960点']
       } }
   ],
 
@@ -245,6 +256,7 @@ window.RADIO = {
     { year: 2025, contest: '第45回東京UHFコンテスト', contest_en: '45th Tokyo UHF Contest', category: '都内の部 オールバンドヤング', rank: '第1位' },
     { year: 2025, contest: '第42回多摩川コンテスト', contest_en: '42nd Tama River Contest', category: '流域内電信電話部門', rank: '第1位' },
     { year: 2025, contest: '2025年度 XPO記念コンテスト', contest_en: 'XPO Memorial Contest (FY2025)', category: 'シングルオペ 7MHzバンド 電信電話の部', rank: '全国第2位' },
+    { year: 2025, contest: '第41回 1エリアAMコンテスト', contest_en: '41st 1st Area AM Contest', category: '1P 1エリア内移動局', rank: '第2位' },
 
     // 2026年
     { year: 2026, contest: '2026 CQ WW WPX Contest SSB', category: 'Youth Overlay All Bands Low Power', rank: '1エリア第1位（日本第1位・アジア第1位・世界第2位）', rank_en: '#1 Japan Call Area 1 (#1 Japan, #1 Asia, #2 World)' },

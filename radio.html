@@ -246,7 +246,7 @@ a{color:inherit}
   const T = I.t;
   document.getElementById('yr').textContent = new Date().getFullYear();
   const data = window.RADIO || {};
-  const reports = (data.reports || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const reports = (data.reports || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));  // 日付のない記録は最後
   const results = (data.results || []).slice();
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // カテゴリは radio-data.js の categories で決める（書いていなければ下の4つ）
