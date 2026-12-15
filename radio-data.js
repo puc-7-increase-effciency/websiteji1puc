@@ -112,6 +112,20 @@ window.RADIO = {
         after: ['Score: 269,280', "1 Mult = 5.9 Q's"]
       } },
 
+    { date: '2025-09-06', date_end: '2025-09-08', type: 'dx', title: '第66回ALL ASIAN DXコンテスト phone', category: 'SOAB LP Junior', qso: 331,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['7MHz',   '17',  '41', '10'],
+          ['14MHz',  '74', '166', '29'],
+          ['21MHz', '195', '445', '49'],
+          ['28MHz',  '45', '218', '18']
+        ],
+        total: ['Total', '331', '870', '106'],
+        after: ['Score : 870x106=92,220点']
+      } },
+
     { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
       table: {
         title: 'Points', leftBand: true,
