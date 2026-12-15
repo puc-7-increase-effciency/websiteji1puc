@@ -83,6 +83,22 @@ window.RADIO = {
         after: ['Score: 405,131', "1 Mult = 6.7 Q's"]
       } },
 
+    { date: '2026-03-28', date_end: '2026-03-29', type: 'dx', title: 'CQ WW WPX SSB 2026', category: 'SOAB LP', qso: 1101,
+      table: {
+        title: 'JI1PUC Score - 1,850,940 Points',
+        before: ['Contest: CQWPXSSB'],
+        head: ['Band', 'QSOs', 'Pts', 'WPX', 'Pt/Q'],
+        rows: [
+          ['3.5',  '12',   '29',   '2', '2.4'],
+          ['7',   '101',  '351',  '34', '3.5'],
+          ['14',   '65',  '163',  '20', '2.5'],
+          ['21',  '746', '1926', '480', '2.6'],
+          ['28',  '177',  '469',  '94', '2.6']
+        ],
+        total: ['Total', '1101', '2938', '630', '2.7'],
+        after: ['Score: 1,850,940', "1 Mult = 1.7 Q's"]
+      } },
+
     { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
       table: {
         title: 'Points', leftBand: true,
