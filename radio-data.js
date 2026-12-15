@@ -16,7 +16,7 @@
 //     date（日付）, date_end（2日以上にわたるときの最終日。書くと「2026.11.14–11.15」と出ます）, type（カテゴリ）, title（題名）, category（部門）, qso（交信数）,
 //     score（得点）, result（結果）, place（場所）, bands（バンド）, text（ひとこと）, photo（写真）
 //     table（スコア表。ロガーのスコア画面を文字にしたもの。題名の下に出します）
-//       title（上の帯）, leftBand（true でバンドの列を左寄せ）, before（表の前の行）, head（見出し）, rows（各行）, total（合計の行）, after（表の後の行）
+//       title（上の帯）, leftBand（true でバンドの列を左寄せ）, left（左寄せにする列の番号。0から数える。例 [1]）, before（表の前の行）, head（見出し）, rows（各行）, total（合計の行）, after（表の後の行）
 //       table があるときは、交信数は表の中に出るので下の欄には出しません（上の「記録した交信」には数えます）
 //
 // ■ 英語（ページを English で見ている人向け）
@@ -97,6 +97,19 @@ window.RADIO = {
         ],
         total: ['Total', '1101', '2938', '630', '2.7'],
         after: ['Score: 1,850,940', "1 Mult = 1.7 Q's"]
+      } },
+
+    { date: '2025-12-13', date_end: '2025-12-15', type: 'dx', title: 'ARRL 10m CONTEST', category: 'MIX LP', qso: 645,
+      table: {
+        title: 'JI1PUC Score - 269,280 Points',
+        before: ['Contest: ARRL10M'],
+        head: ['Band', 'Mode', 'QSOs', 'Pts', 'S-P', 'Cty', 'Pt/Q'], left: [1],
+        rows: [
+          ['28', 'CW',  '579', '2316', '36', '52', '4.0'],
+          ['28', 'USB',  '66',  '132',  '4', '18', '2.0']
+        ],
+        total: ['Total', 'Both', '645', '2448', '40', '70', '3.8'],
+        after: ['Score: 269,280', "1 Mult = 5.9 Q's"]
       } },
 
     { date: '2026-11-22', type: 'domestic', title: '第43回多摩川コンテスト', category: '流域内電信電話', qso: 155,
