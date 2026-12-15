@@ -175,6 +175,18 @@ window.RADIO = {
         ],
         total: ['Total', '1474', '1463', '1041'],
         after: ['Score : 1463x1041=1,522,983点']
+      } },
+
+    { date: '2026-02-11', type: 'domestic', title: '第43回関東UHFコンテスト', category: '電信電話の部 マルチバンド', qso: 479,
+      table: {
+        title: 'Points', leftBand: true,
+        head: ['Band', 'QSOs', 'Pts', 'Multi'],
+        rows: [
+          ['430MHz',  '305', '302', '147'],
+          ['1200MHz', '174', '172', '108']
+        ],
+        total: ['Total', '479', '474', '255'],
+        after: ['Score : 474x255=120,870点']
       } }
   ],
 
