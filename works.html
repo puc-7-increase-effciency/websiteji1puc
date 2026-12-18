@@ -172,6 +172,32 @@ a{color:inherit}
 .pl .acts span{font-weight:700;padding:3px 12px;border-radius:999px;border:1.5px solid #424242}
 .pl .acts span:nth-child(2){background:#ffa726;border-color:#ffa726;color:#121212}
 
+/* eQSL → HAMLOG（照合結果の「未CFM」が順に「CFM済み」へ変わる） */
+.eq{background:#0d1416;color:#e6ecec;font-family:"Segoe UI","Zen Kaku Gothic New",sans-serif}
+.eq .tb{background:#111c1f;border-bottom:1px solid #24323a}
+.eq .bd{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding:14px;height:clamp(220px,28vw,500px);font-size:clamp(11px,.9vw,14px)}
+.eq .acts{display:flex;flex-wrap:wrap;gap:8px}
+.eq .acts span{font-weight:700;padding:4px 12px;border-radius:6px;border:1px solid #24323a;background:#111c1f}
+.eq .acts span:nth-child(3){background:#5fc3c9;border-color:#5fc3c9;color:#062326}
+.eq .sum{display:flex;gap:clamp(10px,1.4vw,22px)}
+.eq .sum span{font-size:11px;color:#9aa6a8}
+.eq .sum b{display:block;font:800 clamp(14px,1.5vw,22px)/1.1 "JetBrains Mono",monospace}
+.eq .sum div:first-child b{color:#f0a27a}.eq .sum div:nth-child(2) b{color:#7fd39c}
+.eq .list{border:1px solid #24323a;border-radius:8px;overflow:hidden;background:#0a1012}
+.eq .list>div{display:grid;grid-template-columns:minmax(0,1fr) 8ch 4ch 4ch 7em;gap:12px;align-items:center;padding:3px 12px;border-bottom:1px solid #1a252b;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+.eq .list>div:first-child{background:#111c1f;font-weight:700;color:#5fc3c9;font-family:inherit}
+.eq .s{display:grid;font-family:"Segoe UI","Zen Kaku Gothic New",sans-serif;font-size:.9em;font-weight:700}
+.eq .s>*{grid-area:1/1;font-style:normal;justify-self:start;padding:0 8px;border-radius:999px}
+.eq .s i{color:#f0a27a;border:1px solid #f0a27a}
+.eq .s b{color:#062326;background:#7fd39c;border:1px solid #7fd39c}
+.eq .s em{color:#9aa6a8;border:1px solid #3a4a52}
+.eq .s.u b{opacity:0;animation:eqB 8s infinite}
+.eq .s.u i{animation:eqA 8s infinite}
+.eq .list>div:nth-child(4) .s.u>*{animation-delay:.5s}.eq .list>div:nth-child(6) .s.u>*{animation-delay:1s}.eq .list>div:nth-child(7) .s.u>*{animation-delay:1.5s}
+@keyframes eqA{0%,30%{opacity:1}34%,90%{opacity:0}95%,100%{opacity:1}}
+@keyframes eqB{0%,30%{opacity:0}34%,90%{opacity:1}95%,100%{opacity:0}}
+.eq .foot{font-size:11px;color:#9aa6a8}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -198,8 +224,14 @@ a{color:inherit}
   .pl .bd{grid-template-rows:auto auto auto minmax(0,1fr)}
   .pl .log div{grid-template-columns:5ch minmax(0,1fr) 4ch 6ch}
   .pl .log div span:nth-child(5){display:none}
+  .eq .sum,.eq .foot{display:none}
+  .eq .bd{grid-template-rows:auto minmax(0,1fr)}
+  .eq .acts{flex-wrap:nowrap;gap:6px}
+  .eq .acts span{padding:3px 8px;font-size:10px;white-space:nowrap}
+  .eq .list>div{grid-template-columns:minmax(0,1fr) 4ch 4ch 6.5em}
+  .eq .list>div>span:nth-child(2){display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
 </style>
 </head>
 <body>
@@ -311,6 +343,29 @@ a{color:inherit}
       <p class="rv" data-en="A browser-based logging tool for POTA (Parks on the Air), made for activating one park after another. Just type the callsign and RST to log a contact. From your current location it can fill in your address, JCC/JCG number and grid locator, and list the parks nearby. It can also spot you on POTA and export ADIF for uploading. (The tool itself is in Japanese.)">POTA（Parks on the Air）で公園を次々に回りながら運用するための、ブラウザで動くロギングツールです。コールサインとRSTを打つだけで記録できます。現在地から住所・JCC/JCG番号・グリッドロケーターを自動で入れ、近くの公園も一覧にします。POTAへのスポットや、アップロード用のADIF出力もできます。</p>
       <ul class="tags rv" data-en="&lt;li&gt;Contest-style entry&lt;/li&gt;&lt;li&gt;Auto-fill from location&lt;/li&gt;&lt;li&gt;Nearby parks&lt;/li&gt;&lt;li&gt;POTA spotting&lt;/li&gt;&lt;li&gt;ADIF export&lt;/li&gt;"><li>コンテスト形式の入力</li><li>現在地から自動入力</li><li>近くの公園</li><li>POTAへスポット</li><li>ADIF 出力</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/pota-rover-logger/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" data-bg="#0c1517" data-ac="#7fd39c" aria-label="eQSL → HAMLOG 受領マーク反映ツール" data-en-aria-label="eQSL → HAMLOG QSL Marker">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot eq" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>eQSL → HAMLOG 受領マーク反映</span></div>
+        <div class="bd">
+          <div class="acts"><span>① eQSL からダウンロード</span><span>② 照合</span><span>③ HAMLOG に反映</span></div>
+          <div class="sum"><div><span>未CFM</span><b>4</b></div><div><span>CFM済み</span><b>12</b></div><div><span>ログに無し</span><b>1</b></div></div>
+          <div class="list"><div><span>コール</span><span>日付</span><span>Band</span><span>Mode</span><span>状態</span></div><div><span>JJ2JQF</span><span>26/11/28</span><span>40m</span><span>CW</span><span class="s u"><i>未CFM</i><b>CFM済み</b></span></div><div><span>JK1ODF</span><span>26/11/28</span><span>20m</span><span>CW</span><span class="s"><b>CFM済み</b></span></div><div><span>JQ7EBU</span><span>26/11/29</span><span>15m</span><span>SSB</span><span class="s u"><i>未CFM</i><b>CFM済み</b></span></div><div><span>JJ0WIE</span><span>26/11/29</span><span>40m</span><span>CW</span><span class="s"><em>ログに無し</em></span></div><div><span>JK1SCJ</span><span>26/11/29</span><span>20m</span><span>FT8</span><span class="s u"><i>未CFM</i><b>CFM済み</b></span></div><div><span>JQ1TIV</span><span>26/11/30</span><span>10m</span><span>SSB</span><span class="s u"><i>未CFM</i><b>CFM済み</b></span></div><div><span>7N4AJE</span><span>26/11/30</span><span>40m</span><span>CW</span><span class="s"><b>CFM済み</b></span></div></div>
+          <div class="foot">バックアップを作成しました（eQSL反映バックアップ）</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Windows tool">Windows ツール</span>
+      <h2 class="rv" data-en="eQSL → HAMLOG QSL Marker"><span style="white-space:nowrap">eQSL → HAMLOG</span> <span style="white-space:nowrap">受領マーク</span><span style="white-space:nowrap">反映ツール</span></h2>
+      <p class="rv" data-en="A free Windows tool that downloads the eQSLs waiting for you on eQSL.cc, matches them against your Turbo HAMLOG log, and adds the QSL-received marks all at once. It can also add the grid and JCC/JCG written on each card to the GL, Code and QTH fields. It always makes a backup before writing to your log. (The tool itself is in Japanese.)">eQSL.cc に届いた eQSL を取得して Turbo HAMLOG のログと照らし合わせ、受領マークをまとめて付ける無料の Windows 用ツールです。カードに書かれたグリッドや JCC/JCG を、GL・Code・QTH 欄に追記することもできます。ログに書き込む前には、必ずバックアップを取ります。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;eQSL download&lt;/li&gt;&lt;li&gt;Match with HAMLOG&lt;/li&gt;&lt;li&gt;Bulk QSL marks&lt;/li&gt;&lt;li&gt;Grid &amp;amp; JCC/JCG&lt;/li&gt;&lt;li&gt;Card images&lt;/li&gt;&lt;li&gt;Automatic backup&lt;/li&gt;"><li>eQSL を取得</li><li>HAMLOG と照合</li><li>受領マークを一括反映</li><li>グリッド・JCC/JCG</li><li>カード画像</li><li>自動バックアップ</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/eqsl-hamlog/" target="_blank" rel="noopener" data-en="Download page &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">ダウンロードページへ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
