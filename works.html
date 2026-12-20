@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Jost:wght@600&family=JetBrains+Mono:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 静かな夜のショールーム。一作ずつ、主役として見せる
    IDEA: 商品撮影 — 暗い背景、上からのスポットライト、床への映り込み
@@ -66,7 +66,7 @@ a{color:inherit}
 .refl{position:absolute;left:4%;right:4%;top:calc(100% - 116px);height:110px;border-radius:14px;background-repeat:no-repeat;background-size:100% auto;background-position:bottom;transform:scaleY(-1);mask-image:linear-gradient(transparent,rgba(0,0,0,.2));pointer-events:none}
 .meta .type{font-size:14px;font-weight:700;color:var(--ac);transition:color .9s}
 .meta h2{font:900 clamp(32px,4.6vw,80px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:8px 0 16px;text-wrap:balance}
-.meta p{margin:0 0 22px;color:var(--sub);font-size:clamp(16px,1.2vw,19px)}
+.meta p{margin:0 0 22px;line-break:strict;color:var(--sub);font-size:clamp(16px,1.2vw,19px)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
 .tags li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25)}
 
@@ -198,6 +198,35 @@ a{color:inherit}
 @keyframes eqB{0%,30%{opacity:0}34%,90%{opacity:1}95%,100%{opacity:0}}
 .eq .foot{font-size:11px;color:#9aa6a8}
 
+/* オンラインタイマー（10秒のカウントダウンを実際の速さで。数字・扇形・針・ボタンは同じ12秒の周期で動く） */
+@property --tn{syntax:"<integer>";inherits:true;initial-value:10}
+@property --ta{syntax:"<angle>";inherits:true;initial-value:60deg}
+.tm{background:#ff6a4d;color:#260a05}
+.tm .tb{background:#d9432a;color:#fff}
+.tm .bd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,32px);align-items:center;padding:clamp(14px,1.6vw,24px);height:clamp(220px,28vw,500px);animation:tmn 12s steps(10) infinite,tma 12s linear infinite}
+.tm .dial{position:relative;height:clamp(150px,21vw,380px);aspect-ratio:1;border-radius:50%;background:#d9432a}
+.tm .dial::before{content:"";position:absolute;inset:3.5%;border-radius:50%;background:conic-gradient(#b3200c var(--ta),#fffaf6 0)}
+.tm .dial svg{position:absolute;inset:0;width:100%;height:100%}
+.tm .dial text{font:600 21px Jost,"Zen Kaku Gothic New",sans-serif;fill:#260a05;text-anchor:middle;dominant-baseline:central}
+.tm .dial .unit{font:700 16px "Zen Kaku Gothic New",sans-serif;fill:#fff}
+.tm .hand{transform-origin:200px 200px;transform:rotate(var(--ta))}
+.tm .side{display:grid;gap:clamp(8px,1vw,16px);justify-items:center}
+.tm .num{font:600 clamp(28px,4.2vw,76px)/1 Jost,"Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm .num::after{counter-reset:tn var(--tn);content:counter(tn,decimal-leading-zero)}
+.tm .sw2{display:grid;text-align:center;font-weight:700;font-size:clamp(13px,1.1vw,18px);line-height:1.5}
+.tm .sw2>*{grid-area:1/1;white-space:nowrap}
+.tm .sw2 .r{animation:tmr 12s infinite}.tm .sw2 .e{opacity:0;animation:tme 12s infinite}
+.tm .main{justify-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.tm .main>*{border-radius:999px;padding:clamp(6px,.8vw,13px) clamp(10px,1.2vw,20px);font-weight:700;font-size:clamp(12px,1vw,16px);line-height:1.5}
+.tm .main .sw2{background:#260a05;color:#fff}
+.tm .main>span{background:#ff8f78}
+.tm .sets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tm .sets span{border-radius:999px;background:#ff8f78;padding:3px 12px;font-weight:700;font-size:clamp(11px,.9vw,14px);white-space:nowrap}
+@keyframes tmn{0%{--tn:10}83.333%,100%{--tn:0}}
+@keyframes tma{0%{--ta:60deg}83.333%,100%{--ta:0deg}}
+@keyframes tmr{0%,83.3%{opacity:1}83.4%,100%{opacity:0}}
+@keyframes tme{0%,83.3%{opacity:0}83.4%,100%{opacity:1}}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -224,6 +253,9 @@ a{color:inherit}
   .pl .bd{grid-template-rows:auto auto auto minmax(0,1fr)}
   .pl .log div{grid-template-columns:5ch minmax(0,1fr) 4ch 6ch}
   .pl .log div span:nth-child(5){display:none}
+  .tm .bd{gap:12px;padding:12px}
+  .tm .sets span:nth-child(n+4),.tm .main>span{display:none}
+  .tm .main{grid-template-columns:minmax(0,1fr)}
   .eq .sum,.eq .foot{display:none}
   .eq .bd{grid-template-rows:auto minmax(0,1fr)}
   .eq .acts{flex-wrap:nowrap;gap:6px}
@@ -366,6 +398,32 @@ a{color:inherit}
       <p class="rv" data-en="A free Windows tool that downloads the eQSLs waiting for you on eQSL.cc, matches them against your Turbo HAMLOG log, and adds the QSL-received marks all at once. It can also add the grid and JCC/JCG written on each card to the GL, Code and QTH fields. It always makes a backup before writing to your log. (The tool itself is in Japanese.)">eQSL.cc に届いた eQSL を取得して Turbo HAMLOG のログと照らし合わせ、受領マークをまとめて付ける無料の Windows 用ツールです。カードに書かれたグリッドや JCC/JCG を、GL・Code・QTH 欄に追記することもできます。ログに書き込む前には、必ずバックアップを取ります。</p>
       <ul class="tags rv" data-en="&lt;li&gt;eQSL download&lt;/li&gt;&lt;li&gt;Match with HAMLOG&lt;/li&gt;&lt;li&gt;Bulk QSL marks&lt;/li&gt;&lt;li&gt;Grid &amp;amp; JCC/JCG&lt;/li&gt;&lt;li&gt;Card images&lt;/li&gt;&lt;li&gt;Automatic backup&lt;/li&gt;"><li>eQSL を取得</li><li>HAMLOG と照合</li><li>受領マークを一括反映</li><li>グリッド・JCC/JCG</li><li>カード画像</li><li>自動バックアップ</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/eqsl-hamlog/" target="_blank" rel="noopener" data-en="Download page &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">ダウンロードページへ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work flip" data-bg="#1f0c08" data-ac="#ff6a4d" aria-label="オンラインタイマー" data-en-aria-label="Online Timer">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot tm" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>オンラインタイマー</span></div>
+        <div class="bd">
+          <div class="dial"><svg viewBox="0 0 400 400"><g stroke="#260a05"><path d="M200.0 38.0L200.0 20.0" stroke-width="4"/><path d="M217.8 30.9L218.8 21.0" stroke-width="1.5"/><path d="M235.3 33.7L237.4 23.9" stroke-width="1.5"/><path d="M252.5 38.3L255.6 28.8" stroke-width="1.5"/><path d="M269.1 44.7L273.2 35.6" stroke-width="1.5"/><path d="M281.0 59.7L290.0 44.1" stroke-width="4"/><path d="M299.9 62.5L305.8 54.4" stroke-width="1.5"/><path d="M313.8 73.7L320.4 66.2" stroke-width="1.5"/><path d="M326.3 86.2L333.8 79.6" stroke-width="1.5"/><path d="M337.5 100.1L345.6 94.2" stroke-width="1.5"/><path d="M340.3 119.0L355.9 110.0" stroke-width="4"/><path d="M355.3 130.9L364.4 126.8" stroke-width="1.5"/><path d="M361.7 147.5L371.2 144.4" stroke-width="1.5"/><path d="M366.3 164.7L376.1 162.6" stroke-width="1.5"/><path d="M369.1 182.2L379.0 181.2" stroke-width="1.5"/><path d="M362.0 200.0L380.0 200.0" stroke-width="4"/><path d="M369.1 217.8L379.0 218.8" stroke-width="1.5"/><path d="M366.3 235.3L376.1 237.4" stroke-width="1.5"/><path d="M361.7 252.5L371.2 255.6" stroke-width="1.5"/><path d="M355.3 269.1L364.4 273.2" stroke-width="1.5"/><path d="M340.3 281.0L355.9 290.0" stroke-width="4"/><path d="M337.5 299.9L345.6 305.8" stroke-width="1.5"/><path d="M326.3 313.8L333.8 320.4" stroke-width="1.5"/><path d="M313.8 326.3L320.4 333.8" stroke-width="1.5"/><path d="M299.9 337.5L305.8 345.6" stroke-width="1.5"/><path d="M281.0 340.3L290.0 355.9" stroke-width="4"/><path d="M269.1 355.3L273.2 364.4" stroke-width="1.5"/><path d="M252.5 361.7L255.6 371.2" stroke-width="1.5"/><path d="M235.3 366.3L237.4 376.1" stroke-width="1.5"/><path d="M217.8 369.1L218.8 379.0" stroke-width="1.5"/><path d="M200.0 362.0L200.0 380.0" stroke-width="4"/><path d="M182.2 369.1L181.2 379.0" stroke-width="1.5"/><path d="M164.7 366.3L162.6 376.1" stroke-width="1.5"/><path d="M147.5 361.7L144.4 371.2" stroke-width="1.5"/><path d="M130.9 355.3L126.8 364.4" stroke-width="1.5"/><path d="M119.0 340.3L110.0 355.9" stroke-width="4"/><path d="M100.1 337.5L94.2 345.6" stroke-width="1.5"/><path d="M86.2 326.3L79.6 333.8" stroke-width="1.5"/><path d="M73.7 313.8L66.2 320.4" stroke-width="1.5"/><path d="M62.5 299.9L54.4 305.8" stroke-width="1.5"/><path d="M59.7 281.0L44.1 290.0" stroke-width="4"/><path d="M44.7 269.1L35.6 273.2" stroke-width="1.5"/><path d="M38.3 252.5L28.8 255.6" stroke-width="1.5"/><path d="M33.7 235.3L23.9 237.4" stroke-width="1.5"/><path d="M30.9 217.8L21.0 218.8" stroke-width="1.5"/><path d="M38.0 200.0L20.0 200.0" stroke-width="4"/><path d="M30.9 182.2L21.0 181.2" stroke-width="1.5"/><path d="M33.7 164.7L23.9 162.6" stroke-width="1.5"/><path d="M38.3 147.5L28.8 144.4" stroke-width="1.5"/><path d="M44.7 130.9L35.6 126.8" stroke-width="1.5"/><path d="M59.7 119.0L44.1 110.0" stroke-width="4"/><path d="M62.5 100.1L54.4 94.2" stroke-width="1.5"/><path d="M73.7 86.2L66.2 79.6" stroke-width="1.5"/><path d="M86.2 73.7L79.6 66.2" stroke-width="1.5"/><path d="M100.1 62.5L94.2 54.4" stroke-width="1.5"/><path d="M119.0 59.7L110.0 44.1" stroke-width="4"/><path d="M130.9 44.7L126.8 35.6" stroke-width="1.5"/><path d="M147.5 38.3L144.4 28.8" stroke-width="1.5"/><path d="M164.7 33.7L162.6 23.9" stroke-width="1.5"/><path d="M182.2 30.9L181.2 21.0" stroke-width="1.5"/></g><circle cx="200.0" cy="53.0" r="17" fill="#fffaf6"/><text x="200.0" y="53.0">0</text><circle cx="273.5" cy="72.7" r="17" fill="#fffaf6"/><text x="273.5" y="72.7">5</text><circle cx="327.3" cy="126.5" r="17" fill="#fffaf6"/><text x="327.3" y="126.5">10</text><text x="347.0" y="200.0">15</text><text x="327.3" y="273.5">20</text><text x="273.5" y="327.3">25</text><text x="200.0" y="347.0">30</text><text x="126.5" y="327.3">35</text><text x="72.7" y="273.5">40</text><text x="53.0" y="200.0">45</text><text x="72.7" y="126.5">50</text><text x="126.5" y="72.7">55</text><path class="hand" d="M196 200V70a4 4 0 0 1 8 0V200z" fill="#260a05"/><circle cx="200" cy="200" r="42" fill="#260a05"/><text class="unit" x="200" y="200">秒</text></svg></div>
+          <div class="side">
+            <div class="num">00:00:</div>
+            <div class="sw2"><span class="r">10:30 に終了</span><span class="e">時間です！</span></div>
+            <div class="main"><div class="sw2"><span class="r">一時停止</span><span class="e">止める</span></div><span>リセット</span></div>
+            <div class="sets"><span>10 秒</span><span>1 分</span><span>3 分</span><span>5 分</span><span>10 分</span><span>30 分</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="Online Timer"><span style="white-space:nowrap">オンライン</span><span style="white-space:nowrap">タイマー</span></h2>
+      <p class="rv" data-en="A countdown timer that works like a kitchen timer. Turn the dial or type a time, then press Start. When time is up, it plays the alarm you chose, and you can add your own sound too. It appears automatically in your browser’s language, with 24 languages to choose from. Free, with nothing to install, on phones and computers.">キッチンタイマーのように使える、カウントダウンタイマーです。文字盤を回すか数字を入力して、スタートを押すだけ。時間になると、選んだアラーム音でお知らせします。好きな音を追加することもできます。24の言語に対応し、ブラウザの言語に合わせて自動で表示が変わります。無料でインストールもいらず、スマホでもパソコンでも使えます。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;24 languages&lt;/li&gt;&lt;li&gt;Turn the dial to set&lt;/li&gt;&lt;li&gt;Choice of alarms&lt;/li&gt;&lt;li&gt;Add your own sound&lt;/li&gt;&lt;li&gt;Repeat&lt;/li&gt;&lt;li&gt;Nothing to install&lt;/li&gt;"><li>24の言語</li><li>文字盤で設定</li><li>選べるアラーム音</li><li>好きな音を追加</li><li>くり返し</li><li>インストール不要</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/timer/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
