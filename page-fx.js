@@ -5,9 +5,10 @@
               少し見下ろしてから後ろへ引く。背景は山から見た東京の夕景（2.6秒。本人が試作12案から選択）
      works  : 作品の箱（立方体）が回りながら迫ってくる
      reports: ノートのページが次々にめくれる
-   - 移動先のページでは、その演出の続きとしてページが奥から3Dで入ってくる
+   - 移動先のページは、演出が終わったらそのまま表示する（下や横から入ってくる動きは付けない。本人の指示）。
+     ページの最初の画面の「下からせり上がる」動き（.rv）も、このときだけ止めてすぐ表示する
    - 「動きを減らす」設定の人には何もしない。Ctrl/Shift/中ボタンのクリックも普通に開く
-   読み込み: <head> の中で <script src="/page-fx.js?v=2"></script>（defer を付けない） */
+   読み込み: <head> の中で <script src="/page-fx.js?v=3"></script>（defer を付けない） */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KINDS = ['about', 'radio', 'works', 'reports'];
@@ -17,19 +18,7 @@
   };
 
   const css = `
-html.fx-in body{animation:fx-in-base .8s cubic-bezier(.2,.8,.2,1) both}
-html.fx-in.fx-about body{animation-name:fx-in-about}
-html.fx-in.fx-radio body{animation-name:fx-in-radio}
-html.fx-in.fx-works body{animation-name:fx-in-works}
-html.fx-in.fx-reports body{animation-name:fx-in-reports}
-html.fx-in.fx-radio{background:#070a22}
-html.fx-in.fx-reports{background:#ff8fb8}
-@keyframes fx-in-base{from{opacity:0}}
-@keyframes fx-in-about{from{opacity:0;transform:perspective(1400px) rotateY(-24deg) translateZ(-260px)}}
-@keyframes fx-in-radio{from{opacity:0;transform:perspective(1400px) rotateX(26deg) translateY(80px) scale(.94)}}
-@keyframes fx-in-works{from{opacity:0;transform:perspective(1400px) translateZ(-420px) rotateX(8deg)}}
-@keyframes fx-in-reports{from{opacity:0;transform:perspective(1600px) rotateY(32deg);transform-origin:0 30vh}}
-
+.fx-now .rv{transition:none!important}
 .fx{position:fixed;inset:0;z-index:2147483000;overflow:hidden;perspective:1100px;pointer-events:all;font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
 .fx *{box-sizing:border-box}
 .fx .cv{position:absolute;inset:0;background:#14161f;opacity:0;animation:fx-cv .35s .9s ease-in forwards}
@@ -93,6 +82,8 @@ html.fx-in.fx-reports{background:#ff8fb8}
   50%{transform:translateY(210vh) rotateX(3deg) rotateY(30deg);animation-timing-function:cubic-bezier(.2,.6,.5,1)}
   100%{transform:translateY(calc(300vh + 8vmin)) rotateX(-16deg) rotateY(70deg)}}
 .fx-radio .cv{animation-delay:2.25s}
+/* 最後に覆う絵は無線ページの最初の画面と同じ山並み（radio.html の .ridge と同じ置き方）。切り替わりで色が変わらないように */
+.fx-radio .cv svg{position:absolute;right:0;bottom:-1px;width:max(100%,980px);height:auto;max-height:80%;overflow:visible}
 
 /* 作品: 回る立方体 */
 .fx-works .bg{background:radial-gradient(circle at 50% 40%,#4b76ff,#2c5cff 45%,#14161f 100%)}
@@ -120,20 +111,19 @@ html.fx-in.fx-reports{background:#ff8fb8}
 .fx-reports .book>.base{animation:none;transform:none}
 @keyframes fx-leaf{from{transform:translateZ(var(--z)) rotateY(0)}to{transform:translateZ(var(--z)) rotateY(-178deg)}}
 @keyframes fx-book{0%{transform:translateZ(-700px) rotateX(40deg) rotateZ(-8deg)}30%,70%{transform:translateZ(0) rotateX(18deg) rotateZ(0)}100%{transform:translateZ(700px) rotateX(0)}}
-@media(prefers-reduced-motion:reduce){html.fx-in body{animation:none!important}}
 `;
   const st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
 
-  // ---- 到着側：前のページで演出を見てきたときだけ、ページを3Dで入れる ----
+  // ---- 到着側：ボタンの演出を見てきたときは、最初の画面を下からせり上げずに、すぐその位置に出す ----
   let came = null;
   try { came = sessionStorage.getItem('fx'); sessionStorage.removeItem('fx'); } catch (e) {}
-  const here = kindOf(location.pathname);
-  if (!reduce && came && came === here) {
+  if (came && came === kindOf(location.pathname)) {
     const root = document.documentElement;
-    root.classList.add('fx-in', 'fx-' + came);
-    setTimeout(() => root.classList.remove('fx-in', 'fx-' + came), 900);
+    root.classList.add('fx-now');
+    // ページの「画面に入ったら .in を付ける」処理が最初の画面に効いたあとで外す（下の方はこれまでどおりスクロールで出てくる）
+    addEventListener('load', () => setTimeout(() => root.classList.remove('fx-now'), 300));
   }
 
   // ---- 出発側：トップのボタン ----
@@ -176,6 +166,8 @@ html.fx-in.fx-reports{background:#ff8fb8}
   };
   // 演出の長さ（ミリ秒）。この時間が過ぎたら移動する。.cv（行き先の色で覆う）はその 0.35 秒前から
   const DUR = {about: 1200, radio: 2600, works: 1200, reports: 1200};
+  // 最後に覆う画面に重ねる絵（行き先の最初の画面と同じもの）
+  const COVER = {radio: '<svg viewBox="0 0 1600 560" preserveAspectRatio="xMaxYMax meet"><path d="M0 400L140 330L260 372L420 270L560 340L700 290L840 352L960 300L1100 360L1260 250L1400 320L1600 280V560H0Z" fill="#3a3a7a" opacity=".55"/><path d="M0 470L180 390L320 440L480 360L640 430L780 380L920 440L1020 330L1080 300L1120 220L1150 190L1180 222L1230 270L1320 330L1460 370L1600 350V560H0Z" fill="#241f55"/><path d="M1150 190L1120 220L1135 228L1150 214L1168 232L1180 222Z" fill="#c9c6ff" opacity=".55"/><path d="M0 520L220 470L420 500L620 455L820 505L1000 470L1200 500L1400 465L1600 490V560H0Z" fill="#14161f"/></svg>'};
   let busy = false;
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a.cta');
@@ -191,11 +183,11 @@ html.fx-in.fx-reports{background:#ff8fb8}
     fx.setAttribute('aria-hidden', 'true');
     // 子要素の順番が nth-child の遅れに関わるので、.cv は最後に置く
     const scene = scenes[kind];
-    fx.innerHTML = '<div class="bg"></div>' + (typeof scene === 'function' ? scene() : scene) + '<div class="cv"></div>';
+    fx.innerHTML = '<div class="bg"></div>' + (typeof scene === 'function' ? scene() : scene) + '<div class="cv">' + (COVER[kind] || '') + '</div>';
     document.body.appendChild(fx);
+    try { sessionStorage.setItem('fx', kind); } catch (err) {}
     const city = fx.querySelector('.city canvas');
     if (city) drawCity(city);
-    try { sessionStorage.setItem('fx', kind); } catch (err) {}
     setTimeout(() => { location.href = a.href; }, DUR[kind] + 50);
   });
 
