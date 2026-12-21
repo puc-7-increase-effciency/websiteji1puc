@@ -228,6 +228,34 @@ a{color:inherit}
 @keyframes tmr{0%,83.3%{opacity:1}83.4%,100%{opacity:0}}
 @keyframes tme{0%,83.3%{opacity:0}83.4%,100%{opacity:1}}
 
+/* QRコードジェネレーター（URLを打つと、本物のQRコードが上から描かれていく） */
+.qr{background:#e9edec;color:#17211f}
+.qr .tb{background:#00695c;color:#fff}
+.qr .bd{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:14px;height:clamp(220px,28vw,500px);font-size:clamp(11px,.9vw,14px)}
+.qr .tabs{display:flex;gap:6px}
+.qr .tabs span{font-weight:700;padding:4px 14px;border-radius:999px;background:#fbfcfb;border:1px solid #c3ccc9;white-space:nowrap}
+.qr .tabs span:first-child{background:#00695c;border-color:#00695c;color:#fff}
+.qr .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;min-height:0}
+.qr .pn{background:#fbfcfb;border:1px solid #c3ccc9;border-radius:10px;padding:clamp(10px,1.2vw,18px);display:grid;gap:clamp(6px,.8vw,12px);align-content:start}
+.qr .pn small{display:block;color:#55635f;font-size:.85em;font-weight:700}
+.qr .url{border:2px solid #00695c;border-radius:8px;background:#fff;height:clamp(26px,2.4vw,40px);padding:0 10px;font:700 clamp(11px,1vw,16px)/clamp(22px,2.1vw,36px) ui-monospace,Consolas,monospace;overflow:hidden}
+.qr .url span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;width:0;border-right:2px solid #17211f;animation:qrtype 7s steps(19) infinite}
+@keyframes qrtype{0%,4%{width:0}26%,100%{width:19ch}}
+.qr .chips{display:flex;flex-wrap:wrap;gap:6px}
+.qr .chips span{padding:2px 10px;border-radius:999px;border:1px solid #c3ccc9;font-weight:700;white-space:nowrap}
+.qr .chips span.on{background:#00695c;border-color:#00695c;color:#fff}
+.qr .sw{display:flex;gap:8px;align-items:center}
+.qr .sw i{width:clamp(16px,1.5vw,24px);aspect-ratio:1;border-radius:5px;border:1px solid #c3ccc9}
+.qr .out{display:grid;gap:8px;justify-items:center;align-content:center}
+.qr .code{width:clamp(120px,15vw,270px);aspect-ratio:1;background:#fff;border:1px solid #c3ccc9;border-radius:10px;padding:6%;position:relative;overflow:hidden}
+.qr .code svg{display:block;width:100%;height:100%;animation:qrdraw 7s steps(25) infinite}
+.qr .code::after{content:"";position:absolute;left:0;right:0;height:3px;background:#6fd3c3;box-shadow:0 0 12px 3px #6fd3c3;top:6%;opacity:0;animation:qrscan 7s infinite}
+@keyframes qrdraw{0%,28%{clip-path:inset(0 0 100% 0)}50%,100%{clip-path:inset(0)}}
+@keyframes qrscan{0%,52%{top:6%;opacity:0}54%{opacity:1}68%{top:92%;opacity:1}70%,100%{top:92%;opacity:0}}
+.qr .ok{font-weight:700;color:#00695c;white-space:nowrap;opacity:0;animation:qrok 7s infinite}
+@keyframes qrok{0%,68%{opacity:0}72%,96%{opacity:1}100%{opacity:0}}
+.qr .dl{font-weight:700;padding:4px 16px;border-radius:999px;background:#00695c;color:#fff;white-space:nowrap}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -254,6 +282,10 @@ a{color:inherit}
   .pl .bd{grid-template-rows:auto auto auto minmax(0,1fr)}
   .pl .log div{grid-template-columns:5ch minmax(0,1fr) 4ch 6ch}
   .pl .log div span:nth-child(5){display:none}
+  .qr .tabs span:nth-child(3),.qr .sw,.qr .dl{display:none}
+  .qr .code{width:110px}
+  .qr .pn>div:first-child .chips span:nth-child(n+3){display:none}
+  .qr .pn>div:nth-child(3){display:none}
   .tm .bd{gap:12px;padding:12px}
   .tm .sets span:nth-child(n+4),.tm .main>span{display:none}
   .tm .main{grid-template-columns:minmax(0,1fr)}
@@ -264,7 +296,7 @@ a{color:inherit}
   .eq .list>div{grid-template-columns:minmax(0,1fr) 4ch 4ch 6.5em}
   .eq .list>div>span:nth-child(2){display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.qr .url span{width:19ch;border:0}.qr .ok{opacity:1}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
 </style>
 </head>
 <body>
@@ -425,6 +457,39 @@ a{color:inherit}
       <p class="rv" data-en="A countdown timer that works like a kitchen timer. Turn the dial or type a time, then press Start. When time is up, it plays the alarm you chose, and you can add your own sound too. It appears automatically in your browser’s language, with 24 languages to choose from. Free, with nothing to install, on phones and computers.">キッチンタイマーのように使える、カウントダウンタイマーです。文字盤を回すか数字を入力して、スタートを押すだけ。時間になると、選んだアラーム音でお知らせします。好きな音を追加することもできます。24の言語に対応し、ブラウザの言語に合わせて自動で表示が変わります。無料でインストールもいらず、スマホでもパソコンでも使えます。</p>
       <ul class="tags rv" data-en="&lt;li&gt;24 languages&lt;/li&gt;&lt;li&gt;Turn the dial to set&lt;/li&gt;&lt;li&gt;Choice of alarms&lt;/li&gt;&lt;li&gt;Add your own sound&lt;/li&gt;&lt;li&gt;Repeat&lt;/li&gt;&lt;li&gt;Nothing to install&lt;/li&gt;"><li>24の言語</li><li>文字盤で設定</li><li>選べるアラーム音</li><li>好きな音を追加</li><li>くり返し</li><li>インストール不要</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/timer/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" data-bg="#0b1715" data-ac="#6fd3c3" aria-label="QRコードジェネレーター" data-en-aria-label="QR Code Generator">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot qr" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>QRコードジェネレーター</span></div>
+        <div class="bd">
+          <div class="tabs"><span>作成</span><span>一括作成(CSV)</span><span>読み取り</span></div>
+          <div class="two">
+            <div class="pn">
+              <div><small>内容</small><div class="chips"><span class="on">URL・文章</span><span>Wi-Fi</span><span>連絡先</span><span>メール</span><span>電話</span></div></div>
+              <div><small>URLまたは文章</small><div class="url"><span>https://ji1puc.com/</span></div></div>
+              <div><small>模様の形</small><div class="chips"><span class="on">四角</span><span>なめらか</span><span>ドット</span></div></div>
+              <div class="sw"><small>模様の色</small><i style="background:#17211f"></i><small>背景の色</small><i style="background:#fff"></i></div>
+            </div>
+            <div class="out">
+              <div class="code"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path fill="#17211f" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
+              <div class="ok">✓ 読み取りテスト OK</div>
+              <div class="dl">PNG で保存</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="QR Code Generator" style="font-size:clamp(30px,4vw,68px)"><span style="white-space:nowrap">QRコード</span><wbr><span style="white-space:nowrap">ジェネレーター</span></h2>
+      <p class="rv" data-en="A free tool for making QR codes for URLs, text, Wi-Fi, contacts and more. You can change the colors and the shape of the pattern, or put a logo in the center. It can also make many codes at once from a CSV file, and read QR codes from images. Everything is made on your own device, and nothing you enter is sent to a server. The codes are static, never expire, and are fine for commercial use. Available in 24 languages.">URL・文章・Wi-Fi・連絡先などのQRコードを作れる、無料のツールです。色や模様の形を変えたり、中央にロゴを入れたりもできます。CSVからまとめて作ったり、画像のQRコードを読み取ったりもできます。QRコードはこの端末の中だけで作られ、入力した内容はサーバーに送られません。有効期限のない静的なQRコードで、商用利用もできます。24の言語に対応しています。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;Free, no sign-up&lt;/li&gt;&lt;li&gt;Never expires&lt;/li&gt;&lt;li&gt;Nothing sent to a server&lt;/li&gt;&lt;li&gt;Colors, shapes, logo&lt;/li&gt;&lt;li&gt;Bulk from CSV&lt;/li&gt;&lt;li&gt;QR reader&lt;/li&gt;&lt;li&gt;24 languages&lt;/li&gt;"><li>完全無料・登録不要</li><li>有効期限なし</li><li>サーバーに送らない</li><li>色・形・ロゴ</li><li>CSVで一括作成</li><li>読み取り</li><li>24の言語</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/qr-code-generator/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
