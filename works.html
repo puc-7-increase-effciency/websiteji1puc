@@ -293,6 +293,41 @@ a{color:inherit}
 .pg .ok{font-weight:700;color:#4338ca;white-space:nowrap;opacity:0;animation:pgok 3s infinite}
 @keyframes pgok{0%,45%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
 
+/* 画像圧縮ツール（並んだ画像が1枚ずつ圧縮され、棒が縮んでサイズが小さくなる） */
+.ic{background:#edf2f1;color:#14211f}
+.ic .tb{background:#0f766e;color:#fff}
+.ic .bd{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px;height:clamp(220px,28vw,500px);font-size:clamp(11px,.9vw,14px)}
+.ic .set{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ic .set span{font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid #c5d1ce;background:#fbfdfc;white-space:nowrap}
+.ic .set span.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.ic .set i{flex:1 1 60px;max-width:160px;height:6px;border-radius:3px;background:linear-gradient(90deg,#0f766e 72%,#c5d1ce 72%);position:relative}
+.ic .set i::after{content:"";position:absolute;left:72%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#0f766e}
+.ic .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;min-height:0}
+.ic .cmp{position:relative;border-radius:10px;overflow:hidden;border:1px solid #c5d1ce;background:linear-gradient(#7ec8e3,#f6d6a8 58%,#3e6b5a 58%,#2c4f43)}
+.ic .cmp::before{content:"";position:absolute;left:12%;right:30%;bottom:42%;height:34%;background:#58806f;clip-path:polygon(0 100%,38% 18%,52% 42%,70% 0,100% 100%)}
+.ic .cmp::after{content:"";position:absolute;right:16%;top:14%;width:16%;aspect-ratio:1;border-radius:50%;background:#fff3c4}
+.ic .cmp b{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;z-index:2;animation:icsl 7s ease-in-out infinite}
+.ic .cmp b::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ic .cmp em{position:absolute;bottom:8px;z-index:2;font-style:normal;font-weight:700;font-size:.85em;padding:2px 8px;border-radius:999px;background:rgba(20,33,31,.75);color:#fff}
+.ic .cmp em:first-of-type{left:8px}.ic .cmp em:last-of-type{right:8px}
+@keyframes icsl{0%,100%{left:30%}50%{left:70%}}
+.ic .list{display:grid;gap:6px;align-content:start}
+.ic .row{background:#fbfdfc;border:1px solid #c5d1ce;border-radius:8px;padding:6px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ic .row small{font-family:ui-monospace,Consolas,monospace;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic .row .sz{display:grid;justify-items:end;font-weight:700;white-space:nowrap}
+.ic .row .sz>*{grid-area:1/1}
+.ic .row .sz span{color:#4d5f5b;animation:icA 7s infinite;animation-delay:inherit}
+.ic .row .sz strong{color:#0f766e;opacity:0;animation:icB 7s infinite;animation-delay:inherit}
+.ic .row u{grid-column:1/-1;height:5px;border-radius:3px;background:#b6c4c1;text-decoration:none;transform-origin:0 50%;animation:icbar 7s infinite;animation-delay:inherit}
+.ic .row:nth-child(2){animation-delay:.5s}.ic .row:nth-child(3){animation-delay:1s}.ic .row:nth-child(4){animation-delay:1.5s}
+.ic .row:nth-child(2) *{animation-delay:.5s}.ic .row:nth-child(3) *{animation-delay:1s}.ic .row:nth-child(4) *{animation-delay:1.5s}
+@keyframes icbar{0%,12%{transform:scaleX(1);background:#b6c4c1}26%,88%{transform:scaleX(var(--p));background:#0f766e}100%{transform:scaleX(1);background:#b6c4c1}}
+@keyframes icA{0%,20%{opacity:1}24%,90%{opacity:0}96%,100%{opacity:1}}
+@keyframes icB{0%,20%{opacity:0}24%,90%{opacity:1}96%,100%{opacity:0}}
+.ic .foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ic .foot b{font-weight:700}
+.ic .foot span{font-weight:700;padding:4px 16px;border-radius:999px;background:#0f766e;color:#fff;white-space:nowrap}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -319,6 +354,9 @@ a{color:inherit}
   .pl .bd{grid-template-rows:auto auto auto minmax(0,1fr)}
   .pl .log div{grid-template-columns:5ch minmax(0,1fr) 4ch 6ch}
   .pl .log div span:nth-child(5){display:none}
+  .ic .two{grid-template-columns:minmax(0,1fr)}
+  .ic .cmp,.ic .set i,.ic .foot b{display:none}
+  .ic .row:nth-child(n+3){display:none}
   .qr .tabs span:nth-child(3),.qr .sw,.qr .dl{display:none}
   .qr .code{width:110px}
   .qr .pn>div:first-child .chips span:nth-child(n+3){display:none}
@@ -333,7 +371,7 @@ a{color:inherit}
   .eq .list>div{grid-template-columns:minmax(0,1fr) 4ch 4ch 6.5em}
   .eq .list>div>span:nth-child(2){display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.qr .url span{width:19ch;border:0}.qr .ok{opacity:1}.pg .pw span:first-child{opacity:1}.pg .meter i{width:82%}.pg .ok{opacity:1}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ic .row .sz span{opacity:0}.ic .row .sz strong{opacity:1}.ic .row u{transform:scaleX(var(--p));background:#0f766e}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.qr .url span{width:19ch;border:0}.qr .ok{opacity:1}.pg .pw span:first-child{opacity:1}.pg .meter i{width:82%}.pg .ok{opacity:1}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
 </style>
 </head>
 <body>
@@ -560,6 +598,31 @@ a{color:inherit}
       <p class="rv" data-en="A free tool for making strong random passwords. Choose the length and the kinds of characters, and leave out look-alike characters or any characters you like. It also makes memorable passphrases and hard-to-guess PIN codes, and can make up to 1,000 at once and save them as TXT or CSV. It uses the cryptographically secure crypto.getRandomValues(), and passwords are made only on your own device: they are never sent anywhere or saved. Available in 24 languages.">強力なランダムパスワードを作れる、無料のツールです。文字数や使う文字の種類を選んだり、紛らわしい文字や好きな文字を除いたりできます。覚えやすいパスフレーズや、推測されにくいPINコードも作れます。最大1,000件をまとめて作り、TXTやCSVで保存することもできます。乱数には暗号学的に安全な crypto.getRandomValues() を使い、パスワードはこの端末の中だけで作られて、どこにも送信・保存されません。24の言語に対応しています。</p>
       <ul class="tags rv" data-en="&lt;li&gt;Free, no sign-up&lt;/li&gt;&lt;li&gt;Cryptographically secure&lt;/li&gt;&lt;li&gt;Nothing sent or saved&lt;/li&gt;&lt;li&gt;No cookies&lt;/li&gt;&lt;li&gt;Strength meter&lt;/li&gt;&lt;li&gt;Passphrases &amp;amp; PINs&lt;/li&gt;&lt;li&gt;Bulk generation&lt;/li&gt;&lt;li&gt;24 languages&lt;/li&gt;"><li>完全無料・登録不要</li><li>暗号学的に安全な乱数</li><li>送信・保存なし</li><li>Cookie不使用</li><li>強度表示</li><li>パスフレーズ・PIN</li><li>一括生成</li><li>24の言語</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/password-generator/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" data-bg="#0f1620" data-ac="#7cc4ff" aria-label="画像圧縮ツール" data-en-aria-label="Image Compressor">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot ic" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>画像圧縮ツール</span></div>
+        <div class="bd">
+          <div class="set"><span class="on">画質</span><span>ファイルサイズ</span><i></i><span>JPG・PNG・WebP</span></div>
+          <div class="two">
+            <div class="cmp"><b></b><em>元の画像</em><em>圧縮後</em></div>
+            <div class="list"><div class="row" style="--p:0.16"><small>IMG_0123.jpg</small><div class="sz"><span>3.8 MB</span><strong>612 KB（−84%）</strong></div><u></u></div><div class="row" style="--p:0.24"><small>screenshot.png</small><div class="sz"><span>1.2 MB</span><strong>286 KB（−76%）</strong></div><u></u></div><div class="row" style="--p:0.31"><small>banner.webp</small><div class="sz"><span>540 KB</span><strong>168 KB（−69%）</strong></div><u></u></div><div class="row" style="--p:0.17"><small>photo_02.jpg</small><div class="sz"><span>2.6 MB</span><strong>455 KB（−83%）</strong></div><u></u></div></div>
+          </div>
+          <div class="foot"><b>合計 8.1 MB → 1.5 MB</b><span>まとめて保存（ZIP）</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="Image Compressor">画像<span style="white-space:nowrap">圧縮ツール</span></h2>
+      <p class="rv" data-en="A free tool that makes JPG, PNG and WebP files smaller. You can compress many images at once, squeeze them under a size you choose, resize them, and remove EXIF data such as where the photo was taken. Everything happens inside your browser, so your images are never uploaded. No sign-up, no limits and no watermarks. Available in 24 languages.">JPG・PNG・WebPの画像を小さくできる、無料のツールです。何枚もまとめて圧縮したり、決めたファイルサイズに収めたり、画像の大きさを変えたりできます。撮影場所などのEXIF情報も取り除けます。圧縮はブラウザの中だけで行われ、画像がアップロードされることはありません。登録不要で、回数の制限や透かしもありません。24の言語に対応しています。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;Free, no sign-up&lt;/li&gt;&lt;li&gt;No uploads&lt;/li&gt;&lt;li&gt;Bulk compression&lt;/li&gt;&lt;li&gt;Compress to a target size&lt;/li&gt;&lt;li&gt;Resize&lt;/li&gt;&lt;li&gt;Remove EXIF&lt;/li&gt;&lt;li&gt;24 languages&lt;/li&gt;"><li>無料・登録不要</li><li>アップロードなし</li><li>一括圧縮</li><li>指定サイズに圧縮</li><li>サイズ変更</li><li>EXIF削除</li><li>24の言語</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/image-compressor/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
