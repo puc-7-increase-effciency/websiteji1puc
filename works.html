@@ -256,6 +256,43 @@ a{color:inherit}
 @keyframes qrok{0%,68%{opacity:0}72%,96%{opacity:1}100%{opacity:0}}
 .qr .dl{font-weight:700;padding:4px 16px;border-radius:999px;background:#00695c;color:#fff;white-space:nowrap}
 
+/* パスワードジェネレーター（3秒ごとに新しいパスワードに入れ替わり、そのたびに強度メーターが伸びて「コピーしました」が出る） */
+.pg{background:#eceef4;color:#191b26}
+.pg .tb{background:#4338ca;color:#fff}
+.pg .bd{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:14px;height:clamp(220px,28vw,500px);font-size:clamp(11px,.9vw,14px)}
+.pg .tabs{display:flex;gap:6px}
+.pg .tabs span{font-weight:700;padding:4px 14px;border-radius:999px;background:#fbfbfe;border:1px solid #c6cada;white-space:nowrap}
+.pg .tabs span:first-child{background:#4338ca;border-color:#4338ca;color:#fff}
+.pg .two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;min-height:0}
+.pg .pn,.pg .out{background:#fbfbfe;border:1px solid #c6cada;border-radius:10px;padding:clamp(10px,1.2vw,18px);display:grid;gap:clamp(6px,.8vw,12px)}
+.pg .pn{align-content:start}
+.pg .pn small{display:block;color:#545a6e;font-size:.85em;font-weight:700}
+.pg .len{display:flex;align-items:center;gap:8px}
+.pg .len i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#4338ca 10%,#c6cada 10%);position:relative}
+.pg .len i::after{content:"";position:absolute;left:10%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#4338ca}
+.pg .len b{border:1px solid #7c8299;border-radius:6px;padding:0 10px;background:#fff}
+.pg .ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+.pg .ck span{white-space:nowrap}
+.pg .ck span::before{content:"✓";display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:6px;border-radius:3px;background:#4338ca;color:#fff;font-size:.8em;font-weight:700}
+.pg .out{align-content:center}
+.pg .pw{position:relative;height:clamp(34px,3.4vw,56px);background:#eceef4;border-radius:8px;font:700 clamp(13px,1.35vw,22px)/clamp(34px,3.4vw,56px) ui-monospace,Consolas,monospace;overflow:hidden;white-space:nowrap}
+.pg .pw span{position:absolute;left:12px;top:0;opacity:0;animation:pgw 9s infinite}
+.pg .pw span:nth-child(2){animation-delay:3s}
+.pg .pw span:nth-child(3){animation-delay:6s}
+@keyframes pgw{0%{opacity:0;transform:translateY(40%)}3%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:none}}
+.pg .pw b{color:#0a5fb4}
+.pg .pw em{font-style:normal;color:#b0174f}
+.pg .meter{height:8px;border-radius:99px;background:#eceef4;overflow:hidden}
+.pg .meter i{display:block;height:100%;width:0;background:#15803d;border-radius:99px;animation:pgm 3s infinite}
+@keyframes pgm{0%{width:0}25%,100%{width:82%}}
+.pg .lv{font-weight:700}
+.pg .lv b{color:#15803d}
+.pg .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg .btns span{font-weight:700;padding:4px 16px;border-radius:999px;border:1px solid #7c8299;white-space:nowrap}
+.pg .btns span:first-child{background:#4338ca;border-color:#4338ca;color:#fff}
+.pg .ok{font-weight:700;color:#4338ca;white-space:nowrap;opacity:0;animation:pgok 3s infinite}
+@keyframes pgok{0%,45%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+
 /* 締め */
 .end{min-height:80svh;display:grid;place-items:center;text-align:center;padding:100px 20px}
 .end h2{font:900 clamp(40px,7vw,96px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 30px}
@@ -296,7 +333,7 @@ a{color:inherit}
   .eq .list>div{grid-template-columns:minmax(0,1fr) 4ch 4ch 6.5em}
   .eq .list>div>span:nth-child(2){display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.qr .url span{width:19ch;border:0}.qr .ok{opacity:1}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bq .in span{width:6ch;border:0}.pl .in span{width:6ch;border:0}.qr .url span{width:19ch;border:0}.qr .ok{opacity:1}.pg .pw span:first-child{opacity:1}.pg .meter i{width:82%}.pg .ok{opacity:1}.eq .s.u i{opacity:0}.eq .s.u b{opacity:1}}
 </style>
 </head>
 <body>
@@ -490,6 +527,39 @@ a{color:inherit}
       <p class="rv" data-en="A free tool for making QR codes for URLs, text, Wi-Fi, contacts and more. You can change the colors and the shape of the pattern, or put a logo in the center. It can also make many codes at once from a CSV file, and read QR codes from images. Everything is made on your own device, and nothing you enter is sent to a server. The codes are static, never expire, and are fine for commercial use. Available in 24 languages.">URL・文章・Wi-Fi・連絡先などのQRコードを作れる、無料のツールです。色や模様の形を変えたり、中央にロゴを入れたりもできます。CSVからまとめて作ったり、画像のQRコードを読み取ったりもできます。QRコードはこの端末の中だけで作られ、入力した内容はサーバーに送られません。有効期限のない静的なQRコードで、商用利用もできます。24の言語に対応しています。</p>
       <ul class="tags rv" data-en="&lt;li&gt;Free, no sign-up&lt;/li&gt;&lt;li&gt;Never expires&lt;/li&gt;&lt;li&gt;Nothing sent to a server&lt;/li&gt;&lt;li&gt;Colors, shapes, logo&lt;/li&gt;&lt;li&gt;Bulk from CSV&lt;/li&gt;&lt;li&gt;QR reader&lt;/li&gt;&lt;li&gt;24 languages&lt;/li&gt;"><li>完全無料・登録不要</li><li>有効期限なし</li><li>サーバーに送らない</li><li>色・形・ロゴ</li><li>CSVで一括作成</li><li>読み取り</li><li>24の言語</li></ul>
       <div class="use rv"><a class="btn go" href="https://ji1puc.com/qr-code-generator/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="work flip" data-bg="#10112a" data-ac="#a5b4fc" aria-label="パスワードジェネレーター" data-en-aria-label="Password Generator">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="shot pg" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>パスワードジェネレーター</span></div>
+        <div class="bd">
+          <div class="tabs"><span>パスワード</span><span>パスフレーズ</span><span>PINコード</span></div>
+          <div class="two">
+            <div class="pn">
+              <div><small>文字数</small><div class="len"><i></i><b>16</b></div></div>
+              <div><small>使う文字</small><div class="ck"><span>大文字</span><span>小文字</span><span>数字</span><span>記号</span></div></div>
+              <div><small>除外する文字</small><div class="len"><b style="flex:1">Il1O0o</b></div></div>
+            </div>
+            <div class="out">
+              <div class="pw"><span>k<b>7</b><em>#</em>Qm<b>2</b><em>!</em>vR<b>9</b>x<em>&amp;</em>Lp<b>4</b><em>@</em></span><span>Tz<b>4</b><em>]</em>wPq<b>8</b><em>%</em>nB<b>3</b><em>^</em>yLc</span><span>Hs<b>9</b><em>{</em>eV<b>2</b><em>~</em>uK<b>6</b><em>+</em>aQr<b>5</b></span></div>
+              <div class="meter"><i></i></div>
+              <div class="lv">強度: <b>非常に強い</b></div>
+              <div class="btns"><span>再生成</span><span>コピー</span><span class="ok">✓ コピーしました</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="type rv" data-en="Web app">Web アプリ</span>
+      <h2 class="rv" data-en="Password Generator" style="font-size:clamp(30px,4vw,68px)"><span style="white-space:nowrap">パスワード</span><wbr><span style="white-space:nowrap">ジェネレーター</span></h2>
+      <p class="rv" data-en="A free tool for making strong random passwords. Choose the length and the kinds of characters, and leave out look-alike characters or any characters you like. It also makes memorable passphrases and hard-to-guess PIN codes, and can make up to 1,000 at once and save them as TXT or CSV. It uses the cryptographically secure crypto.getRandomValues(), and passwords are made only on your own device: they are never sent anywhere or saved. Available in 24 languages.">強力なランダムパスワードを作れる、無料のツールです。文字数や使う文字の種類を選んだり、紛らわしい文字や好きな文字を除いたりできます。覚えやすいパスフレーズや、推測されにくいPINコードも作れます。最大1,000件をまとめて作り、TXTやCSVで保存することもできます。乱数には暗号学的に安全な crypto.getRandomValues() を使い、パスワードはこの端末の中だけで作られて、どこにも送信・保存されません。24の言語に対応しています。</p>
+      <ul class="tags rv" data-en="&lt;li&gt;Free, no sign-up&lt;/li&gt;&lt;li&gt;Cryptographically secure&lt;/li&gt;&lt;li&gt;Nothing sent or saved&lt;/li&gt;&lt;li&gt;No cookies&lt;/li&gt;&lt;li&gt;Strength meter&lt;/li&gt;&lt;li&gt;Passphrases &amp;amp; PINs&lt;/li&gt;&lt;li&gt;Bulk generation&lt;/li&gt;&lt;li&gt;24 languages&lt;/li&gt;"><li>完全無料・登録不要</li><li>暗号学的に安全な乱数</li><li>送信・保存なし</li><li>Cookie不使用</li><li>強度表示</li><li>パスフレーズ・PIN</li><li>一括生成</li><li>24の言語</li></ul>
+      <div class="use rv"><a class="btn go" href="https://ji1puc.com/password-generator/" target="_blank" rel="noopener" data-en="Try it &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;vh&quot;&gt;(opens in a new tab)&lt;/span&gt;">使ってみる <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh">（新しいタブで開きます）</span></a></div>
     </div>
   </div>
 </section>
